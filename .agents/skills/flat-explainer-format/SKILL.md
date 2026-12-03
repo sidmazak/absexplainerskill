@@ -9,7 +9,7 @@ description: Binding craft spec for the "flat-icon explainer" format — 1920×1
 
 ## 0 · Authority & non-copying guard (read first)
 
-1. **AGENTS.md hard laws always win**, in particular: **LAW 1** (± the narrow ComfyUI flat-icon carve-out), **LAW 9** (≥1 real licensed external asset in-frame + `assets/assets-credits.csv` row), **LAW 16** (zero on-frame credit/license/source text), **LAW 14** (scene sheet + 30 s preview + explicit user confirmation before any full render). LAW 2, LAW 3, LAW 4 and LAW 8 apply unchanged.
+1. **AGENTS.md hard laws always win**, in particular: **LAW 1** (narrow SDXS-512 flat-icon carve-out; default local tool `python studio/tools/icon-gen/generate.py` auto-downloads model and runs local inference; ComfyUI only when explicitly requested), **LAW 9** (≥1 real licensed external asset in-frame + `assets/assets-credits.csv` row), **LAW 16** (zero on-frame credit/license/source text), **LAW 14** (scene sheet + 30 s preview + explicit user confirmation before any full render). LAW 2, LAW 3, LAW 4 and LAW 8 apply unchanged.
 2. **Do not copy the reference's niche, wording, phrases, icons, glyph set, compositions or any watermarked imagery.** Write original house-voice VO; source our own licensed stills; draw our own glyphs. Every factual claim goes through `research-sourcing` (`SOURCES.md`).
 3. This profile **replaces** the paper-world conventions (texture, boil, Catmull-Rom rail, vignette/grain) for projects that declare it. It does **not** replace shot-card, QC, asset, audio or publish discipline.
 4. Declare it in `PROJECT.md`, `BEATS.md` and the project clock (`T.format = 'flat-icon-explainer'`). Sections §0a, §0b and §1 are binding.

@@ -1,9 +1,23 @@
-# Local flat-icon artwork (ComfyUI + SDXS-512)
+# Local flat-icon artwork (SDXS-512)
 
 Local, offline image generation for original flat icon/glyph artwork. This is the narrow
 LAW 1 carve-out in `AGENTS.md` §8.1 — generated icon art is studio artwork, logged in the
 project's `assets/assets-credits.csv`; no generated likeness of a real person and no
 generated "evidence" image.
+
+## Default (repo-local, no ComfyUI required)
+
+Use the repo inference tool by default — it auto-downloads the model to `models/sdxs-512/` if missing and runs local `sd-cli` inference:
+
+```bash
+python studio/tools/icon-gen/generate.py --check
+python studio/tools/icon-gen/generate.py --prompt "plain centred subject..." --out studio/assets/generated/my_icon.png
+```
+
+Same settings as ComfyUI workflow: steps 1, cfg 1, 512x512, seed, no negative prompt.
+ComfyUI is **only** used when explicitly requested (`--backend comfyui --comfyui-url <url>`); ask user for ComfyUI location.
+
+See `studio/tools/icon-gen/README.md` for full tool docs.
 
 ## What is installed
 

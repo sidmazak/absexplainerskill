@@ -45,6 +45,9 @@ studio/projects/*/BEAT_TABLE.md
 /.skills/
 /models/*
 !/models/README.md
+!/models/sdxs-512/
+/models/sdxs-512/*
+!/models/sdxs-512/README.md
 /the-bravest-snack-in-history.mp4
 /ref_audio.aac
 
