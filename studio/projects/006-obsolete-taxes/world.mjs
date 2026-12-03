@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { clamp, smoothstep, easeInOut } from '../../engine/style.mjs';
 import { FONT } from '../../engine/style.mjs';
 import { T, ITEMS } from './timings.mjs';
-import { drawEmblem, drawRoster, drawEndCard, drawSeriesCard, drawCtaCard, PALETTE, EMBLEM_CX, EMBLEM_CY, EMBLEM_D } from './art.mjs';
+import { drawEmblem, drawRoster, drawEndCard, drawSeriesCard, drawCtaCard, PALETTE, EMBLEM_CX, EMBLEM_CY, EMBLEM_D, TITLE_CY } from './art.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MANIFEST_DATA = JSON.parse(readFileSync(join(HERE, 'assets', 'stills', 'manifest.json'), 'utf8'));
@@ -86,7 +86,7 @@ function drawBand(ctx, band, emblemKey, fill, glyph) {
   ctx.fillStyle = PALETTE.black;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(band, 960, EMBLEM_CY);
+  ctx.fillText(band, 960, TITLE_CY);
   
   // Emblem: same iconified asset as the roster (art.mjs ICON_IMAGES).
   drawEmblem(ctx, emblemKey, {
@@ -203,16 +203,29 @@ function roundRect(ctx, x, y, w, h, r) {
 // Opener: `spots` are explicit highlight cues ({t, item}) driven by the words
 // that name a subject ("face", "windows", "the beard"). The roster is never a
 // static card for the length of the hook.
+// Each spot is a transient EXCLUSIVE pulse: only the named item is bright
+// while the narrator says that word, everything else dim. No hold across
+// unrelated narration, no semantic spillover (face!=hat/hair powder).
 function spotAlphas(spots, t) {
-  let cur = spots[0], prev = null;
-  for (const s of spots) {
-    if (t + 1e-6 >= s.t) { prev = cur; cur = s; } else break;
+  const FADE = 0.18;
+  const MIN_PULSE = 0.35;
+  const MAX_PULSE = 0.70;
+  let active = null;
+  let k = 0;
+  for (let n = 0; n < spots.length; n++) {
+    const s = spots[n];
+    if (s.item < 0) continue;
+    const next = spots[n + 1];
+    const end = s.end != null
+      ? s.end
+      : Math.max(s.t + MIN_PULSE, Math.min(s.t + MAX_PULSE, (next ? next.t : s.t + MAX_PULSE) - 0.06));
+    if (t < s.t - FADE || t > end + FADE) continue;
+    const fadeIn = clamp((t - (s.t - FADE)) / FADE);
+    const fadeOut = 1 - clamp((t - end) / FADE);
+    const strength = clamp(fadeIn * fadeOut);
+    if (strength > k) { k = strength; active = s.item; }
   }
-  const k = clamp((t - cur.t) / 0.22);
-  // item: -1 = all bright, -2 = all dim, >=0 = only that item bright
-  const alphaAt = (spot, i) => (spot.item === -1 ? 1 : spot.item === -2 ? 0.26 : i === spot.item ? 1 : 0.26);
-  if (!prev || k >= 1) return (i) => alphaAt(cur, i);
-  return (i) => alphaAt(prev, i) + (alphaAt(cur, i) - alphaAt(prev, i)) * k;
+  return (i) => 0.26 + 0.74 * (active === i ? k : 0);
 }
 
 function rosterAlphas(v, t) {

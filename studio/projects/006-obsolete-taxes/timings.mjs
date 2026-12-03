@@ -337,10 +337,9 @@ for (const key of CHAPTER_ORDER) {
       id: 'CH01', kind: 'intro', label: 'Hook', start: 0, end,
       band: null, emblem: null, color: null,
       visuals: [{ kind: 'roster', start: 0, end, spots: [
-        { t: 0.0, item: -2 },   // all dim until spoken
-        { t: 1.68, item: 0 },   // "face" -> beard
-        { t: 2.68, item: 3 },   // "windows"
-        { t: 3.36, item: 0 },   // "How about the beard?"
+        { t: 1.68, end: 2.12, item: 0 }, // "face" -> beard only
+        { t: 2.68, end: 3.36, item: 3 }, // "windows" -> window only
+        { t: 5.02, end: 5.40, item: 0 }, // "beard" -> beard only
       ] }],
     });
     continue;

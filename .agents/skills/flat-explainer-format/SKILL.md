@@ -56,7 +56,7 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 | Annotation | bold sans, 1 line, `* ` reactionary commentary | — | bottom-left inside the image; occasional only; not a dry label |
 | Captions | **sidecar only** | — | §5 |
 
-**Safe-area reconciliation (binding, Dec 2026).** The reference's 182 px emblem at (1207,72) breaches LAW 4's 60 px outer band on both axes. We shrink/reposition: **D=140 at centre (1770,132)** → x 1700–1840 (right margin 80 px), y 62–202 (top margin 62 px). The disc bottom sits 1 px above the band seam, fully inside the white band. 140 is the maximum compliant size with the disc kept inside the band. A project may grow the disc to 160 only if its LAW 4 sweep still passes (centre (1760,132) → right 80, top 52 — fails; so 160 requires centre y ≥ 140, which crosses the seam; do not). **140 is the hard ceiling**. Title must not collide with the emblem: keep the title's right edge ≤ 1650 at 108 px; shrink to 96 px or wrap to ≤ 2 lines if longer.
+**Safe-area reconciliation (binding, Dec 2026; updated).** The reference's 182 px emblem breaches LAW 4. House standard: **D=103 at centre (1770,111.5)** → x 1710–1830 (right margin 90 px), y 60–163. **40px bottom padding** to the 203px band seam (top 60 >= 60px safe). Title at `TITLE_CY=108` unchanged. Do not reduce bottom padding below 20px; do not breach the 60px top safe edge. Title must not collide with the emblem: keep title right edge ≤ 1650 at 108 px; shrink or wrap if longer.
 
 - Title must not collide with the emblem: keep the title's right edge ≤ 1650 at 108 px; shrink to 96 px or wrap to ≤ 2 lines if longer.
 - The entire still must be visible inside the stage (1920×877). Contain-fit, centered; never cropped/clipped. If aspect leaves gutters, gutters are black stage.
@@ -66,7 +66,7 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 
 1. Fill `#ffffff`; fill stage `#000000` from y=203. Hard seam.
 2. Draw the item title centred at x=960, cap-box y 72–168, marker font, black.
-3. Draw the emblem: white backing disc → flat fill → 14 px black ring → original glyph; `D=140` at (1770,132).
+3. Draw the emblem: white backing disc → flat fill → 14 px black ring → original glyph; `D=103` at (1770,111.5), 40px bottom padding to band seam.
 4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. Gentle Ken Burns only if it keeps the full image within stage bounds; never reveal black edges or hide content. Hard cut on VO units.
 5. Occasional annotation only: **reactionary/commentary** (opinion reaction to narration), bold `* ` prefix, white on small black backing, bottom-left inside the image. No dry labels, no caption block, no decorative box/rim/sticker.
 6. Nothing else. No grain, vignette, paper, boil, watermark, credit text.
@@ -79,8 +79,8 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 - **2 rows × 5 columns** of circular icon cards in VO order: flat bright disc, thick black ring, original item glyph, marker label directly below.
 - `D ≈ 0.18·W ≈ 346`, capped so the grid clears the 60 px band: `D = min(0.18·W, (W−180−4g)/5)` with `g ≥ 36`.
 - Labels 40–46 px, centred, ≥ 28 px below the disc, ≤ 2 lines.
-- **Opening:** hold until the first VO word, then hard cut to item 1.
-- **Chapter recap:** the same grid reappears for **1.5–2.2 s** at each chapter start, with the current item at full opacity and the other nine at 22–30%; then hard cut to the chapter's first still. This is measured reference behaviour (white-pixel share ≈0.56 at 0 s, 110 s, 211 s) and is part of the format, not an optional flourish.
+- **Opening (hook):** word-synced, **exclusive transient pulses**. The roster starts all-dim; only the item named by the narrator lights up **while that word/phrase is spoken** (short fade in/out, ~0.35–0.7s pulse), then returns to all-dim. No hold across unrelated narration. No semantic spillover (e.g. "face" highlights beard only — never hat/hair powder unless those words are spoken). Map every highlight to an actual VO word timestamp.
+- **Chapter recap:** the same grid reappears for **1.5–2.2 s** at each chapter start, with the current item at full opacity and the other nine at 22–30%; then hard cut to the chapter's first still. This is measured reference behaviour (white-pixel share ≈0.56 at 0 s, 110 s, 211 s) and is part of the format, not an optional flourish. Recap/synthesis lists may use sequential one-at-a-time handoff when items are named in order.
 
 ## 4 · Chapter beat grammar
 

@@ -21,9 +21,10 @@ export const FONT = {
   sans: 'Inter',
 };
 
-export const EMBLEM_D = 96;
+export const EMBLEM_D = 103; // standard: 40px bottom padding to band seam, LAW 4 safe
 export const EMBLEM_CX = 1770;
-export const EMBLEM_CY = 108; // as close to band center as LAW 4 allows; balanced padding
+export const EMBLEM_CY = 111.5; // top 60 (safe), bottom 163 (40px padding to 203 band seam)
+export const TITLE_CY = 108;  // title vertical center unchanged
 
 // One generated subject image per item, iconified in code and reused by the
 // roster, the chapter band and the thumbnails.

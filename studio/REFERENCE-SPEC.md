@@ -20,7 +20,7 @@
 
 **The decisive measurement:** a 16:9 still is **1040×585** — exactly stage height × aspect. The still is scaled to **fill the full stage height** (`contain`), width follows the source aspect, and it is centred. Portrait stills are ~330×585; a 4:3 still is 780×585. The old "44% width" and "61% width" figures were both measurement artefacts (dark pixels inside a photo were being read as background). Use **stage-height fit**, capped at 92% frame width for ultra-wide plates.
 
-**Safe-area note (reconciled Dec 2026):** the reference's 182 px emblem at (1207,72) breaches LAW 4's 60 px outer band on both axes. We shrink/reposition: **D=96 at centre (1770,108)** → x 1722–1818 (right margin 102 px), y 60–156 (0px above 60px safe boundary, 47px bottom padding). Title and emblem share same vertical centre (`EMBLEM_CY=108`), as close to band center as LAW 4 allows.
+**Safe-area note (reconciled Dec 2026):** the reference's 182 px emblem at (1207,72) breaches LAW 4's 60 px outer band on both axes. We shrink/reposition: **D=103 at centre (1770,111.5)** → x 1710–1830 (right margin 90 px), y 60–163 (**40px bottom padding** to band seam, top 60 >= 60px safe). Title at `TITLE_CY=108`; emblem at `EMBLEM_CY=111.5`.
 
 ## 2. Chapter band
 

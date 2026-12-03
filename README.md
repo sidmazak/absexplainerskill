@@ -1,26 +1,59 @@
-﻿# absexplainerskill
+﻿# Flat-Icon Explainer Template
 
-Opuscar Studio — a code-drawn, topic-agnostic film studio for producing flat-icon explainer videos with Bun + @napi-rs/canvas + ffmpeg.
+A reusable **template + skill + codebase** for agents to create original flat-icon explainer videos in a consistent format and style.
 
-## What’s inside
+This repo is not a channel brand. It is a production-ready explainer format: white band + black stage, image-led chapters, word-synced roster pulses, reactionary annotations, licensed assets, and hard QA laws.
 
-- `studio/engine/` — reusable rendering/audio/composition engine
-- `studio/projects/` — per-project film sources (timings, world, audio, build, assets)
-- `studio/tools/` — ASR/TTS/safearea/delivery helpers
-- `.agents/skills/` — agent skills and format/studio rules
-- `AGENTS.md` — hard production laws and workflow
+## What this is for
 
-## Quick start
+- Create "Every..." list-collection explainers (8–12 distinct items) or other flat-icon explainer episodes.
+- Keep visual grammar consistent: 1920×1080, 203px white title band, 877px black stage, contain-fit stills, no on-frame credits.
+- Produce evidence-led, original videos with traceable claims and licensed assets.
+
+## Key files
+
+- `AGENTS.md` — hard production laws, workflow, and definition of done.
+- `explainerBible.md` — concept/template bible for the format.
+- `.agents/skills/flat-explainer-format/SKILL.md` — binding visual craft spec.
+- `.agents/skills/opuscar-video-studio/SKILL.md` — studio workflow.
+- `.agents/skills/research-sourcing/SKILL.md` — claim ledger / fact-check discipline.
+- `.agents/skills/get-image/SKILL.md` — licensed asset discovery.
+- `studio/engine/` — reusable rendering/audio/composition engine.
+- `studio/projects/` — per-episode projects.
+- `studio/tools/` — ASR/TTS/SRT/safearea/delivery helpers.
+
+## Format highlights
+
+- **Band/emblem standard:** `EMBLEM_D=103`, `EMBLEM_CX=1770`, `EMBLEM_CY=111.5`, `TITLE_CY=108` (40px bottom padding to 203px band seam, top >=60 safe).
+- **Intro roster:** word-synced exclusive transient pulses — only the named item bright while spoken; all others dim; no hold across unrelated narration; no semantic spillover.
+- **Stills:** contain-fit, full image visible, no crop/clip; Ken Burns capped to stage bounds.
+- **Annotations:** occasional only, reactionary/commentary, bold `* ` prefix, white on small black backing, bottom-left inside image.
+- **Captions:** SRT/CC sidecar only; no baked narration captions.
+- **Rights:** no AI-generated media except the narrow local flat-icon glyph carve-out documented in AGENTS/skills; real licensed assets required; credits in CSV + description; no on-frame credit/license text.
+
+## Quick start (existing project)
 
 ```bash
 bun install
 cd studio/projects/006-obsolete-taxes
-bun build.mjs --sheet
-bun build.mjs --preview
-bun build.mjs --yes
+bun build.mjs --sheet      # scene sheet / overview
+bun build.mjs --preview    # 30s preview
+bun build.mjs --yes        # full render (after confirmation)
+```
+
+## Verify published output
+
+```bash
+ffprobe -v error -count_frames -select_streams v:0 \
+  -show_entries stream=nb_read_frames,duration -of default=noprint_wrappers=1 \
+  public/film/<slug>/<slug>.mp4
+ffprobe -v error -select_streams a:0 \
+  -show_entries stream=duration -of default=noprint_wrappers=1 \
+  public/film/<slug>/<slug>.mp4
 ```
 
 ## Notes
 
-- No AI-generated media in films (see `AGENTS.md` LAW 1). Licensed real stock/plates are allowed with credits.
-- Large local models/caches, generated out/frames, and published MP4 binaries are gitignored.
+- Read `AGENTS.md` before making changes. It contains hard laws and incident-learned rules.
+- Large local models/caches, generated `out/` frames/chunks, and heavy binaries should stay out of git unless intentionally tracked.
+- Use this template to make original explainers, not copies of existing channels/videos.
