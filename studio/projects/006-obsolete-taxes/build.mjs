@@ -29,19 +29,28 @@ function ffprobeDuration(path) {
 }
 
 async function sheet() {
-  // LAW 14 step 1 — labelled contact sheet of every chapter's key pose + closing cards.
+  // LAW 14 step 1 — dense contact sheet for QC review.
   const OUT = join(HERE, '..', '..', '..', 'public', 'film', SLUG, 'stills');
   mkdirSync(OUT, { recursive: true });
-  const cells = [
-    ...T.chapters.map((c, i) => {
-      const w = T.preview?.[i] || [c.start, Math.min(c.end, c.start + 2.5)];
-      const t = w[0] + (w[1] - w[0]) * 0.5;
-      return { t, label: c.label, kind: i === 0 ? 'roster' : 'still' };
-    }),
-    { t: 487.5, label: 'More films from this series', kind: 'series' },
-    { t: 493.0, label: 'Subscribe', kind: 'cta' },
-  ];
-  const CELL_W = 600, CELL_H = 338, PAD = 16, LAB = 64, COLS = 3;
+  // Sample: chapter starts, midpoints, and every ~15s, plus every visual start for intro/synthesis/outro
+  const picks = new Map();
+  const add = (t, label, kind) => {
+    const k = Math.round(t * 10) / 10;
+    if (!picks.has(k)) picks.set(k, { t: k, label, kind });
+  };
+  for (const c of T.chapters) {
+    add(c.start + 0.15, c.label + ' (start)', c.kind === 'intro' ? 'roster' : 'still');
+    add(c.start + (c.end - c.start) * 0.35, c.label, c.kind === 'intro' ? 'roster' : 'still');
+    add(c.start + (c.end - c.start) * 0.7, c.label + ' (late)', c.kind === 'intro' ? 'roster' : 'still');
+  }
+  // every 12s
+  for (let t = 2; t < T.DUR - 1; t += 12) add(t, t.toFixed(1) + 's', 'sample');
+  // outro cards
+  add(487.5, 'Series card', 'series');
+  add(493.0, 'Subscribe CTA', 'cta');
+  const cells = [...picks.values()].sort((a,b)=>a.t-b.t);
+
+  const CELL_W = 480, CELL_H = 270, PAD = 12, LAB = 52, COLS = 4;
   const rows = Math.ceil(cells.length / COLS);
   const c = createCanvas(COLS * (CELL_W + PAD) + PAD, rows * (CELL_H + PAD + LAB) + PAD);
   const ctx = c.getContext('2d');
@@ -50,20 +59,21 @@ async function sheet() {
   const tmp = createCanvas(T.W, T.H);
   const tctx = tmp.getContext('2d');
   cells.forEach((cell, i) => {
-    drawFrame(tctx, T.W, T.H, cell.t);
+    drawFrame(tctx, T.W, T.H, Math.min(cell.t, T.DUR - 0.05));
     const x = PAD + (i % COLS) * (CELL_W + PAD);
     const y = PAD + Math.floor(i / COLS) * (CELL_H + PAD + LAB);
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, CELL_W, CELL_H); ctx.clip();
     ctx.drawImage(tmp, 0, 0, T.W, T.H, x, y, CELL_W, CELL_H);
     ctx.restore();
-    ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.strokeRect(x, y, CELL_W, CELL_H);
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, CELL_W, CELL_H);
     ctx.fillStyle = '#000';
-    ctx.font = 'bold 26px sans-serif';
-    ctx.fillText(cell.label, x, y + CELL_H + 30);
-    ctx.font = '22px sans-serif';
+    ctx.font = 'bold 20px sans-serif';
+    const lbl = cell.label.length > 28 ? cell.label.slice(0,27) + '…' : cell.label;
+    ctx.fillText(lbl, x, y + CELL_H + 22);
+    ctx.font = '16px sans-serif';
     ctx.fillStyle = '#555';
-    ctx.fillText(`${cell.t.toFixed(1)}s · ${cell.kind}`, x, y + CELL_H + 56);
+    ctx.fillText(cell.t.toFixed(1) + 's  ' + cell.kind, x, y + CELL_H + 44);
   });
   const file = join(OUT, 'overview-v2.png');
   writeFileSync(file, c.toBuffer('image/png'));

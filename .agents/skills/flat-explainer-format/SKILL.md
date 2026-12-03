@@ -1,6 +1,6 @@
 ---
 name: flat-explainer-format
-description: Binding craft spec for the "flat-icon explainer" format — 1920×1080 design space, white title band (18.75% height) + pure-black image-led stage, stills scaled to full stage height, marker-font chapter titles naming each list item, a flat circular item emblem, 7–9 hard-cut stills per chapter, a recurring 2×5 roster card, and SRT/CC sidecar captions (never burned in). For "Every …" titles, a list collection of ~8–12 items. Derived by direct pixel measurement of YouTube video Z80UbCmLZq4 ("abc explainer") and specified in studio/REFERENCE-SPEC.md. Use when a project declares `format: flat-icon-explainer`; AGENTS.md hard laws still win. Close-but-not-copy: never the reference's niche, wording, icons or watermarked imagery — only the visual grammar.
+description: Binding craft spec for the "flat-icon explainer" format — 1920×1080 design space, white title band (18.75% height) + pure-black image-led stage, stills full-image contain-fit (never cropped), marker-font chapter titles naming each list item, a flat circular item emblem, 7–9 hard-cut stills per chapter, a recurring 2×5 roster card, occasional * bold reactionary commentary annotations (bottom-left, inside the image), and SRT/CC sidecar captions (never burned in). For "Every …" titles, a list collection of ~8–12 items. Derived by direct pixel measurement of YouTube video Z80UbCmLZq4 ("abc explainer") and specified in studio/REFERENCE-SPEC.md. Use when a project declares `format: flat-icon-explainer`; AGENTS.md hard laws still win. Close-but-not-copy: never the reference's niche, wording, icons or watermarked imagery — only the visual grammar.
 ---
 
 # Flat-Icon Explainer — Format Profile (binding)
@@ -34,11 +34,11 @@ The stage carries only:
 
 1. the white band (item title + emblem),
 2. **one image at a time**, and
-3. at most one short annotation (a date, a number, a two-word label) drawn in flat sans inside the image's bbox + small pad — never a caption block, never a spoken sentence.
+3. **occasional annotations only** (not every image) — a short **reactionary/commentary** label (opinion reaction to the narration, Gen-Z/meme tone; not a dry informational label). Format: `* ` prefix, bold white text on small black backing, **bottom-left inside the image**. Never a caption block, never decorative box/rim/sticker.
 
 **No baked narration captions — ever.** Subtitles ship only as `assets/subtitles.en.srt`, timed from `assets/vo-timings.whisper.json`. Do not draw spoken words into frames, stills, sheets or thumbnails.
 
-LAW 9 is satisfied by the licensed stills; LAW 16 still bans credit text; LAW 8's collision test applies to band title vs emblem vs annotation only.
+LAW 9 is satisfied by the licensed stills; LAW 16 still bans credit text; LAW 8's collision test applies to band title vs emblem vs occasional annotation only.
 
 ## 1 · Design space & geometry (author in 1920×1080)
 
@@ -51,15 +51,15 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 | Chapter title | font ≈ 108, cap height ≈ 96, bbox y 72–168, centred x=960 | cap 64, bbox y 48–112 | marker font, black |
 | Emblem | `D = 182`, centre (1811, 108) | 121, centre (1207, 72) | 14 px black ring, flat fill, glyph |
 | Black stage | y ∈ [203, 1080], `h = 877` | 135–720 (585) | pure `#000000` |
-| Still | `h = 877` (full stage height), `w = 877 × aspect` | 585 | stage-height fit; cap `w ≤ 0.92·W` |
+| Still | contain-fit inside 1920×877 stage | — | **full image visible, never cropped/clipped**; letterbox as needed |
 | Roster card | 2×5 grid on white, `D = min(0.18·W, (W−180−4g)/5)` | grid at 0 s / 110 s / 211 s | 1.5–2.2 s at chapter starts |
-| Annotation | sans ≤ 26 px, 1 line, ≤ 40 chars | — | 72 px from bottom edge, white on black, no box/rim |
+| Annotation | bold sans, 1 line, `* ` reactionary commentary | — | bottom-left inside the image; occasional only; not a dry label |
 | Captions | **sidecar only** | — | §5 |
 
 **Safe-area reconciliation (binding, Dec 2026).** The reference's 182 px emblem at (1207,72) breaches LAW 4's 60 px outer band on both axes. We shrink/reposition: **D=140 at centre (1770,132)** → x 1700–1840 (right margin 80 px), y 62–202 (top margin 62 px). The disc bottom sits 1 px above the band seam, fully inside the white band. 140 is the maximum compliant size with the disc kept inside the band. A project may grow the disc to 160 only if its LAW 4 sweep still passes (centre (1760,132) → right 80, top 52 — fails; so 160 requires centre y ≥ 140, which crosses the seam; do not). **140 is the hard ceiling**. Title must not collide with the emblem: keep the title's right edge ≤ 1650 at 108 px; shrink to 96 px or wrap to ≤ 2 lines if longer.
 
 - Title must not collide with the emblem: keep the title's right edge ≤ 1650 at 108 px; shrink to 96 px or wrap to ≤ 2 lines if longer.
-- Stage still bottom is the frame bottom (877 tall, y 203–1080) — the image is flush to the bottom edge, exactly as measured. LAW 4 does not apply to photographic content at the frame edge in this profile **only if** the image is a licensed plate with no text; never place type there.
+- The entire still must be visible inside the stage (1920×877). Contain-fit, centered; never cropped/clipped. If aspect leaves gutters, gutters are black stage.
 - No caption box exists.
 
 ## 2 · Frame anatomy (draw order)
@@ -67,8 +67,8 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 1. Fill `#ffffff`; fill stage `#000000` from y=203. Hard seam.
 2. Draw the item title centred at x=960, cap-box y 72–168, marker font, black.
 3. Draw the emblem: white backing disc → flat fill → 14 px black ring → original glyph; `D=140` at (1770,132).
-4. Draw **one** still: `h=877`, `w=h×aspect`, `x=(1920−w)/2`, `y=203`. Crop, never stretch. **Ken Burns ≤5% total scale over the hold (±2.5% from base, deterministic eased)**. Base zoom 1.0–1.05×; no pan drift.
-5. Optional annotation (≤1 line, flat sans ≤26 px, 72 px from bottom edge, white on black, **no box, no rim**).
+4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. Gentle Ken Burns only if it keeps the full image within stage bounds; never reveal black edges or hide content. Hard cut on VO units.
+5. Occasional annotation only: **reactionary/commentary** (opinion reaction to narration), bold `* ` prefix, white on small black backing, bottom-left inside the image. No dry labels, no caption block, no decorative box/rim/sticker.
 6. Nothing else. No grain, vignette, paper, boil, watermark, credit text.
 
 For a **two-up** comparison inside one chapter (allowed at most once per chapter), split the still box into two stage-height images with a 40 px black gutter; never place text between them.
@@ -102,7 +102,7 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 - Hard cuts on VO sentence boundaries ±100 ms.
 - 7–9 stills per chapter; 8–14 s holds.
 - **Cut signature** alternates per still: push-in / pull-out / static, still aspect class (landscape / portrait / square), and annotation on/off. Never two consecutive stills with the same signature. Record the per-chapter sequence in `PROJECT.md`.
-- **Ken Burns per still**: base zoom 1.0–1.05×; scale drift ±2.5% over hold (eased). No pan. Max upscale 1.10×.
+- **Ken Burns per still**: gentle, but **full image must remain visible** — no cropping/clipping, no black-edge reveal. If contain-fit leaves no room, hold static.
 - SFX tick at cuts ≤ −12 dB; the music bed never stops.
 
 ## 7 · Palette (flat, locked)
@@ -114,7 +114,7 @@ One accent per item (roster disc + emblem share it); adjacent items alternate hu
 ## 8 · Typography (max two families)
 
 1. **Titles / labels:** OFL **Permanent Marker**, black; 108 px chapter titles; 40–46 px roster labels.
-2. **Annotation / SRT:** plain sans (Archivo). The annotation is the only on-frame sans.
+2. **Annotation / SRT:** plain sans (Archivo/Inter). Annotation is bold `* ` reactionary/commentary label on small black backing, bottom-left inside image; occasional only. SRT is sidecar only.
 3. No third family, no faux bold, no stroke-on-text, no per-letter animation.
 
 ## 9 · End card
@@ -131,7 +131,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 | Chapter title | "The Window Tax" — 108 px marker, ≤32 chars |
 | Icon id | tax-window — fill #0B3D91, glyph: 3 strokes |
 | Stills | 7 files · credits rows #07–#13 · holds 8–14 s |
-| Cut signature | push-in / portrait / annotation "1696" |
+| Cut signature | push-in / portrait / annotation "* 1696" |
 | Larger question | stated in S01, answered in S12 |
 | QC times | 42.0 cut · 43.0 readable · 50.0 pose · 58.0 exit |
 ```
@@ -148,9 +148,9 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 
 1. `SAFE AREA OK`; band 203±2; title centred ±4 and clear of the emblem.
 2. Emblem `D=140` at (1770,132): top/right ≥60 px; glyph legible at 25%.
-3. Every still `h=877±3`, `w=aspect×h±3`, centred ±3, flush bottom; annotation white sans on black, 72px from bottom edge, no box/rim.
+3. Every still is contain-fit inside 1920×877 stage, full image visible, no cropping/clipping at any frame; annotation occasional, bold `* ` reactionary commentary, bottom-left inside image.
 4. 7–9 stills per chapter; holds 8–14 s; cut signatures alternate; roster recap present at chapter starts and 1.5–2.2 s.
-5. Ken Burns base 1.0–1.05×; scale drift ±2.5% over hold; no pan; max upscale 1.10×.
+5. Ken Burns never crops/clips; full image visible at every frame.
 6. SRT parsed, timed, ≤2 lines, no credit text; zero baked captions.
 7. Credits CSV row per still/font/music; ≥1 licensed external asset; no AI media.
 8. Zero credit strings (grep `CC0|CC BY|PD|Museum|Archiv|Stock|CREDITS|SOURCES`).
@@ -158,7 +158,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 
 ## 13 · Kill list (instant fail)
 
-Wrong band height or still fit · still not flush to stage bottom · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · **annotation box/rim on stage** · credits on frame · emblem breaching 60 px · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · **Ken Burns >5% total scale or pan drift**.
+Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem breaching 60 px · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges.
 
 ## 14 · Thumbnail & emblem rules
 
@@ -205,7 +205,7 @@ Every flat-icon-explainer episode ships a **YouTube package** alongside the MP4:
 | **C: Bold double-rim** | 204 px discs, thin outer ring, heavier labels | Strongest at mobile feed size |
 
 ### 15.4 Thumbnail kill list (instant fail)
-Headline or subtitle on the thumb · arrows of any kind · a hero still replacing part of the grid · fewer or more than 10 items · missing labels · a medallion that differs from the film's emblem · credit/license text · logo/watermark · disc touching the frame edge · **annotation box/rim on stage in the rendered film**.
+Headline or subtitle on the thumb · arrows of any kind · a hero still replacing part of the grid · fewer or more than 10 items · missing labels · a medallion that differs from the film's emblem · credit/license text · logo/watermark · disc touching the frame edge · **annotation on every image / wrong annotation placement/style**.
 
 ### 15.5 Generation Pipeline
 ```bash

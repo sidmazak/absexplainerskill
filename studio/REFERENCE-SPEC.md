@@ -32,9 +32,9 @@
 ## 3. Stage
 
 - Pure black (#000) to the frame edge.
-- One image at a time, `contain`, stage-height fit, no border/frame/shadow/rounded corners.
-- Slow Ken Burns (≤5% scale over the hold) — motion is subtle enough that a 1 s sample can read as static.
-- No text, no captions, no logos burned into the stage. Narration is delivered as an SRT/CC sidecar.
+- One image at a time, **full-image contain-fit inside the stage** (1920×877). The **entire image must be visible** — never cropped, never clipped, never overflowing stage bounds. Letterbox/pillarbox as needed; no border/frame/shadow/rounded corners.
+- Gentle Ken Burns allowed only when it **keeps the full image inside the stage** (no crop/clip). If contain-fit leaves no room, hold static. Motion must never reveal black edges or hide any part of the image.
+- No narration captions/logos/credits burned into the stage. Narration is delivered as an SRT/CC sidecar.
 - Hard cuts only. No dissolves, wipes, grain, vignette or paper texture.
 
 ## 4. Cut rhythm (measured by 1 s frame differencing)
@@ -66,17 +66,17 @@
 ## 8. Our additions (house, allowed)
 
 - Original code-drawn emblem glyphs and reaction cards in the same flat grammar.
-- A single short annotation on the stage where a date/name is needed (≤1 line, sans, never a caption block).
+- Occasional annotations only (not every image): **reactionary/commentary** short bold label (opinion/reaction to narration, Gen-Z/meme tone; not a dry label), `* ` prefix, white text on small black backing, **bottom-left inside the image**. Never a caption block, never decorative box/rim/sticker.
 - SRT sidecar captions; no burned text.
-- Licensed stills only; credits off-frame (CSV + description).
+- Licensed stills only; credits off-frame (CSV + description). Stills must be contextually accurate to the beat (no anachronistic modern UI/spreadsheet screenshots).
 
 ## 9. QC checklist derived from this spec
 
 1. Band height 203 ±2 px at 1920×1080; hard edge; pure white.
 2. Title centred ±4 px, cap height 96 ±4 px, no wrap on any chapter.
 3. Emblem 182 ±4 px diameter, right edge ≤1830, ring ≥14 px, glyph legible at 25% scale.
-4. Stage pure black; still height 877 ±3 px; width = height × aspect ±3 px; centred ±3 px.
-5. No stage text except the one permitted annotation; zero credit/licence strings (grep).
+4. Stage pure black; full image visible inside 1920×877 stage (contain-fit), centred. **No cropping/clipping** at any frame, including during Ken Burns.
+5. Annotations occasional only: reactionary/commentary bold `* ` label, white on small black backing, bottom-left inside the image. Zero credit/licence strings (grep).
 6. Holds 8–14 s; cuts land on VO units; no dissolve, no fade, no grain.
 7. Roster card present at chapter starts, current item highlighted, 1.5–2.2 s.
 8. SRT exists; captions never burned.

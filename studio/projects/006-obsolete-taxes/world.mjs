@@ -113,21 +113,18 @@ function shotAnchor(variant) {
 
 function drawStill(ctx, v, t) {
   const frame = frameFor(v.dir, v.still);
-  const dur = v.end - v.start;
+  const dur = Math.max(0.001, v.end - v.start);
   const u = clamp((t - v.start) / dur);
   const e = easeInOut(u);
-  // Ken Burns: gentle drift, always >=1.0, total <=4% (no black edges, no over-zoom)
-  const zoom = 1.0 + 0.035 * e;
-  const { px, py } = shotAnchor(v.variant);
 
+  // Contain-fit: full image always visible inside stage, never cropped.
+  // Subtle Ken Burns zoom capped so image stays within stage bounds.
+  const maxZoom = Math.min(1920 / frame.width, STAGE_H / frame.height);
+  const zoom = Math.min(1.0 + 0.03 * e, maxZoom);
   const w = frame.width * zoom;
   const h = frame.height * zoom;
-  let dx;
-  let dy;
-  if (w > 1920) dx = (1920 - w) * px;
-  else dx = (1920 - w) / 2;
-  if (h > STAGE_H) dy = T.bandH + (STAGE_H - h) * py;
-  else dy = T.bandH + (STAGE_H - h) / 2;
+  const dx = (1920 - w) / 2;
+  const dy = T.bandH + (STAGE_H - h) / 2;
 
   ctx.save();
   ctx.beginPath();
@@ -143,34 +140,44 @@ function drawStill(ctx, v, t) {
   ctx.restore();
 
   if (v.note) {
-    const imgX = w > 1920 ? 0 : dx;
-    const imgW = Math.min(1920, w);
-    const imgBottom = h > STAGE_H ? 1080 : dy + h;
-    drawNote(ctx, v.note, imgX, imgW, imgBottom);
+    drawNote(ctx, v, dx, dy, w, h);
   }
 }
 
-// Single short annotation (REFERENCE-SPEC §8): ≤1 line, sans, white on black,
-// minimal & informative, no decorative box/rim. Small black backing for legibility.
-function drawNote(ctx, note, imgX, imgW, imgBottom) {
-  const maxW = Math.min(imgW - 144, 640);
-  if (maxW < 160) return;
+// Occasional annotation (user directive Dec 2026):
+// - not every image; only when it adds real info
+// - bold white text on small black backing
+// - prefix with * (Gen-Z/meme style marker)
+// - bottom-left, inside the image; no decorative box/rim/sticker
+function drawNote(ctx, v, imgX, imgY, imgW, imgH) {
+  const raw = String(v.note || '').trim();
+  if (!raw) return;
+  const text = '* ' + raw;
+
   let fs = 22;
-  ctx.font = `${fs}px "${FONT.sans}"`;
-  while (ctx.measureText(note).width > maxW && fs > 15) { fs -= 1; ctx.font = `${fs}px "${FONT.sans}"`; }
-  if (ctx.measureText(note).width > maxW) return;
-  const tw = ctx.measureText(note).width;
-  const x = Math.max(72, imgX + 72);
-  const y = 1080 - 60; // 60px from bottom edge
-  const padX = 14, padY = 10;
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.72)';
-  ctx.fillRect(x - padX, y - fs - padY + 2, tw + padX * 2, fs + padY * 2);
+  ctx.font = '700 ' + fs + 'px "' + FONT.sans + '"';
+  const maxW = Math.min(imgW - 96, 560);
+  while (ctx.measureText(text).width > maxW && fs > 15) { fs -= 1; ctx.font = '700 ' + fs + 'px "' + FONT.sans + '"'; }
+  let drawText = text;
+  if (ctx.measureText(drawText).width > maxW) {
+    while (drawText.length > 4 && ctx.measureText(drawText + '…').width > maxW) drawText = drawText.slice(0, -1);
+    drawText = drawText.trimEnd() + '…';
+  }
+  const tw = ctx.measureText(drawText).width;
+  const padX = 14, padY = 10;
+  const boxW = tw + padX * 2;
+  const boxH = fs + padY * 2;
+  const x = Math.max(imgX + 24, 24);
+  const y = Math.min(T.bandH + STAGE_H - boxH - 24, imgY + imgH - boxH - 24);
+
+  ctx.fillStyle = 'rgba(0,0,0,0.78)';
+  ctx.fillRect(x, y, boxW, boxH);
   ctx.fillStyle = PALETTE.white;
   ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
-  ctx.font = `${fs}px "${FONT.sans}"`;
-  ctx.fillText(note, x, y);
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 ' + fs + 'px "' + FONT.sans + '"';
+  ctx.fillText(drawText, x + padX, y + boxH / 2 + 1);
   ctx.restore();
 }
 
@@ -202,7 +209,8 @@ function spotAlphas(spots, t) {
     if (t + 1e-6 >= s.t) { prev = cur; cur = s; } else break;
   }
   const k = clamp((t - cur.t) / 0.22);
-  const alphaAt = (spot, i) => (spot.item < 0 ? 1 : i === spot.item ? 1 : 0.26);
+  // item: -1 = all bright, -2 = all dim, >=0 = only that item bright
+  const alphaAt = (spot, i) => (spot.item === -1 ? 1 : spot.item === -2 ? 0.26 : i === spot.item ? 1 : 0.26);
   if (!prev || k >= 1) return (i) => alphaAt(cur, i);
   return (i) => alphaAt(prev, i) + (alphaAt(cur, i) - alphaAt(prev, i)) * k;
 }

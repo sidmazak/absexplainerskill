@@ -218,33 +218,34 @@ export function drawCtaCard(ctx, W, H, t, t0) {
   ctx.save();
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, W, H);
-  const a = easeInOut(clamp((t - t0) / 0.50));
+  const a = easeInOut(clamp((t - t0) / 0.45));
   ctx.globalAlpha = a;
   ctx.fillStyle = '#000000';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `118px "${FONT.marker}"`;
-  ctx.fillText('SUBSCRIBE', W / 2, 360);
+  ctx.font = `132px "${FONT.marker}"`;
+  ctx.fillText('SUBSCRIBE', W / 2, 380);
 
-  const u1 = clamp((t - t0 - 0.30) / 0.35);
+  const u1 = clamp((t - t0 - 0.25) / 0.3);
   if (u1 > 0) {
     ctx.globalAlpha = a * u1;
-    ctx.font = `36px "${FONT.sans}"`;
-    ctx.fillText('LIKE  ·  SHARE  ·  FOLLOW', W / 2, 520);
+    ctx.font = `700 34px "${FONT.sans}"`;
+    ctx.fillStyle = '#111111';
+    ctx.fillText('LIKE  •  SHARE  •  FOLLOW', W / 2, 500);
   }
 
-  const u2 = clamp((t - t0 - 0.45) / 0.25);
+  const u2 = clamp((t - t0 - 0.35) / 0.3);
   if (u2 > 0) {
     ctx.globalAlpha = a * u2;
-    const glyphY = 640;
+    const glyphY = 660;
     const gx = W / 2;
     ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.save(); ctx.translate(gx - 90, glyphY); ctx.scale(0.75, 0.75); ctaHeart(ctx); ctx.restore();
-    ctx.save(); ctx.translate(gx, glyphY); ctx.scale(0.75, 0.75); ctaBell(ctx); ctx.restore();
-    ctx.save(); ctx.translate(gx + 90, glyphY); ctx.scale(0.75, 0.75); ctaShare(ctx); ctx.restore();
+    ctx.save(); ctx.translate(gx - 160, glyphY); ctx.scale(0.85, 0.85); ctaHeart(ctx); ctx.restore();
+    ctx.save(); ctx.translate(gx,        glyphY); ctx.scale(0.85, 0.85); ctaBell(ctx);  ctx.restore();
+    ctx.save(); ctx.translate(gx + 160, glyphY); ctx.scale(0.85, 0.85); ctaShare(ctx); ctx.restore();
   }
   ctx.restore();
 }

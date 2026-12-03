@@ -81,3 +81,8 @@ __pycache__/
 
 # embedded repos / local tool checkouts
 studio/tools/tts/xn-ptts/
+
+# project scratch plans
+studio/projects/**/_plan*.txt
+studio/projects/**/_anchor-warnings.txt
+studio/projects/**/_plan-problems.txt
