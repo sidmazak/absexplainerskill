@@ -1,0 +1,83 @@
+# dependencies
+node_modules/
+
+# output / generated
+out/
+dist/
+*.tgz
+studio/projects/**/out/
+studio/projects/**/frames/
+
+# logs/caches/env
+*.log
+dev.log
+.eslintcache
+.cache/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+coverage/
+*.lcov
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+nul
+NUL
+studio/projects/*/nul
+
+# scratch / analysis
+studio/projects/*/cmp_*.png
+studio/projects/*/ref*.png
+studio/projects/*/*_analysis.json
+studio/projects/*/camera_rail*.json
+studio/projects/*/new_camera_keys.json
+studio/projects/*/precise_camera_keys.json
+studio/projects/*/REPLICATION_STUDY.md
+studio/projects/*/REFERENCE_VS_RECONSTRUCTION.md
+studio/projects/*/BEAT_TABLE.md
+/frames/
+
+# large local / models / non-source
+/.skills/
+/models/*
+!/models/README.md
+/the-bravest-snack-in-history.mp4
+/ref_audio.aac
+
+# 001 prop source/derived (credited in CSV; keep local if reworking props)
+
+# local HF/transformers model cache
+.cache-whisper/
+
+# project-local model caches (ASR tool resolved CWD-relative before repo-root fix)
+studio/projects/*/models/
+
+# personal/local assets (not for public repo)
+/cover.png
+/profile.png
+
+# downloaded tool archives / release metadata (local only)
+/ptts-windows.zip
+/release.json
+
+# root scratch
+/_*.mjs
+/_*.txt
+/_*.json
+
+# large published binaries (GitHub 100MB limit; keep local canonical artifacts)
+public/film/**/*.mp4
+public/film/**/*.mov
+public/film/**/*.mkv
+public/film/**/*.webm
+
+# python cache
+__pycache__/
+*.pyc
+
+# embedded repos / local tool checkouts
+studio/tools/tts/xn-ptts/

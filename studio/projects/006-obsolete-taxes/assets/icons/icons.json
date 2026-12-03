@@ -1,0 +1,13 @@
+{
+  "_note": "Chosen SDXS-512 candidate per item. The generated file is a plain centred subject image; iconification (circular cover-crop + flat colour field + black rim) happens in art.mjs drawEmblem. Same file feeds roster, chapter band and thumbnails.",
+  "beard": { "seed": 137, "prompt": "a close portrait of a stern man with a thick dark beard and moustache, plain white background", "zoom": 1.0, "dy": 0 },
+  "hat": { "seed": 256, "prompt": "a black tricorne hat, centred, plain white background", "zoom": 1.02, "dy": 0 },
+  "powder": { "seed": 137, "prompt": "an eighteenth century powdered white wig on a wooden stand, centred, plain white background", "zoom": 1.04, "dy": 0 },
+  "window": { "seed": 42, "prompt": "a georgian sash window bricked up with red bricks, centred, plain white wall", "zoom": 1.34, "dy": 0 },
+  "hearth": { "seed": 137, "prompt": "a lit fireplace with a white stone mantel, centred, plain white wall", "zoom": 1.22, "dy": 0 },
+  "brick": { "seed": 256, "prompt": "a neat stack of red bricks, centred, plain white background", "zoom": 1.08, "dy": 0 },
+  "wallpaper": { "seed": 190, "prompt": "a roll of red damask wallpaper, centred, plain white background", "zoom": 1.10, "dy": 0 },
+  "cards": { "seed": 256, "prompt": "an ornate ace of spades playing card, centred, plain white background", "zoom": 1.06, "dy": 0 },
+  "soap": { "seed": 42, "prompt": "a rectangular bar of pale blue soap, centred, plain white background", "zoom": 1.12, "dy": 0 },
+  "salt": { "seed": 79, "prompt": "a small mound of coarse salt in a dark wooden bowl, centred", "zoom": 1.12, "dy": 0 }
+}

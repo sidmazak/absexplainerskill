@@ -1,0 +1,231 @@
+{
+  "reset": "2026-12-01",
+  "note": "Every project and published master present in the tree on 1 Dec 2026 was deleted on the user's instruction (003, 004 repackage, 005). This ledger restarts ideation under the channel bible's format-era pillars. Status: unchecked = not yet searched; checked = substantive-gap confirmed with the search terms and result recorded.",
+  "selected": "006-obsolete-taxes",
+  "ideas": [
+    {
+      "slug": "006-obsolete-taxes",
+      "title": "Every Absurd Tax You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records / odd inventions",
+      "thesis": "A tax is an invisible design brief: governments taxed light, heat, cleanliness, hair and cards, and the things they taxed changed shape. The code is still visible in the buildings, hats and decks around you.",
+      "items": ["Beard tax", "Window tax", "Hearth tax", "Brick tax", "Wallpaper tax", "Hat tax", "Hair-powder tax", "Playing-card tax", "Soap tax", "Salt tax"],
+      "status": "checked",
+      "evidence": "YouTube search 1 Dec 2026: 'weird taxes history' returns only small listicles (434, 25, 11, 1.1K, 2.6K views); 'window tax bricked up windows' returns 10:44/1.2K, 23:14/1 view, 3:46/47 views; no substantive 12–20 min ten-item collection with a design-brief thesis. Single-topic 'Roman Taxes Were Pretty Weird' (539K) is not a collection. Gap confirmed.",
+      "assets": "PD/CC portraits (Peter the Great), bricked-window photos, tax stamps, ace of spades duty cards, 18th-c. caricatures, Dandi March photographs; all traceable to Wikimedia Commons / National Archives / museum open access.",
+      "risk": "Claim discipline: each tax needs a primary or institutional source (UK Parliament, National Archives, gov.uk, Britannica); popular myths (e.g. 'beard tax tokens') must be verified, not repeated."
+    },
+    {
+      "slug": "phantom-lands",
+      "title": "Every Phantom Land You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Blank spaces on maps were filled with desire. Phantom lands are evidence of what mapmakers wanted to be true — and of how hard it is to delete a place once it is printed.",
+      "items": ["Thule", "Hy-Brasil", "Antillia", "Frisland", "Terra Australis", "El Dorado", "Prester John's kingdom", "Atlantis", "Lemuria", "Crocker Land"],
+      "status": "unchecked",
+      "evidence": "Phantom-island and lost-land videos exist; no ten-item 12–20 min collection confirmed yet. Check before greenlight.",
+      "assets": "PD maps (Behaim, Mercator, Ortelius), engravings, expedition photographs.",
+      "risk": "Must frame as belief/claim history, never as 'hidden truth'; Atlantis and Lemuria attract pseudoarchaeology."
+    },
+    {
+      "slug": "dead-colour-words",
+      "title": "Every Dead Colour Word You've Never Heard Of Explained",
+      "pillar": "forgotten scripts & languages",
+      "thesis": "Colour words are trade records. When the dye, the paint or the fashion died, the word died with it — and the survivors tell you which trades mattered.",
+      "items": ["Murrey", "Watchet", "Gridelin", "Filemot", "Goose-turd green", "Dead Spaniard", "Isabella", "Mazarine", "Solferino", "Puke"],
+      "status": "unchecked",
+      "evidence": "Colour-name etymology videos are popular (1.4M, 8.3M) but cover modern basic terms; a dead-lexicon collection is not confirmed. Check.",
+      "assets": "PD portraits and dress, dye-sample books, heraldic rolls, textile fragments.",
+      "risk": "Hex approximations vary by source; state that swatches are reconstructions, not measurements."
+    },
+    {
+      "slug": "obsolete-book-formats",
+      "title": "Every Obsolete Book Format You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "A book's shape is a folding problem. Folio, quarto and octavo are not sizes but instructions — and the paper trade, not literature, decided how books look.",
+      "items": ["Folio", "Quarto", "Octavo", "Duodecimo", "Broadside", "Chapbook", "Incunable", "Palimpsest", "Codex", "Scroll"],
+      "status": "unchecked",
+      "assets": "PD book photographs, folding diagrams (own), watermark scans, bindings from museum open access.",
+      "risk": "Requires precise bibliography; errors are easy to make and easy to check."
+    },
+    {
+      "slug": "guild-hallmarks",
+      "title": "Every Forgotten Hallmark You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Objects carry paperwork. A tiny stamp can prove who made a thing, when, where and whether they cheated — and the system outlived the guilds that invented it.",
+      "items": ["Sterling mark", "Maker's mark", "Assay office mark", "Date letter", "Duty mark", "Touchmark", "Pewter mark", "Customs seal", "Watermark", "Postmark"],
+      "status": "unchecked",
+      "assets": "Macro photographs of silver, pewter and paper marks from museum open access.",
+      "risk": "Fake-hallmark claims need care; do not accuse named makers."
+    },
+    {
+      "slug": "sea-monster-maps",
+      "title": "Every Sea Monster Mapmakers Invented Explained",
+      "pillar": "odd inventions & strange histories",
+      "thesis": "Sea monsters were map UI: they told a reader where the water was dangerous, unknown or simply not surveyed. They are warnings dressed as animals.",
+      "items": ["Olaus Magnus sea serpent", "Carta Marina whale", "Kraken", "Scylla", "Hippocampus", "Bishop fish", "Sea monk", "Ziphius", "Physeter", "Roc"],
+      "status": "unchecked",
+      "assets": "PD Carta Marina and Ortelius plates; enormous visual quality.",
+      "risk": "Overlaps phantom-lands; pick one, not both."
+    },
+    {
+      "slug": "dead-professions",
+      "title": "Every Dead Job You've Never Heard Of Explained",
+      "pillar": "odd inventions & strange histories",
+      "thesis": "Surnames are a census of dead jobs. The work vanished; the name stayed — and the tools are still in the language.",
+      "items": ["Cooper", "Wainwright", "Cordwainer", "Fuller", "Thatcher", "Ostler", "Farrier", "Knocker-up", "Leech collector", "Tosher"],
+      "status": "unchecked",
+      "evidence": "Weird-old-jobs videos exist and are popular; check for a ten-item collection before greenlight.",
+      "assets": "PD trade engravings, portraits, tool photographs.",
+      "risk": "Surnames do not map one-to-one to descent; avoid genealogy claims."
+    },
+    {
+      "slug": "obsolete-street-marks",
+      "title": "Every Obsolete Street Mark You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Cities are covered in dead UI: parish boundary marks, fire-insurance plaques, benchmark cuts, coal plates and tide marks. Each one was a working interface until it wasn't.",
+      "items": ["Parish boundary mark", "Fire-insurance plaque", "Ordnance benchmark", "Coal plate", "Tide mark", "Flood mark", "Curfew bell", "Watchman's box", "Milestone", "Turnpike marker"],
+      "status": "unchecked",
+      "assets": "Commons photographs (CC BY/CC0), PD ordnance maps.",
+      "risk": "Local-history sourcing; avoid claiming a specific plaque means more than it does."
+    },
+    {
+      "slug": "forgotten-hours",
+      "title": "Every Forgotten Hour of the Day You've Never Heard Of Explained",
+      "pillar": "esoteric history without the sermon",
+      "thesis": "Before clocks, the day was prayed, not counted. The names of the hours survive in bells, books and shift patterns long after the timetable died.",
+      "items": ["Matins", "Lauds", "Prime", "Terce", "Sext", "None", "Vespers", "Compline", "Cockcrow", "Gloaming"],
+      "status": "unchecked",
+      "assets": "Illuminated manuscripts (PD), bell towers, book of hours.",
+      "risk": "Religion-adjacent; keep it artefactual, not devotional."
+    },
+    {
+      "slug": "paper-sizes",
+      "title": "Every Forgotten Paper Size You've Never Heard Of Explained",
+      "pillar": "lost & suppressed technologies",
+      "thesis": "Paper was sold by name, not by measurement — foolscap, crown, demy, elephant — and the names encoded watermarks, taxes and snobbery. A4 is the exception that ate the market.",
+      "items": ["Foolscap", "Crown", "Demy", "Royal", "Elephant", "Imperial", "Atlas", "Pott", "Post", "A4"],
+      "status": "unchecked",
+      "assets": "Watermark close-ups, paper moulds, stationers' catalogues (PD).",
+      "risk": "Names varied by country and date; state the region and period for each."
+    },
+    {
+      "slug": "pre-metric-land",
+      "title": "Every Forgotten Land Measure You've Never Heard Of Explained",
+      "pillar": "odd inventions & strange histories",
+      "thesis": "Land was measured in work, not geometry: a hide was what a household needed, a virgate what a team could plough. The units are a record of agricultural technology.",
+      "items": ["Hide", "Virgate", "Carucate", "Oxgang", "Bovate", "Rood", "Perch", "Chain", "Furlong", "Manse"],
+      "status": "unchecked",
+      "assets": "PD estate maps, ploughing engravings, Domesday facsimile.",
+      "risk": "Domesday numbers are contested; use ranges and say so."
+    },
+    {
+      "slug": "telegraph-codes",
+      "title": "Every Dead Telegraph Code You've Never Heard Of Explained",
+      "pillar": "lost & suppressed technologies",
+      "thesis": "Before the internet, prices, news and love letters were compressed into code words. The codes died; the compression habit didn't.",
+      "items": ["Morse", "Baudot", "Murray code", "ABC telegraph", "Cooke & Wheatstone", "Hughes", "Commercial code", "Bentley's code", "Phillips code", "Sitor"],
+      "status": "unchecked",
+      "assets": "PD telegraph keys, codebooks, patent drawings.",
+      "risk": "Technical; needs clear diagrams to avoid a wall of text."
+    },
+    {
+      "slug": "customs-seals",
+      "title": "Every Forgotten Customs Seal You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "A seal is a promise that survives a journey. Customs seals, wax seals and lead bale seals are the paperwork of trust — and the first thing a smuggler forges.",
+      "items": ["Wax seal", "Bale seal", "Bull", "Lead seal", "Tally stick", "Customs house mark", "Excise stamp", "Consular seal", "Notary seal", "Privy seal"],
+      "status": "unchecked",
+      "assets": "Museum seal impressions (CC0), PD documents.",
+      "risk": "Sigillography is technical; keep to 10 clear examples."
+    },
+    {
+      "slug": "dead-filing-systems",
+      "title": "Every Dead Filing System You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Filing is power: the vertical file, the card catalogue and the pigeonhole decided who could be found — and who disappeared. Every filing system is a theory of the world.",
+      "items": ["Pigeonhole", "Vertical file", "Card catalogue", "Hollerith card", "Microfiche", "Docket", "Ledger", "Muniment chest", "Registry", "Index card"],
+      "status": "unchecked",
+      "assets": "Archive photographs, Hollerith cards, library interiors.",
+      "risk": "Abstract visuals; needs strong artefacts per chapter."
+    },
+    {
+      "slug": "ghost-stations",
+      "title": "Every Ghost Railway Station You've Never Heard Of Explained",
+      "pillar": "odd inventions & strange histories",
+      "thesis": "Closed stations are fossils of decisions: a curve, a competitor, a war. The network keeps the shape of arguments nobody remembers making.",
+      "items": ["Aldwych", "Broad Street", "Manchester Central", "Crystal Palace", "Nottingham Victoria", "Birmingham Snow Hill", "York Road", "Kingsway", "Post Office Railway", "Museum"],
+      "status": "unchecked",
+      "assets": "Commons photographs (CC BY-SA), PD maps, London Transport Museum (check licence).",
+      "risk": "UK-heavy; title must not imply global coverage."
+    },
+    {
+      "slug": "fog-signals",
+      "title": "Every Forgotten Sound Signal You've Never Heard Of Explained",
+      "pillar": "lost & suppressed technologies",
+      "thesis": "Before radio, the coast spoke in bells, guns and whistles. Each signal was a grammar of distance — and the fog is why it existed.",
+      "items": ["Fog bell", "Fog gun", "Siren", "Diaphone", "Reed horn", "Explosive signal", "Bell buoy", "Whistle buoy", "Lighthouse cannon", "Rocket line"],
+      "status": "unchecked",
+      "assets": "Commons lighthouse photographs, PD charts, Trinity House records.",
+      "risk": "Audio-led topic in a visual format; needs strong diagrams."
+    },
+    {
+      "slug": "boundary-stones",
+      "title": "Every Boundary Stone You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Borders were once maintained by walking them and hitting the stones. The stones are still there, and they record disputes no map admits.",
+      "items": ["Parish boundary stone", "Merestone", "March stone", "Borough stone", "County stone", "International boundary marker", "Tripoint", "No-man's land", "Boundary oak", "Perambulation"],
+      "status": "unchecked",
+      "assets": "Commons photographs, PD maps.",
+      "risk": "Overlaps phantom borders (rejected for saturation)."
+    },
+    {
+      "slug": "one-day-newspapers",
+      "title": "Every Newspaper That Died in a Day Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Some newspapers were printed once, for one event, and never again. They are the purest record of what a town thought was worth saying.",
+      "items": ["D-Day editions", "Titanic extras", "Moon landing extras", "Royal coronation issues", "Strike papers", "School papers", "Prison papers", "Regiment papers", "Exhibition dailies", "Obituary sheets"],
+      "status": "unchecked",
+      "assets": "PD newspaper scans, museum collections.",
+      "risk": "Category is fuzzy ('one-day' vs 'short-lived'); needs a strict definition."
+    },
+    {
+      "slug": "banknote-tricks",
+      "title": "Every Forgotten Banknote Trick You've Never Heard Of Explained",
+      "pillar": "lost & suppressed technologies",
+      "thesis": "A banknote is a stack of security tricks pretending to be paper. The tricks that failed are a history of forgery; the ones that survived are why your money feels odd.",
+      "items": ["Watermark", "Security thread", "Intaglio", "Guilloche", "Microlettering", "Colour-shift ink", "Hologram", "See-through register", "Serial check", "Tactile mark"],
+      "status": "unchecked",
+      "assets": "PD banknote scans (careful: some central banks claim rights), macro photographs.",
+      "risk": "Counterfeiting detail must stay descriptive, never instructional."
+    },
+    {
+      "slug": "wind-names",
+      "title": "Every Forgotten Wind Name You've Never Heard Of Explained",
+      "pillar": "esoteric history without the sermon",
+      "thesis": "Winds were named before they were measured. The names are a map of trade, fear and weather — and sailors used them as a calendar.",
+      "items": ["Trade winds", "Doldrums", "Horse latitudes", "Roaring forties", "Furious fifties", "Screaming sixties", "Mistral", "Sirocco", "Harmattan", "Chinook"],
+      "status": "unchecked",
+      "assets": "PD wind charts (Maury), ship paintings, meteorological diagrams.",
+      "risk": "Close to a geography listicle; needs a strong thesis."
+    },
+    {
+      "slug": "extinct-again",
+      "title": "Every 'Extinct' Animal Found Again Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Extinction is a claim about absence, and absence is hard to prove. Lazarus species are not just good news — they are lessons in how evidence fails.",
+      "items": ["Coelacanth", "Chacoan peccary", "Lord Howe Island stick insect", "Bermuda petrel", "Alagoas curassow", "Monterrey plover", "Takahe", "Cuban solenodon", "New Guinea singing dog", "Wallace's giant bee"],
+      "status": "unchecked",
+      "assets": "Museum specimens (CC0), field photographs (CC BY), IUCN range maps.",
+      "risk": "Nature genre is crowded on YouTube; verify gap."
+    },
+    {
+      "slug": "coin-depictions",
+      "title": "Every Forgotten Coin Forgery You've Never Heard Of Explained",
+      "pillar": "suppressed & misfiled records",
+      "thesis": "Coins are the most forged objects in history. Each era's fakes record what the state could not control — metal, trust or borders.",
+      "items": ["Fourrée", "Clipped coin", "Plugged coin", "Cast copy", "Electrotype", "Counterstamp", "Siege money", "Token", "Notgeld", "Slug"],
+      "status": "unchecked",
+      "assets": "Museum coin photographs (CC0), PD engravings.",
+      "risk": "Numismatics; needs precise images."
+    }
+  ]
+}
