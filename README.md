@@ -25,7 +25,7 @@ This repo is not a channel brand. It is a production-ready explainer format: whi
 ## Format highlights
 
 - **Band/emblem standard:** `EMBLEM_D=103`, `EMBLEM_CX=1770`, `EMBLEM_CY=111.5`, `TITLE_CY=108` (40px bottom padding to 203px band seam, top >=60 safe).
-- **Intro roster:** word-synced exclusive transient pulses — only the named item bright while spoken; all others dim; no hold across unrelated narration; no semantic spillover.
+- **Intro roster:** all-bright by default. Word-synced exclusive transient pulses — named item stays full alpha while spoken, all other emblems+labels dim; everything returns to full alpha after the word. No hold across unrelated narration; no semantic spillover.
 - **Stills:** contain-fit, full image visible, no crop/clip; Ken Burns capped to stage bounds.
 - **Annotations:** occasional only, reactionary/commentary, bold `* ` prefix, white on small black backing, bottom-left inside image.
 - **Captions:** SRT/CC sidecar only; no baked narration captions.

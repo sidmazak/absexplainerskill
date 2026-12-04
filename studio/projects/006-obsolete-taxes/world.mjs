@@ -203,9 +203,11 @@ function roundRect(ctx, x, y, w, h, r) {
 // Opener: `spots` are explicit highlight cues ({t, item}) driven by the words
 // that name a subject ("face", "windows", "the beard"). The roster is never a
 // static card for the length of the hook.
-// Each spot is a transient EXCLUSIVE pulse: only the named item is bright
-// while the narrator says that word, everything else dim. No hold across
-// unrelated narration, no semantic spillover (face!=hat/hair powder).
+// Default: ALL items fully visible (emblems + labels at full alpha).
+// Each spot is a transient EXCLUSIVE pulse: when narrator names an item,
+// that item stays full alpha and ALL others dim; after the word, everything
+// returns to full alpha. No hold across unrelated narration, no semantic
+// spillover (face!=hat/hair powder).
 function spotAlphas(spots, t) {
   const FADE = 0.18;
   const MIN_PULSE = 0.35;
@@ -225,7 +227,9 @@ function spotAlphas(spots, t) {
     const strength = clamp(fadeIn * fadeOut);
     if (strength > k) { k = strength; active = s.item; }
   }
-  return (i) => 0.26 + 0.74 * (active === i ? k : 0);
+  // Default: all fully visible. During pulse, only the named item stays full alpha; others dim.
+  if (active == null) return () => 1.0;
+  return (i) => (i === active ? 1.0 : 0.26 + 0.74 * (1 - k));
 }
 
 function rosterAlphas(v, t) {

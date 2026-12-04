@@ -90,54 +90,47 @@ For `format: flat-icon-explainer`, `.agents/skills/flat-explainer-format/SKILL.m
 
 ## YouTube deliverables pipeline (mandatory for all films)
 
-After FINAL-FILE LAW passes, every film produces a **YouTube package** in `studio/projects/<slug>/`:
+After FINAL-FILE LAW passes, produce one clean YouTube package. **No redundancy**: one canonical project source + one published package.
 
-### Required files
+### Canonical files
 | File | Purpose |
 |------|---------|
-| `YOUTUBE.md` | Complete metadata: SEO title, description with chapters/sources/credits, tags, hashtags, playlist recs, pinned comment |
-| `assets/thumbnails/thumb_A.png` | Variant A: bare white 2×5 roster grid — 1280×720 |
-| `assets/thumbnails/thumb_B.png` | Variant B: bordered roster card on off-white — 1280×720 |
-| `assets/thumbnails/thumb_C.png` | Variant C: bold double-rim roster — 1280×720 |
-| `assets/subtitles.en.srt` | Sidecar captions (from `vo-timings.whisper.json`) |
-| `assets/assets-credits.csv` | Every still, icon and music recording (LAW 9 / 16) |
+| `studio/projects/<slug>/YOUTUBE.md` | Canonical metadata: title, description, chapters, sources/music/asset credits, tags, hashtags, checklist |
+| `studio/projects/<slug>/assets/thumbnails/thumb_A.png` | Variant A: bare white 2×5 roster grid — 1280×720 |
+| `studio/projects/<slug>/assets/thumbnails/thumb_B.png` | Variant B: bordered roster card on off-white — 1280×720 |
+| `studio/projects/<slug>/assets/thumbnails/thumb_C.png` | Variant C: bold double-rim roster — 1280×720 |
+| `studio/projects/<slug>/assets/subtitles.en.srt` | Sidecar captions (from `vo-timings.whisper.json`) |
+| `studio/projects/<slug>/assets/assets-credits.csv` | Every still, icon and music recording (LAW 9/16) |
+
+### Published package (single location)
+`public/film/<slug>/youtube-package/` contains only: `YOUTUBE.md`, `subtitles.en.srt`, `thumb_A.png`, `thumb_B.png`, `thumb_C.png`, `assets-credits.csv`.  
+**Do not** leave loose duplicate `YOUTUBE.md`/thumb/SRT files in `public/film/<slug>/` root.
+
+### YOUTUBE.md quality rules (prevent broken markup)
+- Clean Markdown only — **no `//` comments**, no HTML/script debris, no garbled encoding.
+- Chapters must match **actual timings** (compute from `timings.mjs` / final cut), include real end cards; **no stale/dead-slogan chapters**.
+- Facts only: verify runtime, credits, music, asset counts, tool names before writing.
+- No on-frame credit/license text in the film; description/CSV carry attribution.
 
 ### Generation
 ```bash
-# In project dir (uses the same emblems as the film — one asset everywhere)
 bun thumbnail.mjs A
 bun thumbnail.mjs B
 bun thumbnail.mjs C
 ```
 
 ### Thumbnail design system (per `.agents/skills/flat-explainer-format/SKILL.md` §14–15)
-**Canvas**: 1280×720 | **Background**: pure white (#FFFFFF); off-white only in the card variant
-**Content**: the full 2×5 grid of the episode's own iconified emblems — no headline, subtitle, arrow, badge, logo or credit text
-**Emblems**: `art.mjs drawEmblem` — circular cover-crop of the item's generated subject image, flat colour field, thick black rim, marker label beneath
-**Geometry**: disc ≈198 px (15.5–17% W), rim ≈7% of D, labels ≤2 lines, ≥40 px side margin, ≥60 px bottom margin
-**Exactly three variants** — never five, never ten, never a poster with a headline.
-
-| Variant | Treatment | Use |
-|---------|-----------|-----|
-| **A: Bare grid** | Pure white, 198 px discs | Default; best small-size legibility |
-| **B: Bordered card** | White rounded card + black keyline on #F1F1EE | Reads as a collection / textbook plate |
-| **C: Bold double-rim** | 204 px discs, thin outer ring, heavier labels | Strongest at mobile feed size |
+**Canvas**: 1280×720 | **Background**: pure white (#FFFFFF); off-white only in card variant.  
+**Content**: full 2×5 grid of episode's own iconified emblems — no headline, subtitle, arrow, badge, logo or credit text.  
+**Exactly three variants**: A bare grid, B bordered card, C bold double-rim.
 
 ### Emblem law (006 defect)
-One generated subject image per item, iconified in code and reused byte-for-byte in the intro roster, chapter recap, band emblem and every thumbnail. `art.mjs` owns `ICON_IMAGES`; never declare a second icon map in `world.mjs` or `thumbnail.mjs`. The model is prompted for a **plain centred picture of the subject only** — never for a "flat icon"/"line art"/circle; the circular mask, colour field and rim are code.
-
-### Metadata standards (YOUTUBE.md)
-- **Title**: ≤100 chars, front-loaded keywords, format `Every [Adjective] [Category] You've Never Heard Of Explained | Item1, Item2 & More`
-- **Description**: Chapters with timestamps, full source list with links, music credits, production credits, pinned comment template
-- **Tags**: ≤500 chars, comma-separated, specific + broad
-- **Hashtags**: 3-5 in description, 10+ in community post
-- **Playlists**: Series playlist (`Every [X] You've Never Heard Of Explained`) + 3-4 topic playlists per episode
-- **A/B Test**: A→B→C rotation; start with A for the first 24h
+One generated subject image per item, iconified in code and reused byte-for-byte in intro roster, chapter recap, band emblem and every thumbnail. `art.mjs` owns `ICON_IMAGES`; never declare a second icon map in `world.mjs` or `thumbnail.mjs`.
 
 ### Definition of Done addition
 After FINAL-FILE LAW passes:
-1. Generate all 3 thumbnails → verify 1280×720, <1MB each, every disc matches the film's emblem
-2. Write/update `YOUTUBE.md` with episode-specific data
-3. Verify `assets/subtitles.en.srt` exists and parses
-4. Verify `assets/assets-credits.csv` covers stills + icons + music
-5. Copy `YOUTUBE.md`, `thumb_A/B/C.png`, `subtitles.en.srt` and the credits CSV to `public/film/<slug>/youtube-package/`
+1. Generate 3 thumbnails → verify 1280×720, <1MB, emblems match film.
+2. Write/update canonical `YOUTUBE.md` (clean markdown, correct chapters/times).
+3. Verify `assets/subtitles.en.srt` exists and parses.
+4. Verify `assets/assets-credits.csv` covers stills + icons + music.
+5. Copy package files into `public/film/<slug>/youtube-package/`; remove loose duplicate YouTube/thumb/SRT files from `public/film/<slug>/` root.
