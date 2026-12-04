@@ -1,4 +1,6 @@
-# BEATS — <Title> (creative contract)
+# BEATS
+
+> LAW 11/14: No placeholders/fillers in sheet, preview, or final. Every chapter needs sufficient licensed contextual real stills before sheet/preview; code graphics may supplement, never replace missing imagery. — <Title> (creative contract)
 
 One continuous camera move across the board. Times come from `timings.mjs`.
 Every row is a complete **shot card** (LAW 8) — a beat without one is not rendered. Craft bible: `.agents/skills/cinematic-motion-graphics/SKILL.md`.

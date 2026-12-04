@@ -9,6 +9,7 @@
 | # | slug | title | status | format |
 |---|------|-------|--------|--------|
 | 006 | `006-obsolete-taxes` | Every Absurd Tax You've Never Heard Of Explained | **GREENLIT** — originality checked 1 Dec 2026 (only small listicles exist; no substantive 10-item collection with the design-brief thesis) | flat-icon-explainer · 1920×1080 · target 15–17 min |
+| 007 | `007-ridiculous-office-rules` | Every Ridiculous Office Rule You've Never Heard Of Explained | **IN PRODUCTION** — scaffolded 4 Dec 2026; research/VO/timings/core code drafted; assets/SOURCES verification/preview gate pending | flat-icon-explainer 1920×1080 target 6–8 min |
 
 **Larger question (the spine):** *A tax is an invisible design brief. Governments taxed light, heat, cleanliness, hair and cards — and the things they taxed changed shape. What is today's tax code quietly redesigning?*
 

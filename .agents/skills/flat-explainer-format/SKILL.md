@@ -158,7 +158,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 
 ## 13 · Kill list (instant fail)
 
-Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem breaching 60 px · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges.
+**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem breaching 60 px · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges.
 
 ## 14 · Thumbnail & emblem rules
 

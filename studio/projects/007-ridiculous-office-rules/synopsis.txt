@@ -1,0 +1,27 @@
+TITLE: Every Ridiculous Office Rule You've Never Heard Of Explained
+SLUG: 007-ridiculous-office-rules
+FORMAT: Flat-icon explainer · 1920×1080 · 30 fps · H.264/AAC · SRT sidecar
+RUNTIME: TBD (LAW 2: VO duration)
+MASTER: public/film/007-ridiculous-office-rules/007-ridiculous-office-rules.mp4
+
+LOGLINE
+A witty, evidence-led tour of ten absurd office rules — from 44-page dress codes to home inspectors — asking when workplace rules stop organizing work and start managing people.
+
+SUMMARY
+This flat-icon explainer collects ten real, reported workplace rules and traces one pattern: control dressed up as professionalism. Each chapter names one rule, shows licensed visual evidence/imagery, and keeps claims attributed and hedged where reporting is limited.
+
+EDITORIAL STANDARD
+Reported cases are identified as reported. Ridicule targets rules and policy logic, never workers. No on-frame credit/license text (LAW 16); attribution lives in assets/assets-credits.csv and the published description.
+
+CONTRIBUTORS
+Direction / design / code: Opuscar Studio agent workflow
+Writing / research: agent + claim ledger (SOURCES.md)
+Narration: local Kokoro TTS (am_michael)
+Picture: canvas compositing, flat-icon format, licensed stills
+Sound: synthesized SFX + PD/CC0 classical music bed (ducked under VO)
+Encoding: ffmpeg / @napi-rs/canvas pipeline
+
+SOURCE RECORD
+- SOURCES.md (claim ledger)
+- assets/assets-credits.csv (asset licenses, authors, URLs)
+- YOUTUBE.md (published description/chapters)
