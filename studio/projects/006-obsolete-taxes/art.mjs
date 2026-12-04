@@ -182,36 +182,67 @@ export function drawSeriesCard(ctx, W, H, t, t0, items) {
   ctx.restore();
 }
 
-function ctaHeart(ctx) {
+function roundRectPath(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
-  ctx.moveTo(0, 70);
-  ctx.bezierCurveTo(-112, -8, -76, -96, 0, -34);
-  ctx.bezierCurveTo(76, -96, 112, -8, 0, 70);
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function ctaLike(ctx) {
+  // thumbs up
+  ctx.beginPath();
+  ctx.roundRect(-52, -10, 28, 72, 6); // cuff
+  ctx.moveTo(-24, -10);
+  ctx.lineTo(-24, 58);
+  ctx.lineTo(38, 58);
+  ctx.quadraticCurveTo(56, 58, 60, 42);
+  ctx.lineTo(70, 8);
+  ctx.quadraticCurveTo(74, -6, 58, -10);
+  ctx.lineTo(18, -10);
+  ctx.lineTo(24, -44);
+  ctx.quadraticCurveTo(28, -62, 12, -66);
+  ctx.quadraticCurveTo(-2, -68, -8, -54);
+  ctx.lineTo(-24, -10);
   ctx.closePath();
   ctx.stroke();
 }
-function ctaBell(ctx) {
+function ctaSubscribeBell(ctx) {
+  // bell
   ctx.beginPath();
-  ctx.moveTo(-48, 70);
-  ctx.lineTo(-48, -20);
-  ctx.quadraticCurveTo(-48, -60, 0, -60);
-  ctx.quadraticCurveTo(48, -60, 48, -20);
-  ctx.lineTo(48, 70);
+  ctx.moveTo(-44, 36);
+  ctx.quadraticCurveTo(-44, -10, -20, -34);
+  ctx.quadraticCurveTo(0, -54, 20, -34);
+  ctx.quadraticCurveTo(44, -10, 44, 36);
+  ctx.lineTo(54, 50);
+  ctx.lineTo(-54, 50);
   ctx.closePath();
-  ctx.moveTo(-12, 70);
-  ctx.lineTo(-12, 20);
-  ctx.lineTo(12, 20);
-  ctx.lineTo(12, 70);
+  ctx.moveTo(-12, 54);
+  ctx.quadraticCurveTo(0, 72, 12, 54);
+  ctx.moveTo(0, -54);
+  ctx.lineTo(0, -66);
   ctx.stroke();
 }
-function ctaShare(ctx) {
+function ctaShareArrow(ctx) {
+  // share arrow
   ctx.beginPath();
-  ctx.moveTo(-56, -56);
-  ctx.lineTo(56, 56);
-  ctx.moveTo(-56, 56);
-  ctx.lineTo(56, -56);
-  ctx.moveTo(-56, 0);
-  ctx.lineTo(56, 0);
+  ctx.moveTo(20, -50);
+  ctx.lineTo(58, -50);
+  ctx.lineTo(58, -12);
+  ctx.moveTo(58, -50);
+  ctx.lineTo(4, 4);
+  ctx.moveTo(-10, -34);
+  ctx.lineTo(-40, -34);
+  ctx.quadraticCurveTo(-56, -34, -56, -18);
+  ctx.lineTo(-56, 44);
+  ctx.quadraticCurveTo(-56, 60, -40, 60);
+  ctx.lineTo(22, 60);
+  ctx.quadraticCurveTo(38, 60, 38, 44);
+  ctx.lineTo(38, 20);
   ctx.stroke();
 }
 
@@ -221,32 +252,38 @@ export function drawCtaCard(ctx, W, H, t, t0) {
   ctx.fillRect(0, 0, W, H);
   const a = easeInOut(clamp((t - t0) / 0.45));
   ctx.globalAlpha = a;
-  ctx.fillStyle = '#000000';
+  const cx = W / 2;
+  const red = '#E53935'; // YouTube-associated red accent
+
+  // SUBSCRIBE pill
+  ctx.fillStyle = red;
+  roundRectPath(ctx, cx - 300, 300, 600, 120, 60);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = `132px "${FONT.marker}"`;
-  ctx.fillText('SUBSCRIBE', W / 2, 380);
+  ctx.font = `700 72px "${FONT.sans}"`;
+  ctx.fillText('SUBSCRIBE', cx, 362);
 
   const u1 = clamp((t - t0 - 0.25) / 0.3);
   if (u1 > 0) {
     ctx.globalAlpha = a * u1;
     ctx.font = `700 34px "${FONT.sans}"`;
     ctx.fillStyle = '#111111';
-    ctx.fillText('LIKE  •  SHARE  •  FOLLOW', W / 2, 500);
+    ctx.fillText('LIKE  •  SHARE  •  FOLLOW', cx, 500);
   }
 
   const u2 = clamp((t - t0 - 0.35) / 0.3);
   if (u2 > 0) {
     ctx.globalAlpha = a * u2;
     const glyphY = 660;
-    const gx = W / 2;
-    ctx.strokeStyle = '#000000';
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = 6;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.save(); ctx.translate(gx - 160, glyphY); ctx.scale(0.85, 0.85); ctaHeart(ctx); ctx.restore();
-    ctx.save(); ctx.translate(gx,        glyphY); ctx.scale(0.85, 0.85); ctaBell(ctx);  ctx.restore();
-    ctx.save(); ctx.translate(gx + 160, glyphY); ctx.scale(0.85, 0.85); ctaShare(ctx); ctx.restore();
+    ctx.save(); ctx.translate(cx - 180, glyphY); ctx.scale(0.82, 0.82); ctaLike(ctx); ctx.restore();
+    ctx.save(); ctx.translate(cx,       glyphY); ctx.scale(0.82, 0.82); ctx.strokeStyle = red; ctaSubscribeBell(ctx); ctx.restore();
+    ctx.save(); ctx.translate(cx + 180, glyphY); ctx.scale(0.82, 0.82); ctx.strokeStyle = '#111111'; ctaShareArrow(ctx); ctx.restore();
   }
   ctx.restore();
 }

@@ -32,23 +32,31 @@ async function sheet() {
   // LAW 14 step 1 — dense contact sheet for QC review.
   const OUT = join(HERE, '..', '..', '..', 'public', 'film', SLUG, 'stills');
   mkdirSync(OUT, { recursive: true });
-  // Sample: chapter starts, midpoints, and every ~15s, plus every visual start for intro/synthesis/outro
+  // LAW 14: overview must cover the WHOLE video start→end, including final scene.
+  // Sample every visual midpoint + chapter starts, so no scene is missing.
   const picks = new Map();
   const add = (t, label, kind) => {
-    const k = Math.round(t * 10) / 10;
-    if (!picks.has(k)) picks.set(k, { t: k, label, kind });
+    const k = Math.round(Math.min(t, T.DUR - 0.05) * 10) / 10;
+    const key = k.toFixed(1);
+    if (!picks.has(key)) picks.set(key, { t: k, label, kind });
   };
   for (const c of T.chapters) {
-    add(c.start + 0.15, c.label + ' (start)', c.kind === 'intro' ? 'roster' : 'still');
-    add(c.start + (c.end - c.start) * 0.35, c.label, c.kind === 'intro' ? 'roster' : 'still');
-    add(c.start + (c.end - c.start) * 0.7, c.label + ' (late)', c.kind === 'intro' ? 'roster' : 'still');
+    add(c.start + 0.12, `${c.label} (start)`, c.kind || 'chapter');
+    for (const v of c.visuals) {
+      const mid = v.start + (v.end - v.start) * 0.5;
+      const label = v.kind === 'end' ? 'End card'
+        : v.kind === 'series' ? 'Series card'
+        : v.kind === 'cta' ? 'Subscribe CTA'
+        : v.kind === 'roster' ? `${c.label} roster`
+        : (v.note || c.label);
+      add(mid, label, v.kind || 'still');
+    }
+    add(c.end - 0.12, `${c.label} (end)`, c.kind || 'chapter');
   }
-  // every 12s
-  for (let t = 2; t < T.DUR - 1; t += 12) add(t, t.toFixed(1) + 's', 'sample');
-  // outro cards
-  add(487.5, 'Series card', 'series');
-  add(493.0, 'Subscribe CTA', 'cta');
-  const cells = [...picks.values()].sort((a,b)=>a.t-b.t);
+  // ensure absolute first and last frames
+  add(0.1, 'Opening', 'opening');
+  add(T.DUR - 0.1, 'Final frame', 'final');
+  const cells = [...picks.values()].sort((a, b) => a.t - b.t);
 
   const CELL_W = 480, CELL_H = 270, PAD = 12, LAB = 52, COLS = 4;
   const rows = Math.ceil(cells.length / COLS);

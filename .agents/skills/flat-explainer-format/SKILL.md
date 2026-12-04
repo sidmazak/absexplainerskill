@@ -23,7 +23,7 @@ Episodes titled **"Every [adjective] [category] You've Never Heard Of Explained"
 3. **The emblem is item-specific**: unique original glyph + unique flat colour, reused on the roster card and the chapter disc under the same `icon id`.
 4. **Every chapter carries its own licensed stills** (7–9, §6); no photo is reused across two items unless it is the same artefact shown in a different crop, and that reuse is logged.
 5. **All items serve one larger question**, stated in the framing chapter and answered in the synthesis.
-6. **A synthesis / end card closes the collection** (§9): title + one question, one short synthesis line, then a clear CTA card (subscribe / like / share / follow). No credits block. **Never end on a dead slogan card** like "That's the point" — the final frame must be an actionable follow-up CTA.
+6. **A synthesis / end card closes the collection** (§9): title + one question, one short synthesis line, then a clear CTA card (subscribe / like / share / follow). No credits block. **Never end on a dead slogan card - final frame must be an actionable CTA (subscribe/like/share/follow) with proper YouTube-oriented icons (thumbs up, subscribe bell, share arrow) and YouTube red accent (#E53935); no random/unsuitable icons.
 7. **Hard cuts only.** No rails, so LAW 10's transit rule does not apply; its anti-monotone intent is honoured at cut level (§6).
 
 A beat whose shot card does not name its item, `icon id`, still and the larger question is not renderable (LAW 8).
@@ -87,7 +87,7 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 - **One item per chapter**, 7–9 stills, one emblem, one title. The band is stable across the chapter's cuts; only the stage changes.
 - Chapter title ≤ 32 characters, ≤ 2 lines, names the item.
 - Emblem glyph: 2–5 strokes, unique, no logo, no religious symbol, no traced reference icon.
-- Holds **8–14 s**; cuts land on VO units. A chapter with <6 stills fails the density bar; >10 stills starts to feel like a slideshow.
+- Holds: annotated/commentary visuals target **>=3.0s** (2.4s floor in tight chapters), other still/graphic/roster visuals target **>=2.5s** (2.0s floor in tight chapters). Typical 8–14s where VO allows; cuts land on VO units. No unreadable flash holds.
 - No dissolve, wipe, zoom-through or rail.
 
 ## 5 · Captions: sidecar only
@@ -103,7 +103,7 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 - 7–9 stills per chapter; 8–14 s holds.
 - **Cut signature** alternates per still: push-in / pull-out / static, still aspect class (landscape / portrait / square), and annotation on/off. Never two consecutive stills with the same signature. Record the per-chapter sequence in `PROJECT.md`.
 - **Ken Burns per still**: gentle, but **full image must remain visible** — no cropping/clipping, no black-edge reveal. If contain-fit leaves no room, hold static.
-- SFX tick at cuts ≤ −12 dB; the music bed never stops.
+- **SFX:** soft natural **page-turn only on intra-topic image/asset transitions where the displayed asset actually changes** (skip same still/asset key), very subtle ambient gain ~0.04–0.06, short/dry/no harsh click/tail; soft **bell/ping only on scene/topic transitions** (chapter-to-chapter); no blink/ping/soft tick on every cut; dedupe by timestamp+kind; no stacked/delayed transition sounds. Music bed never stops; bed gain tuned under VO, non-competing (typ. 0.12–0.20, default ~0.15).
 
 ## 7 · Palette (flat, locked)
 

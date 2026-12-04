@@ -129,14 +129,30 @@ export function ping() {
 }
 
 export function pageTurn() {
-  const n = sec(0.32);
-  // Proper page turn: paper rustle (broadband) + sharp flip transient + subtle low thump
-  const rustle = mul(bandpass(noiseBuf(n), 0.12, 0.55), env(n, 0.0008, 0.1));  // paper rustle
-  const flip = mul(bandpass(noiseBuf(n), 0.25, 0.8), env(n, 0.0003, 0.015));  // sharp flip click
-  const thump = mul(lowpass(noiseBuf(n), 0.02), env(n, 0.002, 0.03));         // paper mass thump
+  const n = sec(0.28);
+  // Subtle, dry, short paper rustle: no click, no long tail, very low ambient level.
+  const noise = noiseBuf(n);
+  const smooth = (len, a, d) => {
+    const e = new Float32Array(len);
+    const A = Math.max(1, sec(a)), D = Math.max(1, sec(d));
+    for (let i = 0; i < len; i++) {
+      if (i < A) { const u = i / A; e[i] = u * u * (3 - 2 * u); }
+      else { const u = Math.max(0, 1 - (i - A) / D); e[i] = u * u; }
+    }
+    return e;
+  };
+  const r1 = mul(bandpass(noise, 0.10, 0.22), smooth(n, 0.015, 0.16));
+  const r2 = mul(bandpass(noise, 0.16, 0.30), smooth(n, 0.03, 0.12));
   const out = new Float32Array(n);
-  for (let i = 0; i < n; i++) out[i] = rustle[i] * 0.7 + flip[i] * 0.45 + thump[i] * 0.15;
-  return scale(out, 0.45);
+  for (let i = 0; i < n; i++) out[i] = r1[i] * 0.7 + r2[i] * 0.3;
+  const tailStart = Math.floor(n * 0.45);
+  for (let i = tailStart; i < n; i++) { const u = (i - tailStart) / (n - tailStart); out[i] *= Math.pow(1 - u, 2.4); }
+  const gIn = sec(0.008), gOut = sec(0.06);
+  for (let i = 0; i < gIn; i++) out[i] *= i / gIn;
+  for (let i = 0; i < gOut; i++) out[n - 1 - i] *= i / gOut;
+  let peak = 1e-6;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(out[i]));
+  return scale(out, 0.045 / peak); // very subtle ambient under narration
 }
 
 export function whoosh(dur = 0.6, speedCurve = (u) => Math.sin(u * Math.PI)) {

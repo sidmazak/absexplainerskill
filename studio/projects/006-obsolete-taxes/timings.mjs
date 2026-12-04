@@ -22,8 +22,8 @@ export const H = 1080;
 export const BAND_H = 203;
 
 const TAIL = 2.5;                 // clean end-card hold after the last word
-const MAX_HOLD = 4.6;             // hard cap for any single still/graphic
-const MIN_HOLD = 0.7;             // allow fast montage beats, never a flash
+const MAX_HOLD = 8.0;             // hard cap for any single still/graphic/roster
+const MIN_HOLD = 2.5;             // readability floor; annotated visuals target 3.0s
 
 const VO_END = SEGS[SEGS.length - 1].end;
 export const DUR = Math.round((VO_END + TAIL) * 1000) / 1000;
@@ -407,6 +407,61 @@ for (let i = 0; i < built.length; i++) {
   if (last.start > end + 1e-6) throw new Error(`${built[i].id} last visual starts after chapter end`);
 }
 
+// Readability pass: annotated/text visuals target >= 3.0s, other still/graphic/roster >= 2.5s.
+// Allocate durations within chapter bounds; preserve order, fit exactly.
+const minReqFor = (v) => {
+  if (!(v.kind === 'still' || v.kind === 'graphic' || v.kind === 'roster')) return 0.35;
+  if (v.note || v.annotation || v.text) return 3.0;
+  return 2.5;
+};
+for (const ch of built) {
+  const vs = ch.visuals;
+  if (!vs.length) continue;
+  const chStart = ch.start;
+  const chEnd = ch.end;
+  const total = Math.max(0.1, chEnd - chStart);
+  const mins = vs.map(minReqFor);
+  let sumMin = mins.reduce((a, b) => a + b, 0);
+  if (sumMin > total) {
+    // shrink non-text first, then text, but never below 0.4s
+    for (let pass = 0; pass < 6 && sumMin > total + 1e-6; pass++) {
+      for (let i = 0; i < vs.length && sumMin > total + 1e-6; i++) {
+        const isText = !!(vs[i].note || vs[i].annotation || vs[i].text);
+        const floor = isText ? 2.6 : 2.0;
+        const can = Math.max(0, mins[i] - floor);
+        const take = Math.min(can, sumMin - total);
+        mins[i] -= take; sumMin -= take;
+      }
+    }
+    if (sumMin > total + 1e-6) {
+      for (let i = 0; i < vs.length && sumMin > total + 1e-6; i++) {
+        const isText = !!(vs[i].note || vs[i].annotation || vs[i].text);
+        const floor = isText ? 2.4 : 1.6;
+        const can = Math.max(0, mins[i] - floor);
+        const take = Math.min(can, sumMin - total);
+        mins[i] -= take; sumMin -= take;
+      }
+    }
+    if (sumMin > total) {
+      const scale = total / sumMin;
+      for (let i = 0; i < mins.length; i++) mins[i] *= scale;
+      sumMin = total;
+    }
+  }
+  const extra = Math.max(0, total - sumMin);
+  const weights = vs.map((v) => (v.note || v.annotation || v.text ? 1.2 : 1));
+  const wSum = weights.reduce((a, b) => a + b, 0) || 1;
+  let t = chStart;
+  for (let i = 0; i < vs.length; i++) {
+    const dur = mins[i] + extra * (weights[i] / wSum);
+    vs[i].start = t;
+    vs[i].end = (i === vs.length - 1) ? chEnd : t + dur;
+    t = vs[i].end;
+  }
+  vs[0].start = chStart;
+  vs[vs.length - 1].end = chEnd;
+}
+
 // validation: every visual is ordered and no still/graphic exceeds MAX_HOLD
 const problems = [];
 for (const ch of built) {
@@ -417,8 +472,10 @@ for (const ch of built) {
     if ((v.kind === 'still' || v.kind === 'graphic') && dur > MAX_HOLD + 1e-6) {
       problems.push(`${ch.id} ${i}: hold ${dur.toFixed(2)}s > ${MAX_HOLD}s (${v.note || v.kind})`);
     }
-    if ((v.kind === 'still' || v.kind === 'graphic') && dur < MIN_HOLD - 1e-6) {
-      problems.push(`${ch.id} ${i}: hold ${dur.toFixed(2)}s < ${MIN_HOLD}s (${v.note || v.kind})`);
+    const mr = minReqFor(v);
+    const hardMin = (v.note || v.annotation || v.text) ? 2.4 : 2.0;
+    if (mr > 0 && dur < hardMin - 1e-6) {
+      problems.push(`${ch.id} ${i}: hold ${dur.toFixed(2)}s < ${hardMin}s (${v.note || v.kind})`);
     }
   }
 }

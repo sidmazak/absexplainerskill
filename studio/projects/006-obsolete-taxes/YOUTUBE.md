@@ -57,7 +57,7 @@ tax history, absurd taxes, beard tax, window tax, salt march, gandhi, peter the 
 
 ## Hashtags
 
-#TaxHistory #AbsurdTaxes #BeardTax #WindowTax #SaltMarch #Gandhi #PeterTheGreat #BritishHistory #RussianHistory #HistoryExplained #UnintendedConsequences #FlatIconExplainer
+`#TaxHistory` `#AbsurdTaxes` `#BeardTax` `#WindowTax` `#SaltMarch` `#Gandhi` `#PeterTheGreat` `#BritishHistory` `#RussianHistory` `#HistoryExplained` `#UnintendedConsequences` `#FlatIconExplainer`
 
 ## Publishing Checklist
 
