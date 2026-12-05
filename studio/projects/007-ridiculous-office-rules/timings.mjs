@@ -1,11 +1,14 @@
 // timings.mjs — 007 clock. Single source of timing truth.
+// Re-timed 5 Dec 2026: one-line hook (0.30–3.68 s), first item at 3.81 s,
+// chapter-start roster recaps, chapter bands land before the naming word,
+// synthesis roster highlights follow the spoken item names.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SEGS = JSON.parse(readFileSync(join(HERE, 'assets', 'segment-times.json'), 'utf8'));
 export const FPS = 30; export const W = 1920; export const H = 1080; export const BAND_H = 203;
-const TAIL=2.5; const VO_END=369.98; export const DUR=372.48; export const FRAMES=Math.round(DUR*FPS);
+const TAIL = 2.5; const VO_END = 358.17; export const DUR = 360.67; export const FRAMES = Math.round(DUR * FPS);
 export const ITEMS = [
   {
     "key": "dress",
@@ -83,33 +86,17 @@ export const CHAPTERS = [
     "id": "CH01",
     "kind": "intro",
     "label": "Hook",
-    "start": 0.0,
-    "end": 17.2,
+    "start": 0,
+    "end": 3.81,
     "band": null,
     "emblem": null,
     "color": null,
     "visuals": [
       {
         "kind": "roster",
-        "start": 0.0,
-        "end": 17.2,
-        "spots": [
-          {
-            "t": 2.0,
-            "end": 3.2,
-            "item": 0
-          },
-          {
-            "t": 5.0,
-            "end": 6.0,
-            "item": 1
-          },
-          {
-            "t": 8.0,
-            "end": 9.0,
-            "item": 2
-          }
-        ]
+        "start": 0,
+        "end": 3.81,
+        "allBright": true
       }
     ]
   },
@@ -117,8 +104,8 @@ export const CHAPTERS = [
     "id": "CH02",
     "kind": "item",
     "label": "Dress Code",
-    "start": 17.2,
-    "end": 48.62,
+    "start": 3.81,
+    "end": 35.63,
     "band": "The 44-Page Dress Code",
     "emblem": "dress",
     "color": "#0B3D91",
@@ -131,9 +118,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 3.81,
+        "end": 5.41,
+        "itemIndex": 0
+      },
+      {
         "kind": "still",
-        "start": 17.2,
-        "end": 21.689,
+        "start": 5.41,
+        "end": 9.88,
         "dir": "01-dress",
         "still": 0,
         "note": null,
@@ -149,8 +142,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 21.689,
-        "end": 26.177,
+        "start": 9.88,
+        "end": 14.37,
         "dir": "01-dress",
         "still": 1,
         "note": "* 44 pages of beige anxiety",
@@ -166,8 +159,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 26.177,
-        "end": 30.666,
+        "start": 14.37,
+        "end": 18.86,
         "dir": "01-dress",
         "still": 2,
         "note": null,
@@ -183,8 +176,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 30.666,
-        "end": 35.154,
+        "start": 18.86,
+        "end": 23.34,
         "dir": "01-dress",
         "still": 3,
         "note": null,
@@ -200,8 +193,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 35.154,
-        "end": 39.643,
+        "start": 23.34,
+        "end": 27.83,
         "dir": "01-dress",
         "still": 0,
         "note": "* HR really said \"read the manual\"",
@@ -217,8 +210,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 39.643,
-        "end": 44.131,
+        "start": 27.83,
+        "end": 32.32,
         "dir": "01-dress",
         "still": 1,
         "note": null,
@@ -234,8 +227,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 44.131,
-        "end": 48.62,
+        "start": 32.32,
+        "end": 35.63,
         "dir": "01-dress",
         "still": 2,
         "note": null,
@@ -255,8 +248,8 @@ export const CHAPTERS = [
     "id": "CH03",
     "kind": "item",
     "label": "No Remote",
-    "start": 48.62,
-    "end": 80.66,
+    "start": 35.63,
+    "end": 68.61,
     "band": "The No-Remote Memo",
     "emblem": "remote",
     "color": "#D32F2F",
@@ -269,9 +262,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 35.63,
+        "end": 37.23,
+        "itemIndex": 1
+      },
+      {
         "kind": "still",
-        "start": 48.62,
-        "end": 53.197,
+        "start": 37.23,
+        "end": 41.39,
         "dir": "02-remote",
         "still": 0,
         "note": null,
@@ -287,8 +286,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 53.197,
-        "end": 57.774,
+        "start": 41.39,
+        "end": 45.96,
         "dir": "02-remote",
         "still": 1,
         "note": "* come back to your assigned chair",
@@ -304,8 +303,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 57.774,
-        "end": 62.351,
+        "start": 45.96,
+        "end": 50.54,
         "dir": "02-remote",
         "still": 2,
         "note": null,
@@ -321,8 +320,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 62.351,
-        "end": 66.929,
+        "start": 50.54,
+        "end": 55.12,
         "dir": "02-remote",
         "still": 3,
         "note": null,
@@ -338,8 +337,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 66.929,
-        "end": 71.506,
+        "start": 55.12,
+        "end": 59.7,
         "dir": "02-remote",
         "still": 0,
         "note": "* productivity, but make it visible",
@@ -355,8 +354,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 71.506,
-        "end": 76.083,
+        "start": 59.7,
+        "end": 64.27,
         "dir": "02-remote",
         "still": 1,
         "note": null,
@@ -372,8 +371,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 76.083,
-        "end": 80.66,
+        "start": 64.27,
+        "end": 68.61,
         "dir": "02-remote",
         "still": 2,
         "note": null,
@@ -393,8 +392,8 @@ export const CHAPTERS = [
     "id": "CH04",
     "kind": "item",
     "label": "Look Policy",
-    "start": 80.66,
-    "end": 115.8,
+    "start": 68.61,
+    "end": 103.23,
     "band": "The Look Policy",
     "emblem": "look",
     "color": "#7B1FA2",
@@ -407,9 +406,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 68.61,
+        "end": 70.21,
+        "itemIndex": 2
+      },
+      {
         "kind": "still",
-        "start": 80.66,
-        "end": 85.68,
+        "start": 70.21,
+        "end": 73.87,
         "dir": "03-look",
         "still": 0,
         "note": null,
@@ -425,8 +430,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 85.68,
-        "end": 90.7,
+        "start": 73.87,
+        "end": 78.89,
         "dir": "03-look",
         "still": 1,
         "note": "* the brand guide needed a lawyer",
@@ -442,8 +447,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 90.7,
-        "end": 95.72,
+        "start": 78.89,
+        "end": 83.91,
         "dir": "03-look",
         "still": 2,
         "note": null,
@@ -459,8 +464,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 95.72,
-        "end": 100.74,
+        "start": 83.91,
+        "end": 88.93,
         "dir": "03-look",
         "still": 3,
         "note": null,
@@ -476,8 +481,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 100.74,
-        "end": 105.76,
+        "start": 88.93,
+        "end": 93.95,
         "dir": "03-look",
         "still": 4,
         "note": "* not a dress code, a vibe assignment",
@@ -493,8 +498,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 105.76,
-        "end": 110.78,
+        "start": 93.95,
+        "end": 98.97,
         "dir": "03-look",
         "still": 5,
         "note": null,
@@ -510,8 +515,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 110.78,
-        "end": 115.8,
+        "start": 98.97,
+        "end": 103.23,
         "dir": "03-look",
         "still": 0,
         "note": null,
@@ -531,8 +536,8 @@ export const CHAPTERS = [
     "id": "CH05",
     "kind": "item",
     "label": "Heel Mandate",
-    "start": 115.8,
-    "end": 147.66,
+    "start": 103.23,
+    "end": 135.17,
     "band": "The Heel Mandate",
     "emblem": "heels",
     "color": "#D81B60",
@@ -545,9 +550,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 103.23,
+        "end": 104.83,
+        "itemIndex": 3
+      },
+      {
         "kind": "still",
-        "start": 115.8,
-        "end": 120.351,
+        "start": 104.83,
+        "end": 108.54,
         "dir": "04-heels",
         "still": 0,
         "note": null,
@@ -563,8 +574,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 120.351,
-        "end": 124.903,
+        "start": 108.54,
+        "end": 113.09,
         "dir": "04-heels",
         "still": 1,
         "note": "* pain is not a uniform",
@@ -580,8 +591,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 124.903,
-        "end": 129.454,
+        "start": 113.09,
+        "end": 117.64,
         "dir": "04-heels",
         "still": 2,
         "note": null,
@@ -597,8 +608,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 129.454,
-        "end": 134.006,
+        "start": 117.64,
+        "end": 122.2,
         "dir": "04-heels",
         "still": 3,
         "note": null,
@@ -614,8 +625,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 134.006,
-        "end": 138.557,
+        "start": 122.2,
+        "end": 126.75,
         "dir": "04-heels",
         "still": 4,
         "note": "* petition > dress code",
@@ -631,8 +642,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 138.557,
-        "end": 143.109,
+        "start": 126.75,
+        "end": 131.3,
         "dir": "04-heels",
         "still": 0,
         "note": null,
@@ -648,8 +659,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 143.109,
-        "end": 147.66,
+        "start": 131.3,
+        "end": 135.17,
         "dir": "04-heels",
         "still": 1,
         "note": null,
@@ -669,8 +680,8 @@ export const CHAPTERS = [
     "id": "CH06",
     "kind": "item",
     "label": "Inspectors",
-    "start": 147.66,
-    "end": 177.5,
+    "start": 135.17,
+    "end": 164.81,
     "band": "The $5 Day Inspectors",
     "emblem": "inspect",
     "color": "#6D4C41",
@@ -683,9 +694,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 135.17,
+        "end": 136.77,
+        "itemIndex": 4
+      },
+      {
         "kind": "still",
-        "start": 147.66,
-        "end": 151.923,
+        "start": 136.77,
+        "end": 140.11,
         "dir": "05-inspect",
         "still": 0,
         "note": null,
@@ -701,8 +718,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 151.923,
-        "end": 156.186,
+        "start": 140.11,
+        "end": 144.38,
         "dir": "05-inspect",
         "still": 1,
         "note": "* surprise home inspection energy",
@@ -718,8 +735,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 156.186,
-        "end": 160.449,
+        "start": 144.38,
+        "end": 148.64,
         "dir": "05-inspect",
         "still": 2,
         "note": null,
@@ -735,8 +752,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 160.449,
-        "end": 164.711,
+        "start": 148.64,
+        "end": 152.9,
         "dir": "05-inspect",
         "still": 3,
         "note": null,
@@ -752,8 +769,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 164.711,
-        "end": 168.974,
+        "start": 152.9,
+        "end": 157.16,
         "dir": "05-inspect",
         "still": 0,
         "note": "* paycheck + vibe check",
@@ -769,8 +786,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 168.974,
-        "end": 173.237,
+        "start": 157.16,
+        "end": 161.43,
         "dir": "05-inspect",
         "still": 1,
         "note": null,
@@ -786,8 +803,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 173.237,
-        "end": 177.5,
+        "start": 161.43,
+        "end": 164.81,
         "dir": "05-inspect",
         "still": 2,
         "note": null,
@@ -807,8 +824,8 @@ export const CHAPTERS = [
     "id": "CH07",
     "kind": "item",
     "label": "Orange Shirt",
-    "start": 177.5,
-    "end": 203.86,
+    "start": 164.81,
+    "end": 191.27,
     "band": "The Orange-Shirt Firing",
     "emblem": "orange",
     "color": "#EF6C00",
@@ -821,9 +838,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 164.81,
+        "end": 166.41,
+        "itemIndex": 5
+      },
+      {
         "kind": "still",
-        "start": 177.5,
-        "end": 181.266,
+        "start": 166.41,
+        "end": 169.46,
         "dir": "06-orange",
         "still": 0,
         "note": null,
@@ -839,8 +862,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 181.266,
-        "end": 185.031,
+        "start": 169.46,
+        "end": 173.22,
         "dir": "06-orange",
         "still": 1,
         "note": "* citrus was not a union",
@@ -856,8 +879,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 185.031,
-        "end": 188.797,
+        "start": 173.22,
+        "end": 176.99,
         "dir": "06-orange",
         "still": 2,
         "note": null,
@@ -873,8 +896,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 188.797,
-        "end": 192.563,
+        "start": 176.99,
+        "end": 180.75,
         "dir": "06-orange",
         "still": 3,
         "note": null,
@@ -890,8 +913,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 192.563,
-        "end": 196.329,
+        "start": 180.75,
+        "end": 184.52,
         "dir": "06-orange",
         "still": 0,
         "note": "* outfit accidentally unionized",
@@ -907,8 +930,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 196.329,
-        "end": 200.094,
+        "start": 184.52,
+        "end": 188.28,
         "dir": "06-orange",
         "still": 1,
         "note": null,
@@ -924,8 +947,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 200.094,
-        "end": 203.86,
+        "start": 188.28,
+        "end": 191.27,
         "dir": "06-orange",
         "still": 2,
         "note": null,
@@ -945,8 +968,8 @@ export const CHAPTERS = [
     "id": "CH08",
     "kind": "item",
     "label": "Clean Desk",
-    "start": 203.86,
-    "end": 234.82,
+    "start": 191.27,
+    "end": 222.21,
     "band": "The Clean-Desk Crackdown",
     "emblem": "desk",
     "color": "#4DD0E1",
@@ -959,9 +982,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 191.27,
+        "end": 192.87,
+        "itemIndex": 6
+      },
+      {
         "kind": "still",
-        "start": 203.86,
-        "end": 208.283,
+        "start": 192.87,
+        "end": 196.47,
         "dir": "07-desk",
         "still": 0,
         "note": null,
@@ -977,8 +1006,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 208.283,
-        "end": 212.706,
+        "start": 196.47,
+        "end": 200.9,
         "dir": "07-desk",
         "still": 1,
         "note": "* personality not approved",
@@ -994,8 +1023,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 212.706,
-        "end": 217.129,
+        "start": 200.9,
+        "end": 205.32,
         "dir": "07-desk",
         "still": 2,
         "note": null,
@@ -1011,8 +1040,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 217.129,
-        "end": 221.551,
+        "start": 205.32,
+        "end": 209.74,
         "dir": "07-desk",
         "still": 3,
         "note": null,
@@ -1028,8 +1057,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 221.551,
-        "end": 225.974,
+        "start": 209.74,
+        "end": 214.16,
         "dir": "07-desk",
         "still": 0,
         "note": "* witness protection desk",
@@ -1045,8 +1074,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 225.974,
-        "end": 230.397,
+        "start": 214.16,
+        "end": 218.59,
         "dir": "07-desk",
         "still": 1,
         "note": null,
@@ -1062,8 +1091,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 230.397,
-        "end": 234.82,
+        "start": 218.59,
+        "end": 222.21,
         "dir": "07-desk",
         "still": 2,
         "note": null,
@@ -1083,8 +1112,8 @@ export const CHAPTERS = [
     "id": "CH09",
     "kind": "item",
     "label": "Scripted",
-    "start": 234.82,
-    "end": 266.92,
+    "start": 222.21,
+    "end": 254.27,
     "band": "The Scripted Smile",
     "emblem": "script",
     "color": "#2E7D32",
@@ -1097,9 +1126,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 222.21,
+        "end": 223.81,
+        "itemIndex": 7
+      },
+      {
         "kind": "still",
-        "start": 234.82,
-        "end": 239.406,
+        "start": 223.81,
+        "end": 227.6,
         "dir": "08-script",
         "still": 0,
         "note": null,
@@ -1115,8 +1150,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 239.406,
-        "end": 243.991,
+        "start": 227.6,
+        "end": 232.18,
         "dir": "08-script",
         "still": 1,
         "note": "* legally required empathy",
@@ -1132,8 +1167,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 243.991,
-        "end": 248.577,
+        "start": 232.18,
+        "end": 236.77,
         "dir": "08-script",
         "still": 2,
         "note": null,
@@ -1149,8 +1184,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 248.577,
-        "end": 253.163,
+        "start": 236.77,
+        "end": 241.35,
         "dir": "08-script",
         "still": 3,
         "note": null,
@@ -1166,8 +1201,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 253.163,
-        "end": 257.749,
+        "start": 241.35,
+        "end": 245.94,
         "dir": "08-script",
         "still": 4,
         "note": "* GPS with benefits",
@@ -1183,8 +1218,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 257.749,
-        "end": 262.334,
+        "start": 245.94,
+        "end": 250.52,
         "dir": "08-script",
         "still": 0,
         "note": null,
@@ -1200,8 +1235,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 262.334,
-        "end": 266.92,
+        "start": 250.52,
+        "end": 254.27,
         "dir": "08-script",
         "still": 1,
         "note": null,
@@ -1221,8 +1256,8 @@ export const CHAPTERS = [
     "id": "CH10",
     "kind": "item",
     "label": "Break Leash",
-    "start": 266.92,
-    "end": 293.86,
+    "start": 254.27,
+    "end": 281.27,
     "band": "The Break Leash",
     "emblem": "bathroom",
     "color": "#FBC02D",
@@ -1235,9 +1270,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 254.27,
+        "end": 255.87,
+        "itemIndex": 8
+      },
+      {
         "kind": "still",
-        "start": 266.92,
-        "end": 270.769,
+        "start": 255.87,
+        "end": 258.96,
         "dir": "09-bathroom",
         "still": 0,
         "note": null,
@@ -1253,8 +1294,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 270.769,
-        "end": 274.617,
+        "start": 258.96,
+        "end": 262.81,
         "dir": "09-bathroom",
         "still": 1,
         "note": "* biology needs a hall pass?",
@@ -1270,8 +1311,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 274.617,
-        "end": 278.466,
+        "start": 262.81,
+        "end": 266.66,
         "dir": "09-bathroom",
         "still": 2,
         "note": null,
@@ -1287,8 +1328,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 278.466,
-        "end": 282.314,
+        "start": 266.66,
+        "end": 270.5,
         "dir": "09-bathroom",
         "still": 3,
         "note": null,
@@ -1304,8 +1345,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 282.314,
-        "end": 286.163,
+        "start": 270.5,
+        "end": 274.35,
         "dir": "09-bathroom",
         "still": 0,
         "note": "* stopwatch culture is wild",
@@ -1321,8 +1362,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 286.163,
-        "end": 290.011,
+        "start": 274.35,
+        "end": 278.2,
         "dir": "09-bathroom",
         "still": 1,
         "note": null,
@@ -1338,8 +1379,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 290.011,
-        "end": 293.86,
+        "start": 278.2,
+        "end": 281.27,
         "dir": "09-bathroom",
         "still": 2,
         "note": null,
@@ -1359,8 +1400,8 @@ export const CHAPTERS = [
     "id": "CH11",
     "kind": "item",
     "label": "Birthday Ban",
-    "start": 293.86,
-    "end": 317.92,
+    "start": 281.27,
+    "end": 305.61,
     "band": "The Birthday Ban",
     "emblem": "birthday",
     "color": "#FFC107",
@@ -1373,9 +1414,15 @@ export const CHAPTERS = [
     },
     "visuals": [
       {
+        "kind": "recap",
+        "start": 281.27,
+        "end": 282.87,
+        "itemIndex": 9
+      },
+      {
         "kind": "still",
-        "start": 293.86,
-        "end": 297.297,
+        "start": 282.87,
+        "end": 285.49,
         "dir": "10-birthday",
         "still": 0,
         "note": null,
@@ -1391,8 +1438,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 297.297,
-        "end": 300.734,
+        "start": 285.49,
+        "end": 288.92,
         "dir": "10-birthday",
         "still": 1,
         "note": "* joy banned by policy",
@@ -1408,8 +1455,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 300.734,
-        "end": 304.171,
+        "start": 288.92,
+        "end": 292.36,
         "dir": "10-birthday",
         "still": 2,
         "note": null,
@@ -1425,8 +1472,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 304.171,
-        "end": 307.609,
+        "start": 292.36,
+        "end": 295.8,
         "dir": "10-birthday",
         "still": 3,
         "note": null,
@@ -1442,8 +1489,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 307.609,
-        "end": 311.046,
+        "start": 295.8,
+        "end": 299.24,
         "dir": "10-birthday",
         "still": 0,
         "note": "* spreadsheet says happy birthday",
@@ -1459,8 +1506,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 311.046,
-        "end": 314.483,
+        "start": 299.24,
+        "end": 302.67,
         "dir": "10-birthday",
         "still": 1,
         "note": null,
@@ -1476,8 +1523,8 @@ export const CHAPTERS = [
       },
       {
         "kind": "still",
-        "start": 314.483,
-        "end": 317.92,
+        "start": 302.67,
+        "end": 305.61,
         "dir": "10-birthday",
         "still": 2,
         "note": null,
@@ -1497,49 +1544,185 @@ export const CHAPTERS = [
     "id": "CH12",
     "kind": "synthesis",
     "label": "The Pattern",
-    "start": 317.92,
-    "end": 372.48,
+    "start": 305.61,
+    "end": 360.67,
     "band": "The Pattern",
     "emblem": "dress",
     "color": "#111111",
     "visuals": [
       {
         "kind": "roster",
-        "start": 317.92,
-        "end": 356.72,
+        "start": 305.61,
+        "end": 344.91,
         "anchors": [
-          317.92,
-          321.8,
-          325.68,
-          329.56,
-          333.44,
-          337.32,
-          341.2,
-          345.08,
-          348.96,
-          352.84
-        ]
+          307.37,
+          309.67,
+          311.87,
+          314.43,
+          316.73,
+          318.91,
+          321.53,
+          322.35,
+          322.75,
+          323.33
+        ],
+        "releaseAt": 325.49
       },
       {
         "kind": "end",
-        "start": 356.72,
-        "end": 363.88
+        "start": 344.91,
+        "end": 352.07
       },
       {
         "kind": "series",
-        "start": 363.88,
-        "end": 366.38
+        "start": 352.07,
+        "end": 354.03
       },
       {
         "kind": "cta",
-        "start": 366.38,
-        "end": 372.48
+        "start": 354.03,
+        "end": 360.67
       }
     ]
   }
 ];
-export const CUTS = CHAPTERS.flatMap((c) => c.visuals.slice(1).map((v) => v.start));
-export const CHAPTER_STARTS = CHAPTERS.map((c) => c.start);
-export const PREVIEW = [[1.0, 3.5], [19.2, 21.7], [50.62, 53.12], [82.66, 85.16], [117.8, 120.3], [149.66, 152.16], [179.5, 182.0], [205.86, 208.36], [236.82, 239.32], [268.92, 271.42], [295.86, 298.36], [356.92, 359.42]];
-export const T = { format:'flat-icon-explainer', W, H, FPS, DUR, FRAMES, bandH:BAND_H, segments:SEGS, items:ITEMS, chapters:CHAPTERS, cuts:CUTS, chapterStarts:CHAPTER_STARTS, preview:PREVIEW, fadeIn:[0,0], fadeOut:[0,0], maxHold:8.0, minHold:2.5 };
-export default T;
+export const CUTS = [
+  5.41,
+  9.88,
+  14.37,
+  18.86,
+  23.34,
+  27.83,
+  32.32,
+  37.23,
+  41.39,
+  45.96,
+  50.54,
+  55.12,
+  59.7,
+  64.27,
+  70.21,
+  73.87,
+  78.89,
+  83.91,
+  88.93,
+  93.95,
+  98.97,
+  104.83,
+  108.54,
+  113.09,
+  117.64,
+  122.2,
+  126.75,
+  131.3,
+  136.77,
+  140.11,
+  144.38,
+  148.64,
+  152.9,
+  157.16,
+  161.43,
+  166.41,
+  169.46,
+  173.22,
+  176.99,
+  180.75,
+  184.52,
+  188.28,
+  192.87,
+  196.47,
+  200.9,
+  205.32,
+  209.74,
+  214.16,
+  218.59,
+  223.81,
+  227.6,
+  232.18,
+  236.77,
+  241.35,
+  245.94,
+  250.52,
+  255.87,
+  258.96,
+  262.81,
+  266.66,
+  270.5,
+  274.35,
+  278.2,
+  282.87,
+  285.49,
+  288.92,
+  292.36,
+  295.8,
+  299.24,
+  302.67,
+  344.91,
+  352.07,
+  354.03
+];
+export const CHAPTER_STARTS = [
+  0,
+  3.81,
+  35.63,
+  68.61,
+  103.23,
+  135.17,
+  164.81,
+  191.27,
+  222.21,
+  254.27,
+  281.27,
+  305.61
+];
+export const PREVIEW = [
+  [
+    0.8,
+    3.3
+  ],
+  [
+    7.39,
+    9.89
+  ],
+  [
+    38.81,
+    41.31
+  ],
+  [
+    70.85,
+    73.35
+  ],
+  [
+    105.99,
+    108.49
+  ],
+  [
+    137.85,
+    140.35
+  ],
+  [
+    167.69,
+    170.19
+  ],
+  [
+    194.05,
+    196.55
+  ],
+  [
+    225.01,
+    227.51
+  ],
+  [
+    257.11,
+    259.61
+  ],
+  [
+    284.05,
+    286.55
+  ],
+  [
+    345.11,
+    347.61
+  ]
+];
+export const T = { format: 'flat-icon-explainer', W, H, FPS, DUR, FRAMES, bandH: BAND_H, segments: SEGS, items: ITEMS, chapters: CHAPTERS, cuts: CUTS, chapterStarts: CHAPTER_STARTS, preview: PREVIEW, fadeIn: [0, 0], fadeOut: [0, 0], maxHold: 8.0, minHold: 2.5 };

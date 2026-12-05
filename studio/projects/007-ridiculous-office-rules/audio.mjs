@@ -19,7 +19,7 @@ export async function buildAudio() {
   execFileSync('ffmpeg', ['-hide_banner', '-nostats', '-y', '-i', voPath, '-af', `atempo=${SPEED}`, '-c:a', 'aac', spedPath]);
   const music = musicBed(); // trimTo = T.DUR (full-film bed length) — bus must cover the film or -shortest trims the master
   const out = join(HERE, 'out', 'mix.wav');
-  const res = await mixVoWithBus(spedPath, sfxEvents(), { music, out, tail: 0.05, masterTrim: -1.0 });
+  const res = await mixVoWithBus(spedPath, sfxEvents(), { music, out, tail: 0, masterTrim: -1.0 });
   // LOYALTY/DoD loudness: normalize the final master bus to ≈ -14.5 LUFS integrated / -1.0 dBTP true peak.
   // The VO bus limiter preserves the VO's own loudness; the canon mix target is -14.5 LUFS (DoD anchor).
   // Two-pass loudnorm: a single pass can undershoot by ~1 LU on a long essay.

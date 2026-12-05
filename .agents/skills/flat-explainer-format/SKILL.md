@@ -56,7 +56,7 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 | Annotation | bold sans, 1 line, `* ` reactionary commentary | — | bottom-left inside the image; occasional only; not a dry label |
 | Captions | **sidecar only** | — | §5 |
 
-**Safe-area reconciliation (binding, Dec 2026; updated 5 Dec 2026).** The reference's 182 px emblem breaches LAW 4. House standard (user-confirmed after the 2×/1.5× tests): **D=154.5 at centre (1770,111.5)**, 21 px black ring → x 1692.75–1847.25 (right margin 72.75 px), y 34.25–188.75. The **34.25 px top clearance** (25.75 px inside the 60 px text band) and **14.25 px bottom padding** to the 203 px seam are a deliberate **emblem-only exception** — do not shrink back to 103 and do not grow to 206 (2× spills the stage and clips the rim). Title at `TITLE_CY=108`; keep the title's right edge ≤1650 at 108 px (≥40 px to the disc at 1692.75).
+**Safe-area reconciliation (binding, Dec 2026; updated 5 Dec 2026).** The reference's 182 px emblem breaches LAW 4. House standard (user-confirmed after the 2×/1.5× tests): **D=154.5 at centre (1770,111.5)**, 14 px black ring (same absolute rim as the 2×5 roster/thumbnail emblems) → x 1692.75–1847.25 (right margin 72.75 px), y 34.25–188.75. The **34.25 px top clearance** (25.75 px inside the 60 px text band) and **14.25 px bottom padding** to the 203 px seam are a deliberate **emblem-only exception** — do not shrink back to 103 and do not grow to 206 (2× spills the stage and clips the rim). Title at `TITLE_CY=108`; keep the title's right edge ≤1650 at 108 px (≥40 px to the disc at 1692.75).
 
 - Title must not collide with the emblem: keep the title's right edge ≤ 1650 at 108 px (≥40 px clearance to the disc's left edge at 1692.75); shrink to 96 px or wrap to ≤ 2 lines if longer.
 - The entire still must be visible inside the stage (1920×877). Contain-fit, centered; never cropped/clipped. If aspect leaves gutters, gutters are black stage.
@@ -66,7 +66,7 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 
 1. Fill `#ffffff`; fill stage `#000000` from y=203. Hard seam.
 2. Draw the item title centred at x=960, cap-box y 72–168, marker font, black.
-3. Draw the emblem: white backing disc → flat fill → **21 px black ring** → original glyph; `D=154.5` at (1770,111.5), 14.25 px bottom padding to the 203 px band seam.
+3. Draw the emblem: white backing disc → flat fill → **14 px black ring** → original glyph; `D=154.5` at (1770,111.5), 14.25 px bottom padding to the 203 px band seam.
 4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. Gentle Ken Burns only if it keeps the full image within stage bounds; never reveal black edges or hide content. Hard cut on VO units.
 5. Occasional annotation only: **reactionary/commentary** (opinion reaction to narration), bold `* ` prefix, white on small black backing, bottom-left inside the image. No dry labels, no caption block, no decorative box/rim/sticker.
 6. Nothing else. No grain, vignette, paper, boil, watermark, credit text.
@@ -147,7 +147,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 ## 12 · QC checklist (before `--sheet`)
 
 1. `SAFE AREA OK`; band 203±2; title centred ±4 and clear of the emblem.
-2. Emblem `D=154.5` at (1770,111.5), 21 px rim: top 34.25 px (confirmed emblem-only exception), bottom 188.75, right margin 72.75; glyph legible at 25%.
+2. Emblem `D=154.5` at (1770,111.5), 14 px rim: top 34.25 px (confirmed emblem-only exception), bottom 188.75, right margin 72.75; glyph legible at 25%.
 3. Every still is contain-fit inside 1920×877 stage, full image visible, no cropping/clipping at any frame; annotation occasional, bold `* ` reactionary commentary, bottom-left inside image.
 4. 7–9 stills per chapter; holds 8–14 s; cut signatures alternate; roster recap present at chapter starts and 1.5–2.2 s.
 5. Ken Burns never crops/clips; full image visible at every frame.
@@ -158,7 +158,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 
 ## 13 · Kill list (instant fail)
 
-**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem off-standard (not D=154.5 / rim 21 / centre 1770,111.5) · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges.
+**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem off-standard (not D=154.5 / rim 14 / centre 1770,111.5) · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges.
 
 ## 14 · Thumbnail & emblem rules
 

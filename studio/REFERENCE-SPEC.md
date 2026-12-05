@@ -20,7 +20,7 @@
 
 **The decisive measurement:** a 16:9 still is **1040×585** — exactly stage height × aspect. The still is scaled to **fill the full stage height** (`contain`), width follows the source aspect, and it is centred. Portrait stills are ~330×585; a 4:3 still is 780×585. The old "44% width" and "61% width" figures were both measurement artefacts (dark pixels inside a photo were being read as background). Use **stage-height fit**, capped at 92% frame width for ultra-wide plates.
 
-**Safe-area note (reconciled Dec 2026; emblem standard confirmed 5 Dec 2026):** the reference's 182 px emblem at (1207,72) breaches LAW 4's 60 px outer band on both axes. House standard: **D=154.5 at centre (1770,111.5)**, 21 px rim → x 1692.75–1847.25 (right margin 72.75 px), y 34.25–188.75. The 34.25 px top clearance is a confirmed **emblem-only exception** to the 60 px text band; bottom padding 14.25 px to the 203 px seam. Title at `TITLE_CY=108`; keep title right edge ≤1650 (≥40 px to the disc).
+**Safe-area note (reconciled Dec 2026; emblem standard confirmed 5 Dec 2026):** the reference's 182 px emblem at (1207,72) breaches LAW 4's 60 px outer band on both axes. House standard: **D=154.5 at centre (1770,111.5)**, 14 px rim (same absolute rim as the 2×5 roster/thumbnail emblems) → x 1692.75–1847.25 (right margin 72.75 px), y 34.25–188.75. The 34.25 px top clearance is a confirmed **emblem-only exception** to the 60 px text band; bottom padding 14.25 px to the 203 px seam. Title at `TITLE_CY=108`; keep title right edge ≤1650 (≥40 px to the disc).
 
 ## 2. Chapter band
 

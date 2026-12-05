@@ -96,7 +96,7 @@ function drawBand(ctx, band, emblemKey, fill, glyph) {
   // Emblem: same iconified asset as the roster (art.mjs ICON_IMAGES).
   drawEmblem(ctx, emblemKey, {
     cx: EMBLEM_CX, cy: EMBLEM_CY, D: EMBLEM_D,
-    fill, glyph, ring: '#000000', ringW: EMBLEM_RING_W, // 21 px — confirmed 1.5x standard
+    fill, glyph, ring: '#000000', ringW: EMBLEM_RING_W, // 14 px — same rim as the roster/thumbnail emblems
   });
   ctx.restore();
 }
@@ -205,14 +205,12 @@ function roundRect(ctx, x, y, w, h, r) {
 // Do not add drawGraphic/payers/timeline/subscribe-style content graphics.
 
 // ── roster alphas ─────────────────────────────────────────────────────────
-// Opener: `spots` are explicit highlight cues ({t, item}) driven by the words
-// that name a subject ("face", "windows", "the beard"). The roster is never a
-// static card for the length of the hook.
-// Default: ALL items fully visible (emblems + labels at full alpha).
-// Each spot is a transient EXCLUSIVE pulse: when narrator names an item,
-// that item stays full alpha and ALL others dim; after the word, everything
-// returns to full alpha. No hold across unrelated narration, no semantic
-// spillover (face!=hat/hair powder).
+// Opener: ALL items fully visible (emblems + labels at full alpha). `spots`
+// exist only for hooks that actually name an item; 007's one-line hook names
+// none, so it stays all-bright — no decorative pulses on unrelated words.
+// When spots are used, each is a transient EXCLUSIVE pulse: the named item
+// stays full alpha and ALL others dim; after the word, everything returns to
+// full alpha. No semantic spillover.
 function spotAlphas(spots, t) {
   const FADE = 0.18;
   const MIN_PULSE = 0.35;
@@ -241,10 +239,20 @@ function rosterAlphas(v, t) {
   if (v.allBright) return () => 1;
   const anchors = v.anchors;
   if (!anchors) return () => 1;
+  const first = anchors[0];
   return (i) => {
     const up = smoothstep(anchors[i] - 0.30, anchors[i] + 0.10, t);
     const next = i + 1 < anchors.length ? smoothstep(anchors[i + 1] - 0.30, anchors[i + 1] + 0.10, t) : 0;
-    return 0.26 + 0.74 * clamp(up - next);
+    const a = 0.26 + 0.74 * clamp(up - next);
+    // After the spoken recap sequence, release back to the all-bright roster
+    // instead of leaving the last item highlighted for the rest of the chapter.
+    const rel = v.releaseAt ? smoothstep(v.releaseAt, v.releaseAt + 0.45, t) : 0;
+    const base = a * (1 - rel) + rel;
+    // Before the first named item the full roster stays bright: the synthesis
+    // question plays over the complete list, then the handoff dims everything
+    // but the item currently being named.
+    const pre = 1 - smoothstep(first - 0.30, first + 0.10, t);
+    return base * (1 - pre) + pre;
   };
 }
 

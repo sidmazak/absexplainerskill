@@ -83,7 +83,7 @@ async function sheet() {
     ctx.fillStyle = '#555';
     ctx.fillText(cell.t.toFixed(1) + 's  ' + cell.kind, x, y + CELL_H + 44);
   });
-  const file = join(OUT, 'overview-v2.png');
+  const file = join(OUT, 'overview-v3.png');
   writeFileSync(file, c.toBuffer('image/png'));
   console.log(`[sheet] wrote ${file} (${c.width}x${c.height}, ${cells.length} cells)`);
 }
@@ -139,9 +139,54 @@ async function preview() {
   console.log(`[preview] written â†’ ${pub} (${(await ffprobeDuration(pub)).toFixed(2)}s)`);
 }
 
+async function introPreview() {
+  // LAW 14 review aid: a continuous 30 s open (hook + first item) for sign-off.
+  const seconds = 30;
+  const gpu = await detectGpuEncode();
+  const qual = gpu ? 'qcGpu' : 'qc';
+  const mixWav = join(HERE, 'out', 'mix.wav');
+  if (!existsSync(mixWav)) {
+    console.log('[intro] out/mix.wav missing — building audio first');
+    await buildAudio();
+  }
+  const videoOnly = join(HERE, 'out', 'intro-video.mp4');
+  const audioOnly = join(HERE, 'out', 'intro-audio.m4a');
+  const pub = join(HERE, 'out', 'preview-intro-30s.mp4');
+  console.log(`[intro] 0–${seconds}s • lane=${gpu ? 'GPU/NVENC' : 'CPU/x264'} (${qual})`);
+  const canvas = createCanvas(T.W, T.H);
+  const ctx = canvas.getContext('2d');
+  const ff = spawn('ffmpeg', ffmpegChunkArgs(T.W, T.H, videoOnly, qual), { stdio: ['pipe', 'inherit', 'inherit'] });
+  await new Promise((res, rej) => {
+    ff.on('error', rej);
+    ff.on('close', (c) => (c === 0 ? res() : rej(new Error(`intro video ffmpeg exited ${c}`))));
+    (async () => {
+      try {
+        const f1 = Math.min(Math.round(seconds * T.FPS), T.FRAMES);
+        for (let f = 0; f < f1; f++) {
+          drawFrame(ctx, T.W, T.H, f / T.FPS);
+          if (!ff.stdin.write(canvas.data())) await new Promise((r) => ff.stdin.once('drain', r));
+        }
+        ff.stdin.end();
+      } catch (e) { ff.kill('SIGKILL'); rej(e); }
+    })();
+  });
+  await new Promise((res, rej) => {
+    const p = spawn('ffmpeg', ['-y', '-i', mixWav, '-t', String(seconds), '-c:a', 'aac', '-b:a', '192k', audioOnly], { stdio: ['ignore', 'inherit', 'inherit'] });
+    p.on('error', rej);
+    p.on('close', (c) => (c === 0 ? res() : rej(new Error(`intro audio ffmpeg exited ${c}`))));
+  });
+  await new Promise((res, rej) => {
+    const p = spawn('ffmpeg', ['-y', '-i', videoOnly, '-i', audioOnly, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', pub], { stdio: ['ignore', 'inherit', 'inherit'] });
+    p.on('error', rej);
+    p.on('close', (c) => (c === 0 ? res() : rej(new Error(`intro mux ffmpeg exited ${c}`))));
+  });
+  console.log(`[intro] written → ${pub} (${(await ffprobeDuration(pub)).toFixed(2)}s)`);
+}
+
 async function main() {
   if (process.argv.includes('--sheet')) { await sheet(); return; }
   if (process.argv.includes('--preview')) { await preview(); return; }
+  if (process.argv.includes('--intro')) { await introPreview(); return; }
 
   const noVideo = process.argv.includes('--no-video');
   if (!noVideo) {

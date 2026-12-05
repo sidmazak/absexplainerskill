@@ -9,21 +9,21 @@ Every ridiculous office rule you've never heard of, explained — a flat-icon ex
 From a 44-page dress code and a no-remote memo to heel mandates, home inspectors, scripted smiles, break leashes, and birthday bans, this episode traces ten real reported rules and the control pattern underneath them.
 
 ### Chapters
-- 0:00 Hook / Roster
-- 0:17 The 44-Page Dress Code
-- 0:49 The No-Remote Memo
-- 1:21 The Look Policy
-- 1:56 The Heel Mandate
-- 2:28 The $5 Day Inspectors
-- 2:58 The Orange-Shirt Firing
-- 3:24 The Clean-Desk Crackdown
-- 3:55 The Scripted Smile
-- 4:27 The Break Leash
-- 4:54 The Birthday Ban
-- 5:18 The Pattern (Synthesis)
-- 5:57 The Question
-- 6:04 More Films From This Series
-- 6:06 Subscribe / Like / Share
+- 0:00 Hook: Every Ridiculous Office Rule
+- 0:04 The 44-Page Dress Code
+- 0:35 The No-Remote Memo
+- 1:08 The Look Policy
+- 1:43 The Heel Mandate
+- 2:15 The $5 Day Inspectors
+- 2:44 The Orange-Shirt Firing
+- 3:11 The Clean-Desk Crackdown
+- 3:42 The Scripted Smile
+- 4:14 The Break Leash
+- 4:41 The Birthday Ban
+- 5:05 The Pattern (Synthesis)
+- 5:45 The Question
+- 5:52 More From This Series
+- 5:54 Subscribe / Like / Share
 
 ### Sources & Reporting
 - BBC News — UBS 44-page dress code (2010): https://www.bbc.co.uk/news/business-12023033

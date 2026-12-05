@@ -14,7 +14,7 @@ export const PALETTE = { white: '#ffffff', black: '#000000' };
 export const FONT = { marker: 'Permanent Marker', sans: 'Inter' };
 
 export const EMBLEM_D = 154.5; // confirmed 1.5x standard (Dec 2026): top 34.25, bottom 188.75
-export const EMBLEM_RING_W = 21; // rim scales with the disc (14 x 1.5)
+export const EMBLEM_RING_W = 14; // confirmed Dec 2026: same 14 px rim as the roster/thumbnail emblems
 export const EMBLEM_CX = 1770;
 export const EMBLEM_CY = 111.5;
 export const TITLE_CY = 108;
@@ -151,7 +151,9 @@ export function drawSeriesCard(ctx, W, H, t, t0, items) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = `40px "${FONT.marker}"`;
-  ctx.fillText('MORE FILMS FROM THIS SERIES', W / 2, 56);
+  // Top ink must clear the 60 px safe band (measured glyph top is ~18 px
+  // above the 40 px marker baseline); 74 keeps the title fully inside it.
+  ctx.fillText('MORE FILMS FROM THIS SERIES', W / 2, 74);
   ctx.restore();
 }
 
