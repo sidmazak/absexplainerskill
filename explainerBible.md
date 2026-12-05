@@ -37,7 +37,7 @@ All items serve **one larger question** stated in framing and answered in synthe
 12–20 minutes, default 14–17. Runtime follows final VO (LAW 2). Never pad; never cut necessary context.
 
 ### Structure
-1. **Icon-grid opener** — 2×5 roster on white, flat circular icon cards with marker labels. All items are **full alpha by default**. Word-synced **exclusive transient pulses**: when narrator names an item, that item stays full alpha and all other emblems+labels dim for that word/phrase; after the word, everything returns to full alpha. No hold across unrelated narration; no semantic spillover (e.g. "face"→beard only).
+1. **Icon-grid opener** — 2×5 roster on white, flat circular icon cards with marker labels. All items are **full alpha by default**. The VO hook asks a curiosity question about the larger pattern — it never restates the title; the title lives in the packaging. Word-synced **exclusive transient pulses**: when narrator names an item, that item stays full alpha and all other emblems+labels dim for that word/phrase; after the word, everything returns to full alpha. No hold across unrelated narration; no semantic spillover (e.g. "face"→beard only).
 2. **8–12 chapters** — roster recap (1.5–2.2s, current item bright, others 22–30%) then 7–9 stills. Band stable; stage changes.
 3. **Synthesis** — ties items back to the larger question; recap can use sequential one-at-a-time handoff when items are named in order.
 4. **Clean end card** — title + one question/synthesis line + optional honesty line. No sources/credit text on frame (LAW 16). Actionable CTA allowed in closing card (subscribe/like/share/follow); no dead slogan card.

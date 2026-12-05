@@ -4,7 +4,7 @@
 Every Ridiculous Office Rule You've Never Heard Of Explained | Dress Codes, Memos & More
 
 ## Description
-Every ridiculous office rule you've never heard of, explained — a flat-icon explainer on the workplace rules that stopped organizing work and started managing people.
+What if the rules at your office were never about work? A flat-icon explainer on ten workplace rules that stopped organizing work and started managing people.
 
 From a 44-page dress code and a no-remote memo to heel mandates, home inspectors, scripted smiles, break leashes, and birthday bans, this episode traces ten real reported rules and the control pattern underneath them.
 

@@ -1,7 +1,8 @@
 // timings.mjs — 007 clock. Single source of timing truth.
-// Re-timed 5 Dec 2026: one-line hook (0.30–3.68 s), first item at 3.81 s,
+// Re-timed 5 Dec 2026: curiosity-question hook (0.30–3.16 s), first item at 3.81 s,
 // chapter-start roster recaps, chapter bands land before the naming word,
-// synthesis roster highlights follow the spoken item names.
+// synthesis roster highlights follow the spoken item names. The hook asks the
+// film's larger question; it never restates the episode title.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
