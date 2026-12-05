@@ -48,7 +48,7 @@ All items serve **one larger question** stated in framing and answered in synthe
 - Band: 0–203px, white, hard seam to black stage.
 - Title: centered x=960, `TITLE_CY=108`, Permanent Marker, black, <=32 chars / <=2 lines, names the item.
 - Emblem: flat circular disc, item-specific glyph, unique flat color, thick black ring, reused byte-for-byte in roster/chapter band/thumbnails.
-- **Standard emblem geometry:** `EMBLEM_D=103`, `EMBLEM_CX=1770`, `EMBLEM_CY=111.5` — top 60 (LAW 4 safe), bottom 163, **40px bottom padding** to 203px band seam. Do not reduce bottom padding below 40px; do not breach 60px top safe edge.
+- **Standard emblem geometry (confirmed Dec 2026):** `EMBLEM_D=154.5`, `EMBLEM_RING_W=21`, `EMBLEM_CX=1770`, `EMBLEM_CY=111.5` — top 34.25 (deliberate emblem-only exception inside the 60 px text band), bottom 188.75 (14.25 px above the 203 px seam). Do not shrink back to 103; do not grow to 206 (stage spill + clipped rim).
 
 ### Stage stills
 - One image at a time, contain-fit inside 1920×877. Full image visible every frame.

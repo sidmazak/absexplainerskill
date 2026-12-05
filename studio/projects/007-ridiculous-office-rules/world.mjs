@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { clamp, smoothstep, easeInOut } from '../../engine/style.mjs';
 import { FONT } from '../../engine/style.mjs';
 import { T, ITEMS } from './timings.mjs';
-import { drawEmblem, drawRoster, drawEndCard, drawSeriesCard, drawCtaCard, PALETTE, EMBLEM_CX, EMBLEM_CY, EMBLEM_D, TITLE_CY } from './art.mjs';
+import { drawEmblem, drawRoster, drawEndCard, drawSeriesCard, drawCtaCard, PALETTE, EMBLEM_CX, EMBLEM_CY, EMBLEM_D, EMBLEM_RING_W, TITLE_CY } from './art.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MANIFEST_DATA = JSON.parse(readFileSync(join(HERE, 'assets', 'stills', 'manifest.json'), 'utf8'));
@@ -96,7 +96,7 @@ function drawBand(ctx, band, emblemKey, fill, glyph) {
   // Emblem: same iconified asset as the roster (art.mjs ICON_IMAGES).
   drawEmblem(ctx, emblemKey, {
     cx: EMBLEM_CX, cy: EMBLEM_CY, D: EMBLEM_D,
-    fill, glyph, ring: '#000000',
+    fill, glyph, ring: '#000000', ringW: EMBLEM_RING_W, // 21 px — confirmed 1.5x standard
   });
   ctx.restore();
 }

@@ -30,5 +30,9 @@ LAW 1 (no AI media; narrow SDXS icon carve-out local), LAW 9 (>=1 real licensed 
 - Music: PD/CC0 classical recording, verified composition+performance, in `assets/music/`.
 - VO: generated locally via Kokoro TTS, word timings via Whisper.
 
+## Decision log
+- **5 Dec 2026 — chapter emblem locked at 1.5×.** After 2× (D=206) and 1.5× (D=154.5) reviews, the user confirmed `D=154.5`, rim 21 px, centre unchanged at (1770,111.5), band 203 unchanged. Geometry: y 34.25–188.75 (top 34.25 px is a deliberate emblem-only exception to the 60 px text band; bottom 14.25 px above the seam). 2× is rejected — it spills the stage and clips the rim. Adopted as the standard for 007 and all future flat-icon projects; full re-render required so the published master matches.
+- **5 Dec 2026 — delivered.** 11,174 frames / 372.467 s video vs 372.459 s audio; 89 SRT cues; thumbs A/B/C; YouTube package published.
+
 ## Status
-In production — scaffolding, research, and asset sourcing.
+Delivered — rebuilt with the confirmed 1.5× band emblem.

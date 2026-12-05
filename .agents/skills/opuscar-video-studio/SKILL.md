@@ -40,7 +40,7 @@ Follow repo `AGENTS.md` first (hard laws win).
 - **Flat-icon explainer overrides (Dec 2026)** — when `format: flat-icon-explainer`:
   - **Annotations (occasional only)**: not on every image. **Reactionary/commentary** (opinion reaction to narration, Gen-Z/meme tone; not dry labels). Bold `* ` prefix, white text on small black backing, **bottom-left inside the image**. No decorative box/rim/sticker/caption block.
   - **Full image visible, no crop**: every still/asset contain-fit inside 1920×877 stage. **Never cropped/clipped** at any frame. Ken Burns only if full image stays visible; if no room, hold static. Per-still cut signature alternates (push-in / pull-out / static, aspect class, annotation on/off).
-  - **Emblem–title alignment**: band title baseline at y=116; emblem centre at cy=132 (D=140). Title right edge ≤1650 at 108px.
+  - **Emblem–title alignment (confirmed 5 Dec 2026)**: `TITLE_CY=108`; emblem centre (1770,111.5), `D=154.5`, 21 px rim (top 34.25, bottom 188.75); title right edge ≤1650 at 108 px (≥40 px to the disc).
   - **Series card**: shows only "MORE FILMS FROM THIS SERIES" at y=60. **No duplicate subtitle** ("EVERY ABSURD TAX...") — that overlapped the roster and breached the 60px bottom safe area.
   - **safearea.mjs flat mode**: band-only sweep (top/left/right of white band); black stage frames are skipped (intentional full-bleed). The tool logs `[safearea] flat mode: skipping dark-pixel check` and passes clean.
   - **Roster recap**: the 2×5 grid reappears at every chapter start for 1.5–2.2 s (current item highlighted, others 22–30%). This is mandatory format behaviour, not optional.

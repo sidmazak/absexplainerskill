@@ -13,7 +13,8 @@ mkdirSync(ICON_DIR, { recursive: true });
 export const PALETTE = { white: '#ffffff', black: '#000000' };
 export const FONT = { marker: 'Permanent Marker', sans: 'Inter' };
 
-export const EMBLEM_D = 103; // 40px bottom padding to 203px band seam, LAW 4 safe
+export const EMBLEM_D = 154.5; // confirmed 1.5x standard (Dec 2026): top 34.25, bottom 188.75
+export const EMBLEM_RING_W = 21; // rim scales with the disc (14 x 1.5)
 export const EMBLEM_CX = 1770;
 export const EMBLEM_CY = 111.5;
 export const TITLE_CY = 108;
@@ -52,7 +53,7 @@ async function loadIcons() {
 }
 await loadIcons();
 
-export function drawEmblem(ctx, key, { cx, cy, D, fill, ring }) {
+export function drawEmblem(ctx, key, { cx, cy, D, fill, ring, ringW = 14 }) {
   const img = ICON_IMAGES.get(key);
   if (!img) return;
   ctx.save();
@@ -72,9 +73,9 @@ export function drawEmblem(ctx, key, { cx, cy, D, fill, ring }) {
   ctx.fillStyle = grad;
   ctx.fillRect(cx - D / 2, cy - D / 2, D, D);
   ctx.strokeStyle = ring;
-  ctx.lineWidth = 14;
+  ctx.lineWidth = ringW;
   ctx.beginPath();
-  ctx.arc(cx, cy, D / 2 - 7, 0, Math.PI * 2);
+  ctx.arc(cx, cy, D / 2 - ringW / 2, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 }
