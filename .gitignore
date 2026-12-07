@@ -89,3 +89,7 @@ studio/tools/tts/xn-ptts/
 studio/projects/**/_plan*.txt
 studio/projects/**/_anchor-warnings.txt
 studio/projects/**/_plan-problems.txt
+
+# project sources and published film packages stay local only (untracked, Dec 2026)
+studio/projects/
+public/film/
