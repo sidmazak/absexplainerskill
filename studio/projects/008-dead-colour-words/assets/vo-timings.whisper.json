@@ -1,0 +1,6972 @@
+{
+  "backend": "@huggingface/transformers",
+  "model": "Xenova/whisper-tiny.en",
+  "audio": "D:\\YOUTUBE\\xyz explainer\\studio\\projects\\008-dead-colour-words\\out\\vo_16k.wav",
+  "duration": 370.816,
+  "language": "en",
+  "text": "What if the color you're wearing right now was named after something that no longer exists? Let's start with a color that Haroldry called a stain. Murray, a dark mulberry red, named obviously after the mulberry. In early modern armory, Murray was listed as one of the stains. Colors that supposedly marked a family with dishonor. There's just one problem. The paperwork barely exists. Haraldry handbooks repeat the rule, But actual coats of arms almost never use Murray as a punishment. So the word is a real trade record. A die color wrapped around a story that was basically office politics for nights. Watch it. A pale blue. The color of a cold winter sky or a very optimistic shirt. The internet will tell you its name after the Somerset Harbor town of Watchet. Cute story. The dictionary says it comes from hoardle berry, the berry not the port. The town got the credit because the word looks like it belongs there. That's not etymology, that's a rebrand. Griddle in, from the French grist de l'in, the grey of flax, a dusty violet grey, the color of linen that has seen some things. English barroaded, used it for a while, and then let it go. No queen, no battle, no scandal. Just a plant, a fabric, and a word that stopped being useful when the fabric trade moved on. Griddle in is what happens to a color name when nobody needs to sell it anymore. Phil Amat literally dead leaf from the French Fuel Mort, a dull brown yellow, the color of a leaf that has given up. This one is weirdly honest. No monarch, no victory, no cardinal, just a leaf doing its final edit. The word turns up in 19th century novels to describe old paper and old walls. The exact color of a library that has been left alone with its thoughts, Philip Mott is the color of forgetting with a French accent, Isabella, a pale fawn, the color of week T in expensive horses. The story goes that Queen Isabella of castile vow not to change her shift until Granada fell. And after eight months, the color of that shift became a fashion. Great story. The Oxford English Dictionary points out the word was already in use before the later siege of Austin. And historians have knocked down the Granada version too. The real origin is unknown. The first recorded use is in Elizabeth, the first wardrobe inventory. One round gown of Isabella color satin. So the color is real. The queen is decoration. Pews French for flea. A brownish purple, the color of a flea, which is exactly the kind of name you get when you let the fabric trade name things. Pews became a court color in late 18th century France. It was said to be Marie Antoinette's favorite, although there are no portraits of her wearing it. So even the flea color got a fake celebrity endorsement. Zola later described a dress as somewhere between pews and goose dung, which remains the most honest color review in literature. Pews is the color of a bad idea that somehow became fashionable. Mazarine, a deep, serious blue. The story says it's named after Cardinal Mazarine, the French Chief Minister, or maybe the Dutch-esque amazarine. The Oxford English Dictionary went looking for the receipt and couldn't find it. The word isn't even in French dictionaries, so the cardinal may have got the credit for a color he never named, which is very on-brand for a man whose job was making other people's money-look legitimate. Soul Ferrino A violent purple red, born from Annaline Die, and named after the Battle of Salferino in 1859. This one is real. The battle was fought in Northern Italy. The Dai appeared around the same time. The color took the name. It's the rare case where the receipt is a battlefield. And the battle had a second legacy. A Swiss businessman named Henry Dunant saw the aftermath and helped start the Red Cross. So the color and the conscience came from the same place. Mummy brown. This is the one So the color and the conscience came from the same place. Mummy Brown. This is the one that sounds fake and isn't. For a couple of centuries, artists used a brown pigment made from ground mummies, human and sometimes cat, mixed with pitch and mare. It was popular with the pre-Rafailites. Delacua used it. Edward Burn Jones used it. And when Byrne Jones found out what was in the tube, he reportedly gave it a proper burial in the garden. By the 20th century, the supply had dried up and the ethics had caught up. The color didn't die because people stopped liking it. It died because the receipt was unbearable. Amaranth from the Greek amaranthos, unfading. A deep red purple, named after a flower that was said never to wilt. Milton put it in paradise lost. Immortal Amaranth, a flower that once in paradise began to bloom. The word promises permanence. The die does not. Amaranth is the perfect color name. It sells you eternity and then it fades in the wash. So what's the pattern? Four kinds of receipt. Some colors are named for plants. Mulberry, Hordleberry, Flax, Dead Leaf. Some for animals, A flea horse. Some for people in events. A cardinal a battle. And one for a promise. A flower that never dies. The word survive as long as the trade or the story can pay for it. Murray lost its shame, watched it lost its town, Gritilin lost its flax, Philomat lost its leaf, Isabella lost its queen, pews kept the flea because the flea is funny. Mazarine kept the cardinal, even though the cardinal may be innocent. Soul furry Eno kept the battle. Mummy brown lost its supply. Amaranth kept the promise, which is the easiest thing in the world to keep selling. Today we still name colors after places, foods, moods and people, and we still buy the story. The receipt is just printed on a paint chip now. So the next time you pick a color, ask who named it, and what they were selling. The color is real. The story is the product.",
+  "segments": [
+    {
+      "start": 0.5,
+      "end": 5.68,
+      "text": "What if the color you're wearing right now was named after something that no longer exists?",
+      "words": [
+        {
+          "start": 0.5,
+          "end": 0.7,
+          "word": "What",
+          "prob": null
+        },
+        {
+          "start": 0.7,
+          "end": 0.92,
+          "word": "if",
+          "prob": null
+        },
+        {
+          "start": 0.92,
+          "end": 1.08,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 1.08,
+          "end": 1.42,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 1.42,
+          "end": 1.64,
+          "word": "you're",
+          "prob": null
+        },
+        {
+          "start": 1.64,
+          "end": 2,
+          "word": "wearing",
+          "prob": null
+        },
+        {
+          "start": 2,
+          "end": 2.34,
+          "word": "right",
+          "prob": null
+        },
+        {
+          "start": 2.34,
+          "end": 2.58,
+          "word": "now",
+          "prob": null
+        },
+        {
+          "start": 2.58,
+          "end": 3.02,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 3.02,
+          "end": 3.54,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 3.54,
+          "end": 3.96,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 3.96,
+          "end": 4.36,
+          "word": "something",
+          "prob": null
+        },
+        {
+          "start": 4.36,
+          "end": 4.6,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 4.6,
+          "end": 4.9,
+          "word": "no",
+          "prob": null
+        },
+        {
+          "start": 4.9,
+          "end": 5.46,
+          "word": "longer",
+          "prob": null
+        },
+        {
+          "start": 5.46,
+          "end": 5.68,
+          "word": "exists?",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 6.1,
+      "end": 8.72,
+      "text": "Let's start with a color that Haroldry called a stain.",
+      "words": [
+        {
+          "start": 6.1,
+          "end": 6.34,
+          "word": "Let's",
+          "prob": null
+        },
+        {
+          "start": 6.34,
+          "end": 6.48,
+          "word": "start",
+          "prob": null
+        },
+        {
+          "start": 6.48,
+          "end": 6.7,
+          "word": "with",
+          "prob": null
+        },
+        {
+          "start": 6.7,
+          "end": 6.88,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 6.88,
+          "end": 7.2,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 7.2,
+          "end": 7.38,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 7.38,
+          "end": 8,
+          "word": "Haroldry",
+          "prob": null
+        },
+        {
+          "start": 8,
+          "end": 8.24,
+          "word": "called",
+          "prob": null
+        },
+        {
+          "start": 8.24,
+          "end": 8.6,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 8.6,
+          "end": 8.72,
+          "word": "stain.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 9.3,
+      "end": 13.32,
+      "text": "Murray, a dark mulberry red, named obviously after the mulberry.",
+      "words": [
+        {
+          "start": 9.3,
+          "end": 9.72,
+          "word": "Murray,",
+          "prob": null
+        },
+        {
+          "start": 9.76,
+          "end": 10.08,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 10.08,
+          "end": 10.32,
+          "word": "dark",
+          "prob": null
+        },
+        {
+          "start": 10.32,
+          "end": 11.04,
+          "word": "mulberry",
+          "prob": null
+        },
+        {
+          "start": 11.04,
+          "end": 11.12,
+          "word": "red,",
+          "prob": null
+        },
+        {
+          "start": 11.54,
+          "end": 12.14,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 12.14,
+          "end": 12.6,
+          "word": "obviously",
+          "prob": null
+        },
+        {
+          "start": 12.6,
+          "end": 12.86,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 12.86,
+          "end": 12.92,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 12.92,
+          "end": 13.32,
+          "word": "mulberry.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 13.7,
+      "end": 17.6,
+      "text": "In early modern armory, Murray was listed as one of the stains.",
+      "words": [
+        {
+          "start": 13.7,
+          "end": 14,
+          "word": "In",
+          "prob": null
+        },
+        {
+          "start": 14,
+          "end": 14.46,
+          "word": "early",
+          "prob": null
+        },
+        {
+          "start": 14.46,
+          "end": 14.74,
+          "word": "modern",
+          "prob": null
+        },
+        {
+          "start": 14.74,
+          "end": 15.62,
+          "word": "armory,",
+          "prob": null
+        },
+        {
+          "start": 15.62,
+          "end": 15.92,
+          "word": "Murray",
+          "prob": null
+        },
+        {
+          "start": 15.92,
+          "end": 16.18,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 16.18,
+          "end": 16.48,
+          "word": "listed",
+          "prob": null
+        },
+        {
+          "start": 16.48,
+          "end": 16.62,
+          "word": "as",
+          "prob": null
+        },
+        {
+          "start": 16.62,
+          "end": 16.74,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 16.74,
+          "end": 16.96,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 16.96,
+          "end": 17.38,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 17.38,
+          "end": 17.6,
+          "word": "stains.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 18.24,
+      "end": 20.96,
+      "text": "Colors that supposedly marked a family with dishonor.",
+      "words": [
+        {
+          "start": 18.24,
+          "end": 18.7,
+          "word": "Colors",
+          "prob": null
+        },
+        {
+          "start": 18.7,
+          "end": 19.2,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 19.2,
+          "end": 19.56,
+          "word": "supposedly",
+          "prob": null
+        },
+        {
+          "start": 19.56,
+          "end": 19.82,
+          "word": "marked",
+          "prob": null
+        },
+        {
+          "start": 19.82,
+          "end": 20.06,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 20.06,
+          "end": 20.42,
+          "word": "family",
+          "prob": null
+        },
+        {
+          "start": 20.42,
+          "end": 20.72,
+          "word": "with",
+          "prob": null
+        },
+        {
+          "start": 20.72,
+          "end": 20.96,
+          "word": "dishonor.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 21.3,
+      "end": 22.84,
+      "text": "There's just one problem.",
+      "words": [
+        {
+          "start": 21.3,
+          "end": 21.7,
+          "word": "There's",
+          "prob": null
+        },
+        {
+          "start": 21.7,
+          "end": 21.92,
+          "word": "just",
+          "prob": null
+        },
+        {
+          "start": 21.92,
+          "end": 22.34,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 22.34,
+          "end": 22.84,
+          "word": "problem.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 22.84,
+      "end": 24.4,
+      "text": "The paperwork barely exists.",
+      "words": [
+        {
+          "start": 22.84,
+          "end": 23.2,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 23.2,
+          "end": 23.7,
+          "word": "paperwork",
+          "prob": null
+        },
+        {
+          "start": 23.7,
+          "end": 24.22,
+          "word": "barely",
+          "prob": null
+        },
+        {
+          "start": 24.22,
+          "end": 24.4,
+          "word": "exists.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 24.88,
+      "end": 31.18,
+      "text": "Haraldry handbooks repeat the rule, But actual coats of arms almost never use Murray as a punishment.",
+      "words": [
+        {
+          "start": 24.88,
+          "end": 25.42,
+          "word": "Haraldry",
+          "prob": null
+        },
+        {
+          "start": 25.42,
+          "end": 25.96,
+          "word": "handbooks",
+          "prob": null
+        },
+        {
+          "start": 25.96,
+          "end": 26.28,
+          "word": "repeat",
+          "prob": null
+        },
+        {
+          "start": 26.28,
+          "end": 26.64,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 26.64,
+          "end": 27,
+          "word": "rule,",
+          "prob": null
+        },
+        {
+          "start": 27.2,
+          "end": 27.6,
+          "word": "But",
+          "prob": null
+        },
+        {
+          "start": 27.6,
+          "end": 27.94,
+          "word": "actual",
+          "prob": null
+        },
+        {
+          "start": 27.94,
+          "end": 28.16,
+          "word": "coats",
+          "prob": null
+        },
+        {
+          "start": 28.16,
+          "end": 28.42,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 28.42,
+          "end": 28.98,
+          "word": "arms",
+          "prob": null
+        },
+        {
+          "start": 28.98,
+          "end": 29.32,
+          "word": "almost",
+          "prob": null
+        },
+        {
+          "start": 29.32,
+          "end": 29.64,
+          "word": "never",
+          "prob": null
+        },
+        {
+          "start": 29.64,
+          "end": 29.9,
+          "word": "use",
+          "prob": null
+        },
+        {
+          "start": 30,
+          "end": 30,
+          "word": "Murray",
+          "prob": null
+        },
+        {
+          "start": 30.22,
+          "end": 30.38,
+          "word": "as",
+          "prob": null
+        },
+        {
+          "start": 30.38,
+          "end": 30.68,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 30.68,
+          "end": 31.18,
+          "word": "punishment.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 31.26,
+      "end": 33.62,
+      "text": "So the word is a real trade record.",
+      "words": [
+        {
+          "start": 31.26,
+          "end": 31.44,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 31.44,
+          "end": 31.7,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 31.7,
+          "end": 32,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 32,
+          "end": 32.14,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 32.14,
+          "end": 32.46,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 32.46,
+          "end": 32.8,
+          "word": "real",
+          "prob": null
+        },
+        {
+          "start": 32.8,
+          "end": 33.24,
+          "word": "trade",
+          "prob": null
+        },
+        {
+          "start": 33.24,
+          "end": 33.62,
+          "word": "record.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 33.72,
+      "end": 39.1,
+      "text": "A die color wrapped around a story that was basically office politics for nights.",
+      "words": [
+        {
+          "start": 33.72,
+          "end": 34.1,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 34.1,
+          "end": 34.5,
+          "word": "die",
+          "prob": null
+        },
+        {
+          "start": 34.5,
+          "end": 35.14,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 35.14,
+          "end": 35.42,
+          "word": "wrapped",
+          "prob": null
+        },
+        {
+          "start": 35.42,
+          "end": 35.62,
+          "word": "around",
+          "prob": null
+        },
+        {
+          "start": 35.62,
+          "end": 35.94,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 36,
+          "end": 36,
+          "word": "story",
+          "prob": null
+        },
+        {
+          "start": 36.3,
+          "end": 36.62,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 36.62,
+          "end": 37.06,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 37.06,
+          "end": 37.44,
+          "word": "basically",
+          "prob": null
+        },
+        {
+          "start": 37.44,
+          "end": 37.96,
+          "word": "office",
+          "prob": null
+        },
+        {
+          "start": 37.96,
+          "end": 38.3,
+          "word": "politics",
+          "prob": null
+        },
+        {
+          "start": 38.3,
+          "end": 38.68,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 38.68,
+          "end": 39.1,
+          "word": "nights.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 39.42,
+      "end": 40.24,
+      "text": "Watch it.",
+      "words": [
+        {
+          "start": 39.42,
+          "end": 39.9,
+          "word": "Watch",
+          "prob": null
+        },
+        {
+          "start": 39.9,
+          "end": 40.24,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 40.36,
+      "end": 41.4,
+      "text": "A pale blue.",
+      "words": [
+        {
+          "start": 40.36,
+          "end": 40.62,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 40.62,
+          "end": 41.08,
+          "word": "pale",
+          "prob": null
+        },
+        {
+          "start": 41.08,
+          "end": 41.4,
+          "word": "blue.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 41.5,
+      "end": 45,
+      "text": "The color of a cold winter sky or a very optimistic shirt.",
+      "words": [
+        {
+          "start": 41.5,
+          "end": 41.68,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 41.68,
+          "end": 41.94,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 41.94,
+          "end": 42.06,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 42.06,
+          "end": 42.3,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 42.3,
+          "end": 42.64,
+          "word": "cold",
+          "prob": null
+        },
+        {
+          "start": 42.64,
+          "end": 43.12,
+          "word": "winter",
+          "prob": null
+        },
+        {
+          "start": 43.12,
+          "end": 43.3,
+          "word": "sky",
+          "prob": null
+        },
+        {
+          "start": 43.3,
+          "end": 43.52,
+          "word": "or",
+          "prob": null
+        },
+        {
+          "start": 43.52,
+          "end": 43.82,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 43.82,
+          "end": 44.28,
+          "word": "very",
+          "prob": null
+        },
+        {
+          "start": 44.28,
+          "end": 44.84,
+          "word": "optimistic",
+          "prob": null
+        },
+        {
+          "start": 44.84,
+          "end": 45,
+          "word": "shirt.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 45.3,
+      "end": 50.02,
+      "text": "The internet will tell you its name after the Somerset Harbor town of Watchet.",
+      "words": [
+        {
+          "start": 45.3,
+          "end": 45.58,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 45.58,
+          "end": 45.88,
+          "word": "internet",
+          "prob": null
+        },
+        {
+          "start": 45.88,
+          "end": 46.16,
+          "word": "will",
+          "prob": null
+        },
+        {
+          "start": 46.16,
+          "end": 46.3,
+          "word": "tell",
+          "prob": null
+        },
+        {
+          "start": 46.3,
+          "end": 46.52,
+          "word": "you",
+          "prob": null
+        },
+        {
+          "start": 46.52,
+          "end": 46.92,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 46.92,
+          "end": 47.54,
+          "word": "name",
+          "prob": null
+        },
+        {
+          "start": 47.54,
+          "end": 47.9,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 47.9,
+          "end": 48.26,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 48.26,
+          "end": 48.64,
+          "word": "Somerset",
+          "prob": null
+        },
+        {
+          "start": 48.64,
+          "end": 49,
+          "word": "Harbor",
+          "prob": null
+        },
+        {
+          "start": 49,
+          "end": 49.24,
+          "word": "town",
+          "prob": null
+        },
+        {
+          "start": 49.24,
+          "end": 49.5,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 49.5,
+          "end": 50.02,
+          "word": "Watchet.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 50.08,
+      "end": 51.02,
+      "text": "Cute story.",
+      "words": [
+        {
+          "start": 50.08,
+          "end": 50.7,
+          "word": "Cute",
+          "prob": null
+        },
+        {
+          "start": 50.7,
+          "end": 51.02,
+          "word": "story.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 51.28,
+      "end": 55.18,
+      "text": "The dictionary says it comes from hoardle berry, the berry not the port.",
+      "words": [
+        {
+          "start": 51.28,
+          "end": 51.62,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 51.62,
+          "end": 51.96,
+          "word": "dictionary",
+          "prob": null
+        },
+        {
+          "start": 51.96,
+          "end": 52.12,
+          "word": "says",
+          "prob": null
+        },
+        {
+          "start": 52.12,
+          "end": 52.38,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 52.38,
+          "end": 52.74,
+          "word": "comes",
+          "prob": null
+        },
+        {
+          "start": 52.74,
+          "end": 52.92,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 52.92,
+          "end": 53.32,
+          "word": "hoardle",
+          "prob": null
+        },
+        {
+          "start": 53.32,
+          "end": 53.76,
+          "word": "berry,",
+          "prob": null
+        },
+        {
+          "start": 53.88,
+          "end": 54.08,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 54.08,
+          "end": 54.48,
+          "word": "berry",
+          "prob": null
+        },
+        {
+          "start": 54.48,
+          "end": 54.72,
+          "word": "not",
+          "prob": null
+        },
+        {
+          "start": 54.72,
+          "end": 54.9,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 54.9,
+          "end": 55.18,
+          "word": "port.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 55.4,
+      "end": 59.2,
+      "text": "The town got the credit because the word looks like it belongs there.",
+      "words": [
+        {
+          "start": 55.4,
+          "end": 55.7,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 55.7,
+          "end": 55.96,
+          "word": "town",
+          "prob": null
+        },
+        {
+          "start": 55.96,
+          "end": 56.18,
+          "word": "got",
+          "prob": null
+        },
+        {
+          "start": 56.18,
+          "end": 56.38,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 56.38,
+          "end": 57,
+          "word": "credit",
+          "prob": null
+        },
+        {
+          "start": 57,
+          "end": 57.26,
+          "word": "because",
+          "prob": null
+        },
+        {
+          "start": 57.26,
+          "end": 57.46,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 57.46,
+          "end": 57.78,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 57.78,
+          "end": 57.98,
+          "word": "looks",
+          "prob": null
+        },
+        {
+          "start": 57.98,
+          "end": 58.1,
+          "word": "like",
+          "prob": null
+        },
+        {
+          "start": 58.1,
+          "end": 58.44,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 58.44,
+          "end": 58.96,
+          "word": "belongs",
+          "prob": null
+        },
+        {
+          "start": 58.96,
+          "end": 59.2,
+          "word": "there.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 59.42,
+      "end": 62.08,
+      "text": "That's not etymology, that's a rebrand.",
+      "words": [
+        {
+          "start": 59.42,
+          "end": 59.68,
+          "word": "That's",
+          "prob": null
+        },
+        {
+          "start": 59.68,
+          "end": 59.8,
+          "word": "not",
+          "prob": null
+        },
+        {
+          "start": 59.8,
+          "end": 60.72,
+          "word": "etymology,",
+          "prob": null
+        },
+        {
+          "start": 60.86,
+          "end": 61.04,
+          "word": "that's",
+          "prob": null
+        },
+        {
+          "start": 61.04,
+          "end": 61.2,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 61.2,
+          "end": 62.08,
+          "word": "rebrand.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 62.18,
+      "end": 70.16,
+      "text": "Griddle in, from the French grist de l 'in, the grey of flax, a dusty violet grey, the color of linen that has seen some things.",
+      "words": [
+        {
+          "start": 62.18,
+          "end": 62.62,
+          "word": "Griddle",
+          "prob": null
+        },
+        {
+          "start": 62.62,
+          "end": 62.84,
+          "word": "in,",
+          "prob": null
+        },
+        {
+          "start": 62.96,
+          "end": 63.1,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 63.1,
+          "end": 63.38,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 63.38,
+          "end": 63.68,
+          "word": "French",
+          "prob": null
+        },
+        {
+          "start": 63.68,
+          "end": 63.9,
+          "word": "grist",
+          "prob": null
+        },
+        {
+          "start": 63.9,
+          "end": 64.08,
+          "word": "de",
+          "prob": null
+        },
+        {
+          "start": 64.08,
+          "end": 64.08,
+          "word": "l",
+          "prob": null
+        },
+        {
+          "start": 64.08,
+          "end": 64.48,
+          "word": "'in,",
+          "prob": null
+        },
+        {
+          "start": 64.54,
+          "end": 64.76,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 64.76,
+          "end": 65.02,
+          "word": "grey",
+          "prob": null
+        },
+        {
+          "start": 65.02,
+          "end": 65.28,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 65.28,
+          "end": 65.9,
+          "word": "flax,",
+          "prob": null
+        },
+        {
+          "start": 65.98,
+          "end": 66.34,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 66.34,
+          "end": 66.84,
+          "word": "dusty",
+          "prob": null
+        },
+        {
+          "start": 66.84,
+          "end": 67.14,
+          "word": "violet",
+          "prob": null
+        },
+        {
+          "start": 67.14,
+          "end": 67.54,
+          "word": "grey,",
+          "prob": null
+        },
+        {
+          "start": 67.68,
+          "end": 67.82,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 67.9,
+          "end": 67.9,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 68.14,
+          "end": 68.32,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 68.32,
+          "end": 68.62,
+          "word": "linen",
+          "prob": null
+        },
+        {
+          "start": 68.62,
+          "end": 68.84,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 68.84,
+          "end": 69.02,
+          "word": "has",
+          "prob": null
+        },
+        {
+          "start": 69.02,
+          "end": 69.4,
+          "word": "seen",
+          "prob": null
+        },
+        {
+          "start": 69.4,
+          "end": 69.72,
+          "word": "some",
+          "prob": null
+        },
+        {
+          "start": 69.72,
+          "end": 70.16,
+          "word": "things.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 70.56,
+      "end": 73.82,
+      "text": "English barroaded, used it for a while, and then let it go.",
+      "words": [
+        {
+          "start": 70.56,
+          "end": 70.88,
+          "word": "English",
+          "prob": null
+        },
+        {
+          "start": 70.88,
+          "end": 71.58,
+          "word": "barroaded,",
+          "prob": null
+        },
+        {
+          "start": 71.6,
+          "end": 71.8,
+          "word": "used",
+          "prob": null
+        },
+        {
+          "start": 71.8,
+          "end": 71.98,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 71.98,
+          "end": 72.14,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 72.14,
+          "end": 72.46,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 72.46,
+          "end": 72.56,
+          "word": "while,",
+          "prob": null
+        },
+        {
+          "start": 72.66,
+          "end": 72.84,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 72.84,
+          "end": 72.98,
+          "word": "then",
+          "prob": null
+        },
+        {
+          "start": 72.98,
+          "end": 73.1,
+          "word": "let",
+          "prob": null
+        },
+        {
+          "start": 73.1,
+          "end": 73.44,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 73.44,
+          "end": 73.82,
+          "word": "go.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 74.16,
+      "end": 76.58,
+      "text": "No queen, no battle, no scandal.",
+      "words": [
+        {
+          "start": 74.16,
+          "end": 74.54,
+          "word": "No",
+          "prob": null
+        },
+        {
+          "start": 74.54,
+          "end": 74.68,
+          "word": "queen,",
+          "prob": null
+        },
+        {
+          "start": 74.9,
+          "end": 75.2,
+          "word": "no",
+          "prob": null
+        },
+        {
+          "start": 75.2,
+          "end": 75.32,
+          "word": "battle,",
+          "prob": null
+        },
+        {
+          "start": 75.6,
+          "end": 75.96,
+          "word": "no",
+          "prob": null
+        },
+        {
+          "start": 75.96,
+          "end": 76.58,
+          "word": "scandal.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 76.86,
+      "end": 82.26,
+      "text": "Just a plant, a fabric, and a word that stopped being useful when the fabric trade moved on.",
+      "words": [
+        {
+          "start": 76.86,
+          "end": 77.04,
+          "word": "Just",
+          "prob": null
+        },
+        {
+          "start": 77.04,
+          "end": 77.38,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 77.38,
+          "end": 77.66,
+          "word": "plant,",
+          "prob": null
+        },
+        {
+          "start": 77.84,
+          "end": 78.2,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 78.2,
+          "end": 78.42,
+          "word": "fabric,",
+          "prob": null
+        },
+        {
+          "start": 78.56,
+          "end": 78.68,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 78.68,
+          "end": 78.92,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 78.92,
+          "end": 79.2,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 79.2,
+          "end": 79.48,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 79.48,
+          "end": 79.78,
+          "word": "stopped",
+          "prob": null
+        },
+        {
+          "start": 79.78,
+          "end": 80.1,
+          "word": "being",
+          "prob": null
+        },
+        {
+          "start": 80.1,
+          "end": 80.38,
+          "word": "useful",
+          "prob": null
+        },
+        {
+          "start": 80.38,
+          "end": 80.58,
+          "word": "when",
+          "prob": null
+        },
+        {
+          "start": 80.58,
+          "end": 80.86,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 80.86,
+          "end": 81.18,
+          "word": "fabric",
+          "prob": null
+        },
+        {
+          "start": 81.18,
+          "end": 81.44,
+          "word": "trade",
+          "prob": null
+        },
+        {
+          "start": 81.5,
+          "end": 81.5,
+          "word": "moved",
+          "prob": null
+        },
+        {
+          "start": 81.88,
+          "end": 82.26,
+          "word": "on.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 82.26,
+      "end": 86.88,
+      "text": "Griddle in is what happens to a color name when nobody needs to sell it anymore.",
+      "words": [
+        {
+          "start": 82.26,
+          "end": 82.68,
+          "word": "Griddle",
+          "prob": null
+        },
+        {
+          "start": 82.68,
+          "end": 83.04,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 83.04,
+          "end": 83.18,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 83.18,
+          "end": 83.5,
+          "word": "what",
+          "prob": null
+        },
+        {
+          "start": 83.5,
+          "end": 83.8,
+          "word": "happens",
+          "prob": null
+        },
+        {
+          "start": 83.8,
+          "end": 83.98,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 83.98,
+          "end": 84.1,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 84.1,
+          "end": 84.54,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 84.56,
+          "end": 84.56,
+          "word": "name",
+          "prob": null
+        },
+        {
+          "start": 85.08,
+          "end": 85.46,
+          "word": "when",
+          "prob": null
+        },
+        {
+          "start": 85.46,
+          "end": 85.82,
+          "word": "nobody",
+          "prob": null
+        },
+        {
+          "start": 85.82,
+          "end": 86.02,
+          "word": "needs",
+          "prob": null
+        },
+        {
+          "start": 86.02,
+          "end": 86.22,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 86.22,
+          "end": 86.32,
+          "word": "sell",
+          "prob": null
+        },
+        {
+          "start": 86.32,
+          "end": 86.74,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 86.74,
+          "end": 86.88,
+          "word": "anymore.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 87.36,
+      "end": 94.32,
+      "text": "Phil Amat literally dead leaf from the French Fuel Mort, a dull brown yellow, the color of a leaf that has given up.",
+      "words": [
+        {
+          "start": 87.36,
+          "end": 87.58,
+          "word": "Phil",
+          "prob": null
+        },
+        {
+          "start": 87.58,
+          "end": 88.32,
+          "word": "Amat",
+          "prob": null
+        },
+        {
+          "start": 88.32,
+          "end": 88.64,
+          "word": "literally",
+          "prob": null
+        },
+        {
+          "start": 88.64,
+          "end": 88.98,
+          "word": "dead",
+          "prob": null
+        },
+        {
+          "start": 88.98,
+          "end": 89.38,
+          "word": "leaf",
+          "prob": null
+        },
+        {
+          "start": 89.38,
+          "end": 89.58,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 89.58,
+          "end": 89.9,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 89.9,
+          "end": 90.18,
+          "word": "French",
+          "prob": null
+        },
+        {
+          "start": 90.18,
+          "end": 90.42,
+          "word": "Fuel",
+          "prob": null
+        },
+        {
+          "start": 90.42,
+          "end": 90.64,
+          "word": "Mort,",
+          "prob": null
+        },
+        {
+          "start": 91.18,
+          "end": 91.44,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 91.44,
+          "end": 91.8,
+          "word": "dull",
+          "prob": null
+        },
+        {
+          "start": 91.8,
+          "end": 92.08,
+          "word": "brown",
+          "prob": null
+        },
+        {
+          "start": 92.08,
+          "end": 92.62,
+          "word": "yellow,",
+          "prob": null
+        },
+        {
+          "start": 92.62,
+          "end": 92.88,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 92.88,
+          "end": 93.14,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 93.14,
+          "end": 93.24,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 93.24,
+          "end": 93.44,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 93.44,
+          "end": 93.6,
+          "word": "leaf",
+          "prob": null
+        },
+        {
+          "start": 93.6,
+          "end": 93.78,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 93.78,
+          "end": 94.02,
+          "word": "has",
+          "prob": null
+        },
+        {
+          "start": 94.02,
+          "end": 94.32,
+          "word": "given",
+          "prob": null
+        },
+        {
+          "start": 94.32,
+          "end": 94.32,
+          "word": "up.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 94.8,
+      "end": 96.32,
+      "text": "This one is weirdly honest.",
+      "words": [
+        {
+          "start": 94.8,
+          "end": 94.98,
+          "word": "This",
+          "prob": null
+        },
+        {
+          "start": 94.98,
+          "end": 95.24,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 95.24,
+          "end": 95.48,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 95.48,
+          "end": 96.14,
+          "word": "weirdly",
+          "prob": null
+        },
+        {
+          "start": 96.14,
+          "end": 96.32,
+          "word": "honest.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 96.86,
+      "end": 101.36,
+      "text": "No monarch, no victory, no cardinal, just a leaf doing its final edit.",
+      "words": [
+        {
+          "start": 96.86,
+          "end": 97.2,
+          "word": "No",
+          "prob": null
+        },
+        {
+          "start": 97.2,
+          "end": 97.36,
+          "word": "monarch,",
+          "prob": null
+        },
+        {
+          "start": 97.6,
+          "end": 97.96,
+          "word": "no",
+          "prob": null
+        },
+        {
+          "start": 97.96,
+          "end": 98.16,
+          "word": "victory,",
+          "prob": null
+        },
+        {
+          "start": 98.44,
+          "end": 98.82,
+          "word": "no",
+          "prob": null
+        },
+        {
+          "start": 98.82,
+          "end": 99.12,
+          "word": "cardinal,",
+          "prob": null
+        },
+        {
+          "start": 99.58,
+          "end": 99.8,
+          "word": "just",
+          "prob": null
+        },
+        {
+          "start": 99.8,
+          "end": 100.02,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 100.02,
+          "end": 100.3,
+          "word": "leaf",
+          "prob": null
+        },
+        {
+          "start": 100.3,
+          "end": 100.58,
+          "word": "doing",
+          "prob": null
+        },
+        {
+          "start": 100.58,
+          "end": 101,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 101,
+          "end": 101.28,
+          "word": "final",
+          "prob": null
+        },
+        {
+          "start": 101.28,
+          "end": 101.36,
+          "word": "edit.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 101.74,
+      "end": 107.42,
+      "text": "The word turns up in 19th century novels to describe old paper and old walls.",
+      "words": [
+        {
+          "start": 101.74,
+          "end": 102.02,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 102.02,
+          "end": 102.36,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 102.36,
+          "end": 102.56,
+          "word": "turns",
+          "prob": null
+        },
+        {
+          "start": 102.56,
+          "end": 102.82,
+          "word": "up",
+          "prob": null
+        },
+        {
+          "start": 102.82,
+          "end": 103.36,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 103.36,
+          "end": 103.82,
+          "word": "19th",
+          "prob": null
+        },
+        {
+          "start": 103.82,
+          "end": 104.26,
+          "word": "century",
+          "prob": null
+        },
+        {
+          "start": 104.28,
+          "end": 104.28,
+          "word": "novels",
+          "prob": null
+        },
+        {
+          "start": 104.62,
+          "end": 105.02,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 105.02,
+          "end": 105.44,
+          "word": "describe",
+          "prob": null
+        },
+        {
+          "start": 105.44,
+          "end": 105.86,
+          "word": "old",
+          "prob": null
+        },
+        {
+          "start": 105.86,
+          "end": 106.16,
+          "word": "paper",
+          "prob": null
+        },
+        {
+          "start": 106.16,
+          "end": 106.48,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 106.48,
+          "end": 106.9,
+          "word": "old",
+          "prob": null
+        },
+        {
+          "start": 106.9,
+          "end": 107.42,
+          "word": "walls.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 107.7,
+      "end": 120.26,
+      "text": "The exact color of a library that has been left alone with its thoughts, Philip Mott is the color of forgetting with a French accent, Isabella, a pale fawn, the color of week T in expensive horses.",
+      "words": [
+        {
+          "start": 107.7,
+          "end": 108.1,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 108.1,
+          "end": 108.48,
+          "word": "exact",
+          "prob": null
+        },
+        {
+          "start": 108.48,
+          "end": 108.7,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 108.7,
+          "end": 108.86,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 108.86,
+          "end": 109.34,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 109.34,
+          "end": 109.82,
+          "word": "library",
+          "prob": null
+        },
+        {
+          "start": 109.82,
+          "end": 110,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 110,
+          "end": 110.22,
+          "word": "has",
+          "prob": null
+        },
+        {
+          "start": 110.22,
+          "end": 110.44,
+          "word": "been",
+          "prob": null
+        },
+        {
+          "start": 110.44,
+          "end": 110.9,
+          "word": "left",
+          "prob": null
+        },
+        {
+          "start": 110.9,
+          "end": 110.9,
+          "word": "alone",
+          "prob": null
+        },
+        {
+          "start": 111.16,
+          "end": 111.4,
+          "word": "with",
+          "prob": null
+        },
+        {
+          "start": 111.4,
+          "end": 111.82,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 111.82,
+          "end": 112.4,
+          "word": "thoughts,",
+          "prob": null
+        },
+        {
+          "start": 112.44,
+          "end": 112.64,
+          "word": "Philip",
+          "prob": null
+        },
+        {
+          "start": 112.64,
+          "end": 112.9,
+          "word": "Mott",
+          "prob": null
+        },
+        {
+          "start": 112.9,
+          "end": 113.14,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 113.14,
+          "end": 113.34,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 113.34,
+          "end": 113.56,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 113.56,
+          "end": 113.86,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 113.86,
+          "end": 113.86,
+          "word": "forgetting",
+          "prob": null
+        },
+        {
+          "start": 114.48,
+          "end": 114.62,
+          "word": "with",
+          "prob": null
+        },
+        {
+          "start": 114.62,
+          "end": 114.92,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 114.92,
+          "end": 115.38,
+          "word": "French",
+          "prob": null
+        },
+        {
+          "start": 115.38,
+          "end": 115.84,
+          "word": "accent,",
+          "prob": null
+        },
+        {
+          "start": 115.92,
+          "end": 116.8,
+          "word": "Isabella,",
+          "prob": null
+        },
+        {
+          "start": 116.96,
+          "end": 117.24,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 117.24,
+          "end": 117.64,
+          "word": "pale",
+          "prob": null
+        },
+        {
+          "start": 117.66,
+          "end": 117.72,
+          "word": "fawn,",
+          "prob": null
+        },
+        {
+          "start": 117.9,
+          "end": 118.08,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 118.08,
+          "end": 118.3,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 118.3,
+          "end": 118.58,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 118.58,
+          "end": 118.8,
+          "word": "week",
+          "prob": null
+        },
+        {
+          "start": 118.8,
+          "end": 119.04,
+          "word": "T",
+          "prob": null
+        },
+        {
+          "start": 119.04,
+          "end": 119.44,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 119.44,
+          "end": 119.96,
+          "word": "expensive",
+          "prob": null
+        },
+        {
+          "start": 119.96,
+          "end": 120.26,
+          "word": "horses.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 120.5,
+      "end": 126.48,
+      "text": "The story goes that Queen Isabella of castile vow not to change her shift until Granada fell.",
+      "words": [
+        {
+          "start": 120.5,
+          "end": 120.78,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 120.78,
+          "end": 121.16,
+          "word": "story",
+          "prob": null
+        },
+        {
+          "start": 121.16,
+          "end": 121.48,
+          "word": "goes",
+          "prob": null
+        },
+        {
+          "start": 121.48,
+          "end": 121.8,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 121.8,
+          "end": 122,
+          "word": "Queen",
+          "prob": null
+        },
+        {
+          "start": 122,
+          "end": 122.66,
+          "word": "Isabella",
+          "prob": null
+        },
+        {
+          "start": 122.66,
+          "end": 123.04,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 123.04,
+          "end": 123.62,
+          "word": "castile",
+          "prob": null
+        },
+        {
+          "start": 123.62,
+          "end": 123.68,
+          "word": "vow",
+          "prob": null
+        },
+        {
+          "start": 123.98,
+          "end": 124.14,
+          "word": "not",
+          "prob": null
+        },
+        {
+          "start": 124.14,
+          "end": 124.4,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 124.4,
+          "end": 124.62,
+          "word": "change",
+          "prob": null
+        },
+        {
+          "start": 124.62,
+          "end": 125,
+          "word": "her",
+          "prob": null
+        },
+        {
+          "start": 125,
+          "end": 125.4,
+          "word": "shift",
+          "prob": null
+        },
+        {
+          "start": 125.38,
+          "end": 125.66,
+          "word": "until",
+          "prob": null
+        },
+        {
+          "start": 125.66,
+          "end": 126.28,
+          "word": "Granada",
+          "prob": null
+        },
+        {
+          "start": 126.28,
+          "end": 126.48,
+          "word": "fell.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 126.94,
+      "end": 130.44,
+      "text": "And after eight months, the color of that shift became a fashion.",
+      "words": [
+        {
+          "start": 126.94,
+          "end": 127.24,
+          "word": "And",
+          "prob": null
+        },
+        {
+          "start": 127.24,
+          "end": 127.54,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 127.54,
+          "end": 127.96,
+          "word": "eight",
+          "prob": null
+        },
+        {
+          "start": 127.96,
+          "end": 128.3,
+          "word": "months,",
+          "prob": null
+        },
+        {
+          "start": 128.44,
+          "end": 128.64,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 128.64,
+          "end": 128.84,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 128.84,
+          "end": 129.08,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 129.08,
+          "end": 129.34,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 129.34,
+          "end": 129.7,
+          "word": "shift",
+          "prob": null
+        },
+        {
+          "start": 129.7,
+          "end": 129.96,
+          "word": "became",
+          "prob": null
+        },
+        {
+          "start": 129.96,
+          "end": 130.32,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 130.32,
+          "end": 130.44,
+          "word": "fashion.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 131.02,
+      "end": 131.78,
+      "text": "Great story.",
+      "words": [
+        {
+          "start": 131.02,
+          "end": 131.56,
+          "word": "Great",
+          "prob": null
+        },
+        {
+          "start": 131.56,
+          "end": 131.78,
+          "word": "story.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 132.24,
+      "end": 138.06,
+      "text": "The Oxford English Dictionary points out the word was already in use before the later siege of Austin.",
+      "words": [
+        {
+          "start": 132.24,
+          "end": 132.62,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 132.62,
+          "end": 133.14,
+          "word": "Oxford",
+          "prob": null
+        },
+        {
+          "start": 133.14,
+          "end": 133.72,
+          "word": "English",
+          "prob": null
+        },
+        {
+          "start": 133.72,
+          "end": 134.22,
+          "word": "Dictionary",
+          "prob": null
+        },
+        {
+          "start": 134.22,
+          "end": 134.46,
+          "word": "points",
+          "prob": null
+        },
+        {
+          "start": 134.46,
+          "end": 134.6,
+          "word": "out",
+          "prob": null
+        },
+        {
+          "start": 134.6,
+          "end": 134.86,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 134.86,
+          "end": 135.2,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 135.2,
+          "end": 135.52,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 135.52,
+          "end": 135.74,
+          "word": "already",
+          "prob": null
+        },
+        {
+          "start": 135.74,
+          "end": 136.02,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 136.02,
+          "end": 136.3,
+          "word": "use",
+          "prob": null
+        },
+        {
+          "start": 136.3,
+          "end": 136.52,
+          "word": "before",
+          "prob": null
+        },
+        {
+          "start": 136.52,
+          "end": 136.8,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 136.8,
+          "end": 137.08,
+          "word": "later",
+          "prob": null
+        },
+        {
+          "start": 137.08,
+          "end": 137.36,
+          "word": "siege",
+          "prob": null
+        },
+        {
+          "start": 137.36,
+          "end": 137.82,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 137.82,
+          "end": 138.06,
+          "word": "Austin.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 138.56,
+      "end": 141.56,
+      "text": "And historians have knocked down the Granada version too.",
+      "words": [
+        {
+          "start": 138.56,
+          "end": 139.02,
+          "word": "And",
+          "prob": null
+        },
+        {
+          "start": 139.02,
+          "end": 139.48,
+          "word": "historians",
+          "prob": null
+        },
+        {
+          "start": 139.48,
+          "end": 139.7,
+          "word": "have",
+          "prob": null
+        },
+        {
+          "start": 139.7,
+          "end": 140,
+          "word": "knocked",
+          "prob": null
+        },
+        {
+          "start": 140,
+          "end": 140.22,
+          "word": "down",
+          "prob": null
+        },
+        {
+          "start": 140.22,
+          "end": 140.44,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 140.44,
+          "end": 141.04,
+          "word": "Granada",
+          "prob": null
+        },
+        {
+          "start": 141.04,
+          "end": 141.54,
+          "word": "version",
+          "prob": null
+        },
+        {
+          "start": 141.54,
+          "end": 141.56,
+          "word": "too.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 141.92,
+      "end": 143.7,
+      "text": "The real origin is unknown.",
+      "words": [
+        {
+          "start": 141.92,
+          "end": 142.22,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 142.22,
+          "end": 142.6,
+          "word": "real",
+          "prob": null
+        },
+        {
+          "start": 142.6,
+          "end": 143.02,
+          "word": "origin",
+          "prob": null
+        },
+        {
+          "start": 143.02,
+          "end": 143.42,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 143.42,
+          "end": 143.7,
+          "word": "unknown.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 144.08,
+      "end": 148.68,
+      "text": "The first recorded use is in Elizabeth, the first wardrobe inventory.",
+      "words": [
+        {
+          "start": 144.08,
+          "end": 144.4,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 144.4,
+          "end": 144.9,
+          "word": "first",
+          "prob": null
+        },
+        {
+          "start": 144.9,
+          "end": 145.18,
+          "word": "recorded",
+          "prob": null
+        },
+        {
+          "start": 145.18,
+          "end": 145.44,
+          "word": "use",
+          "prob": null
+        },
+        {
+          "start": 145.44,
+          "end": 145.6,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 145.6,
+          "end": 145.94,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 145.94,
+          "end": 146.12,
+          "word": "Elizabeth,",
+          "prob": null
+        },
+        {
+          "start": 146.46,
+          "end": 146.9,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 146.9,
+          "end": 147.42,
+          "word": "first",
+          "prob": null
+        },
+        {
+          "start": 147.42,
+          "end": 148.06,
+          "word": "wardrobe",
+          "prob": null
+        },
+        {
+          "start": 148.06,
+          "end": 148.68,
+          "word": "inventory.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 148.98,
+      "end": 151.7,
+      "text": "One round gown of Isabella color satin.",
+      "words": [
+        {
+          "start": 148.98,
+          "end": 149.3,
+          "word": "One",
+          "prob": null
+        },
+        {
+          "start": 149.3,
+          "end": 149.72,
+          "word": "round",
+          "prob": null
+        },
+        {
+          "start": 149.72,
+          "end": 150.12,
+          "word": "gown",
+          "prob": null
+        },
+        {
+          "start": 150.12,
+          "end": 150.26,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 150.26,
+          "end": 151.02,
+          "word": "Isabella",
+          "prob": null
+        },
+        {
+          "start": 151.02,
+          "end": 151.28,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 151.28,
+          "end": 151.7,
+          "word": "satin.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 151.88,
+      "end": 153.16,
+      "text": "So the color is real.",
+      "words": [
+        {
+          "start": 151.88,
+          "end": 152.1,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 152.1,
+          "end": 152.32,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 152.32,
+          "end": 152.62,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 152.62,
+          "end": 152.98,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 152.98,
+          "end": 153.16,
+          "word": "real.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 153.42,
+      "end": 154.88,
+      "text": "The queen is decoration.",
+      "words": [
+        {
+          "start": 153.42,
+          "end": 153.74,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 153.74,
+          "end": 154.02,
+          "word": "queen",
+          "prob": null
+        },
+        {
+          "start": 154.02,
+          "end": 154.52,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 154.52,
+          "end": 154.88,
+          "word": "decoration.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 155.1,
+      "end": 157.04,
+      "text": "Pews French for flea.",
+      "words": [
+        {
+          "start": 155.1,
+          "end": 156.02,
+          "word": "Pews",
+          "prob": null
+        },
+        {
+          "start": 156.02,
+          "end": 156.28,
+          "word": "French",
+          "prob": null
+        },
+        {
+          "start": 156.28,
+          "end": 156.5,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 156.5,
+          "end": 157.04,
+          "word": "flea.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 157.3,
+      "end": 164.28,
+      "text": "A brownish purple, the color of a flea, which is exactly the kind of name you get when you let the fabric trade name things.",
+      "words": [
+        {
+          "start": 157.3,
+          "end": 157.52,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 157.52,
+          "end": 158.12,
+          "word": "brownish",
+          "prob": null
+        },
+        {
+          "start": 158.12,
+          "end": 158.42,
+          "word": "purple,",
+          "prob": null
+        },
+        {
+          "start": 158.56,
+          "end": 158.82,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 158.82,
+          "end": 159.06,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 159.06,
+          "end": 159.22,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 159.22,
+          "end": 159.38,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 159.38,
+          "end": 159.64,
+          "word": "flea,",
+          "prob": null
+        },
+        {
+          "start": 160,
+          "end": 160.22,
+          "word": "which",
+          "prob": null
+        },
+        {
+          "start": 160.22,
+          "end": 160.68,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 160.68,
+          "end": 160.92,
+          "word": "exactly",
+          "prob": null
+        },
+        {
+          "start": 160.92,
+          "end": 161.1,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 161.1,
+          "end": 161.2,
+          "word": "kind",
+          "prob": null
+        },
+        {
+          "start": 161.2,
+          "end": 161.46,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 161.46,
+          "end": 161.62,
+          "word": "name",
+          "prob": null
+        },
+        {
+          "start": 161.62,
+          "end": 161.86,
+          "word": "you",
+          "prob": null
+        },
+        {
+          "start": 161.86,
+          "end": 161.86,
+          "word": "get",
+          "prob": null
+        },
+        {
+          "start": 162.04,
+          "end": 162.16,
+          "word": "when",
+          "prob": null
+        },
+        {
+          "start": 162.16,
+          "end": 162.32,
+          "word": "you",
+          "prob": null
+        },
+        {
+          "start": 162.32,
+          "end": 162.94,
+          "word": "let",
+          "prob": null
+        },
+        {
+          "start": 162.94,
+          "end": 162.96,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 162.96,
+          "end": 163.26,
+          "word": "fabric",
+          "prob": null
+        },
+        {
+          "start": 163.26,
+          "end": 163.6,
+          "word": "trade",
+          "prob": null
+        },
+        {
+          "start": 163.6,
+          "end": 164,
+          "word": "name",
+          "prob": null
+        },
+        {
+          "start": 164,
+          "end": 164.28,
+          "word": "things.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 164.48,
+      "end": 168.12,
+      "text": "Pews became a court color in late 18th century France.",
+      "words": [
+        {
+          "start": 164.48,
+          "end": 164.94,
+          "word": "Pews",
+          "prob": null
+        },
+        {
+          "start": 164.94,
+          "end": 165.2,
+          "word": "became",
+          "prob": null
+        },
+        {
+          "start": 165.2,
+          "end": 165.5,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 165.5,
+          "end": 165.84,
+          "word": "court",
+          "prob": null
+        },
+        {
+          "start": 165.84,
+          "end": 166.06,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 166.1,
+          "end": 166.44,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 166.44,
+          "end": 166.86,
+          "word": "late",
+          "prob": null
+        },
+        {
+          "start": 166.86,
+          "end": 167.3,
+          "word": "18th",
+          "prob": null
+        },
+        {
+          "start": 167.3,
+          "end": 167.8,
+          "word": "century",
+          "prob": null
+        },
+        {
+          "start": 167.8,
+          "end": 168.12,
+          "word": "France.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 168.24,
+      "end": 173.56,
+      "text": "It was said to be Marie Antoinette's favorite, although there are no portraits of her wearing it.",
+      "words": [
+        {
+          "start": 168.24,
+          "end": 168.42,
+          "word": "It",
+          "prob": null
+        },
+        {
+          "start": 168.42,
+          "end": 168.62,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 168.62,
+          "end": 168.76,
+          "word": "said",
+          "prob": null
+        },
+        {
+          "start": 168.76,
+          "end": 169.1,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 169.1,
+          "end": 169.48,
+          "word": "be",
+          "prob": null
+        },
+        {
+          "start": 169.48,
+          "end": 169.74,
+          "word": "Marie",
+          "prob": null
+        },
+        {
+          "start": 169.74,
+          "end": 170.66,
+          "word": "Antoinette's",
+          "prob": null
+        },
+        {
+          "start": 170.66,
+          "end": 171.08,
+          "word": "favorite,",
+          "prob": null
+        },
+        {
+          "start": 171.36,
+          "end": 171.7,
+          "word": "although",
+          "prob": null
+        },
+        {
+          "start": 171.7,
+          "end": 171.7,
+          "word": "there",
+          "prob": null
+        },
+        {
+          "start": 171.7,
+          "end": 172,
+          "word": "are",
+          "prob": null
+        },
+        {
+          "start": 172,
+          "end": 172.36,
+          "word": "no",
+          "prob": null
+        },
+        {
+          "start": 172.36,
+          "end": 172.56,
+          "word": "portraits",
+          "prob": null
+        },
+        {
+          "start": 172.56,
+          "end": 172.56,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 172.76,
+          "end": 172.86,
+          "word": "her",
+          "prob": null
+        },
+        {
+          "start": 173.04,
+          "end": 173.52,
+          "word": "wearing",
+          "prob": null
+        },
+        {
+          "start": 173.52,
+          "end": 173.56,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 173.74,
+      "end": 177.12,
+      "text": "So even the flea color got a fake celebrity endorsement.",
+      "words": [
+        {
+          "start": 173.74,
+          "end": 173.96,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 173.96,
+          "end": 174.16,
+          "word": "even",
+          "prob": null
+        },
+        {
+          "start": 174.16,
+          "end": 174.4,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 174.4,
+          "end": 174.7,
+          "word": "flea",
+          "prob": null
+        },
+        {
+          "start": 174.7,
+          "end": 175.08,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 175.08,
+          "end": 175.26,
+          "word": "got",
+          "prob": null
+        },
+        {
+          "start": 175.26,
+          "end": 175.5,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 175.5,
+          "end": 176.02,
+          "word": "fake",
+          "prob": null
+        },
+        {
+          "start": 176.02,
+          "end": 176.66,
+          "word": "celebrity",
+          "prob": null
+        },
+        {
+          "start": 176.66,
+          "end": 177.12,
+          "word": "endorsement.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 177.34,
+      "end": 185.44,
+      "text": "Zola later described a dress as somewhere between pews and goose dung, which remains the most honest color review in literature.",
+      "words": [
+        {
+          "start": 177.34,
+          "end": 177.8,
+          "word": "Zola",
+          "prob": null
+        },
+        {
+          "start": 177.8,
+          "end": 178.32,
+          "word": "later",
+          "prob": null
+        },
+        {
+          "start": 178.32,
+          "end": 178.58,
+          "word": "described",
+          "prob": null
+        },
+        {
+          "start": 178.58,
+          "end": 178.88,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 178.88,
+          "end": 179.24,
+          "word": "dress",
+          "prob": null
+        },
+        {
+          "start": 179.24,
+          "end": 179.52,
+          "word": "as",
+          "prob": null
+        },
+        {
+          "start": 179.52,
+          "end": 180.02,
+          "word": "somewhere",
+          "prob": null
+        },
+        {
+          "start": 180.02,
+          "end": 180.12,
+          "word": "between",
+          "prob": null
+        },
+        {
+          "start": 180.12,
+          "end": 180.82,
+          "word": "pews",
+          "prob": null
+        },
+        {
+          "start": 180.82,
+          "end": 181.16,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 181.16,
+          "end": 181.42,
+          "word": "goose",
+          "prob": null
+        },
+        {
+          "start": 181.42,
+          "end": 181.9,
+          "word": "dung,",
+          "prob": null
+        },
+        {
+          "start": 182.16,
+          "end": 182.54,
+          "word": "which",
+          "prob": null
+        },
+        {
+          "start": 182.54,
+          "end": 182.64,
+          "word": "remains",
+          "prob": null
+        },
+        {
+          "start": 182.76,
+          "end": 182.78,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 183.2,
+          "end": 183.6,
+          "word": "most",
+          "prob": null
+        },
+        {
+          "start": 183.6,
+          "end": 184,
+          "word": "honest",
+          "prob": null
+        },
+        {
+          "start": 184,
+          "end": 184.42,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 184.4,
+          "end": 184.62,
+          "word": "review",
+          "prob": null
+        },
+        {
+          "start": 184.62,
+          "end": 185,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 185.04,
+          "end": 185.44,
+          "word": "literature.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 185.54,
+      "end": 189.6,
+      "text": "Pews is the color of a bad idea that somehow became fashionable.",
+      "words": [
+        {
+          "start": 185.54,
+          "end": 185.96,
+          "word": "Pews",
+          "prob": null
+        },
+        {
+          "start": 185.96,
+          "end": 186.2,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 186.2,
+          "end": 186.4,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 186.4,
+          "end": 186.66,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 186.66,
+          "end": 186.78,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 186.78,
+          "end": 187.06,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 187.06,
+          "end": 187.52,
+          "word": "bad",
+          "prob": null
+        },
+        {
+          "start": 187.52,
+          "end": 188.08,
+          "word": "idea",
+          "prob": null
+        },
+        {
+          "start": 188.08,
+          "end": 188.52,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 188.52,
+          "end": 189,
+          "word": "somehow",
+          "prob": null
+        },
+        {
+          "start": 189,
+          "end": 189.54,
+          "word": "became",
+          "prob": null
+        },
+        {
+          "start": 189.54,
+          "end": 189.6,
+          "word": "fashionable.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 190.26,
+      "end": 192.42,
+      "text": "Mazarine, a deep, serious blue.",
+      "words": [
+        {
+          "start": 190.26,
+          "end": 190.9,
+          "word": "Mazarine,",
+          "prob": null
+        },
+        {
+          "start": 190.98,
+          "end": 191.28,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 191.28,
+          "end": 191.38,
+          "word": "deep,",
+          "prob": null
+        },
+        {
+          "start": 191.66,
+          "end": 192,
+          "word": "serious",
+          "prob": null
+        },
+        {
+          "start": 192.14,
+          "end": 192.42,
+          "word": "blue.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 192.64,
+      "end": 199.5,
+      "text": "The story says it's named after Cardinal Mazarine, the French Chief Minister, or maybe the Dutch -esque amazarine.",
+      "words": [
+        {
+          "start": 192.64,
+          "end": 192.9,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 192.9,
+          "end": 193.26,
+          "word": "story",
+          "prob": null
+        },
+        {
+          "start": 193.26,
+          "end": 193.52,
+          "word": "says",
+          "prob": null
+        },
+        {
+          "start": 193.52,
+          "end": 193.88,
+          "word": "it's",
+          "prob": null
+        },
+        {
+          "start": 193.88,
+          "end": 194.3,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 194.3,
+          "end": 194.74,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 194.74,
+          "end": 195.14,
+          "word": "Cardinal",
+          "prob": null
+        },
+        {
+          "start": 195.14,
+          "end": 195.86,
+          "word": "Mazarine,",
+          "prob": null
+        },
+        {
+          "start": 195.98,
+          "end": 196.34,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 196.34,
+          "end": 196.64,
+          "word": "French",
+          "prob": null
+        },
+        {
+          "start": 196.64,
+          "end": 197,
+          "word": "Chief",
+          "prob": null
+        },
+        {
+          "start": 197.04,
+          "end": 197.34,
+          "word": "Minister,",
+          "prob": null
+        },
+        {
+          "start": 197.8,
+          "end": 198.2,
+          "word": "or",
+          "prob": null
+        },
+        {
+          "start": 198.2,
+          "end": 198.4,
+          "word": "maybe",
+          "prob": null
+        },
+        {
+          "start": 198.4,
+          "end": 198.64,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 198.64,
+          "end": 198.7,
+          "word": "Dutch",
+          "prob": null
+        },
+        {
+          "start": 198.7,
+          "end": 199.1,
+          "word": "-esque",
+          "prob": null
+        },
+        {
+          "start": 199.1,
+          "end": 199.5,
+          "word": "amazarine.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 200.12,
+      "end": 204.44,
+      "text": "The Oxford English Dictionary went looking for the receipt and couldn't find it.",
+      "words": [
+        {
+          "start": 200.12,
+          "end": 200.48,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 200.48,
+          "end": 200.98,
+          "word": "Oxford",
+          "prob": null
+        },
+        {
+          "start": 200.98,
+          "end": 201.54,
+          "word": "English",
+          "prob": null
+        },
+        {
+          "start": 201.54,
+          "end": 202.04,
+          "word": "Dictionary",
+          "prob": null
+        },
+        {
+          "start": 202.04,
+          "end": 202.4,
+          "word": "went",
+          "prob": null
+        },
+        {
+          "start": 202.4,
+          "end": 202.6,
+          "word": "looking",
+          "prob": null
+        },
+        {
+          "start": 202.6,
+          "end": 202.86,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 202.86,
+          "end": 203.12,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 203.12,
+          "end": 203.38,
+          "word": "receipt",
+          "prob": null
+        },
+        {
+          "start": 203.38,
+          "end": 203.64,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 203.64,
+          "end": 203.98,
+          "word": "couldn't",
+          "prob": null
+        },
+        {
+          "start": 203.98,
+          "end": 204,
+          "word": "find",
+          "prob": null
+        },
+        {
+          "start": 204.3,
+          "end": 204.44,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 204.84,
+      "end": 216.88,
+      "text": "The word isn't even in French dictionaries, so the cardinal may have got the credit for a color he never named, which is very on -brand for a man whose job was making other people's money -look legitimate.",
+      "words": [
+        {
+          "start": 204.84,
+          "end": 205.08,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 205.08,
+          "end": 205.4,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 205.4,
+          "end": 205.66,
+          "word": "isn't",
+          "prob": null
+        },
+        {
+          "start": 205.66,
+          "end": 205.92,
+          "word": "even",
+          "prob": null
+        },
+        {
+          "start": 205.92,
+          "end": 206.16,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 206.16,
+          "end": 206.56,
+          "word": "French",
+          "prob": null
+        },
+        {
+          "start": 206.56,
+          "end": 207.2,
+          "word": "dictionaries,",
+          "prob": null
+        },
+        {
+          "start": 207.32,
+          "end": 207.58,
+          "word": "so",
+          "prob": null
+        },
+        {
+          "start": 207.58,
+          "end": 207.9,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 207.9,
+          "end": 208.16,
+          "word": "cardinal",
+          "prob": null
+        },
+        {
+          "start": 208.16,
+          "end": 208.32,
+          "word": "may",
+          "prob": null
+        },
+        {
+          "start": 208.32,
+          "end": 208.5,
+          "word": "have",
+          "prob": null
+        },
+        {
+          "start": 208.5,
+          "end": 208.92,
+          "word": "got",
+          "prob": null
+        },
+        {
+          "start": 208.92,
+          "end": 208.92,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 208.92,
+          "end": 209,
+          "word": "credit",
+          "prob": null
+        },
+        {
+          "start": 209.1,
+          "end": 209.1,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 209.32,
+          "end": 209.54,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 209.54,
+          "end": 210,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 210,
+          "end": 210.32,
+          "word": "he",
+          "prob": null
+        },
+        {
+          "start": 210.32,
+          "end": 210.7,
+          "word": "never",
+          "prob": null
+        },
+        {
+          "start": 210.7,
+          "end": 211,
+          "word": "named,",
+          "prob": null
+        },
+        {
+          "start": 211.18,
+          "end": 211.42,
+          "word": "which",
+          "prob": null
+        },
+        {
+          "start": 211.42,
+          "end": 211.76,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 211.76,
+          "end": 212.04,
+          "word": "very",
+          "prob": null
+        },
+        {
+          "start": 212.04,
+          "end": 212.36,
+          "word": "on",
+          "prob": null
+        },
+        {
+          "start": 212.36,
+          "end": 212.58,
+          "word": "-brand",
+          "prob": null
+        },
+        {
+          "start": 212.58,
+          "end": 212.72,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 212.72,
+          "end": 212.96,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 212.96,
+          "end": 213.3,
+          "word": "man",
+          "prob": null
+        },
+        {
+          "start": 213.3,
+          "end": 213.72,
+          "word": "whose",
+          "prob": null
+        },
+        {
+          "start": 213.72,
+          "end": 213.96,
+          "word": "job",
+          "prob": null
+        },
+        {
+          "start": 213.96,
+          "end": 214.32,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 214.32,
+          "end": 214.64,
+          "word": "making",
+          "prob": null
+        },
+        {
+          "start": 214.64,
+          "end": 215,
+          "word": "other",
+          "prob": null
+        },
+        {
+          "start": 215,
+          "end": 215.24,
+          "word": "people's",
+          "prob": null
+        },
+        {
+          "start": 215.62,
+          "end": 215.72,
+          "word": "money",
+          "prob": null
+        },
+        {
+          "start": 215.72,
+          "end": 216.42,
+          "word": "-look",
+          "prob": null
+        },
+        {
+          "start": 216.42,
+          "end": 216.88,
+          "word": "legitimate.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 217.2,
+      "end": 226.4,
+      "text": "Soul Ferrino A violent purple red, born from Annaline Die, and named after the Battle of Salferino in 1859.",
+      "words": [
+        {
+          "start": 217.2,
+          "end": 217.52,
+          "word": "Soul",
+          "prob": null
+        },
+        {
+          "start": 217.52,
+          "end": 218.66,
+          "word": "Ferrino",
+          "prob": null
+        },
+        {
+          "start": 218.66,
+          "end": 219.2,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 219.2,
+          "end": 219.58,
+          "word": "violent",
+          "prob": null
+        },
+        {
+          "start": 219.58,
+          "end": 220.12,
+          "word": "purple",
+          "prob": null
+        },
+        {
+          "start": 220.12,
+          "end": 220.46,
+          "word": "red,",
+          "prob": null
+        },
+        {
+          "start": 220.5,
+          "end": 220.84,
+          "word": "born",
+          "prob": null
+        },
+        {
+          "start": 220.84,
+          "end": 221.06,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 221.06,
+          "end": 221.24,
+          "word": "Annaline",
+          "prob": null
+        },
+        {
+          "start": 221.74,
+          "end": 222.18,
+          "word": "Die,",
+          "prob": null
+        },
+        {
+          "start": 222.3,
+          "end": 222.5,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 222.5,
+          "end": 222.86,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 222.86,
+          "end": 223.1,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 223.1,
+          "end": 223.28,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 223.28,
+          "end": 223.52,
+          "word": "Battle",
+          "prob": null
+        },
+        {
+          "start": 223.54,
+          "end": 223.78,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 223.78,
+          "end": 224.58,
+          "word": "Salferino",
+          "prob": null
+        },
+        {
+          "start": 224.58,
+          "end": 225.26,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 225.26,
+          "end": 226.4,
+          "word": "1859.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 226.76,
+      "end": 228.08,
+      "text": "This one is real.",
+      "words": [
+        {
+          "start": 226.76,
+          "end": 226.98,
+          "word": "This",
+          "prob": null
+        },
+        {
+          "start": 226.98,
+          "end": 227.24,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 227.24,
+          "end": 227.56,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 227.56,
+          "end": 228.08,
+          "word": "real.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 228.08,
+      "end": 230,
+      "text": "The battle was fought in Northern Italy.",
+      "words": [
+        {
+          "start": 228.08,
+          "end": 228.38,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 228.38,
+          "end": 228.7,
+          "word": "battle",
+          "prob": null
+        },
+        {
+          "start": 228.7,
+          "end": 228.94,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 228.94,
+          "end": 229.18,
+          "word": "fought",
+          "prob": null
+        },
+        {
+          "start": 229.18,
+          "end": 229.48,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 229.48,
+          "end": 229.8,
+          "word": "Northern",
+          "prob": null
+        },
+        {
+          "start": 229.8,
+          "end": 230,
+          "word": "Italy.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 230.34,
+      "end": 232.46,
+      "text": "The Dai appeared around the same time.",
+      "words": [
+        {
+          "start": 230.34,
+          "end": 230.58,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 230.58,
+          "end": 230.96,
+          "word": "Dai",
+          "prob": null
+        },
+        {
+          "start": 230.96,
+          "end": 231.28,
+          "word": "appeared",
+          "prob": null
+        },
+        {
+          "start": 231.28,
+          "end": 231.5,
+          "word": "around",
+          "prob": null
+        },
+        {
+          "start": 231.5,
+          "end": 231.74,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 231.74,
+          "end": 232.16,
+          "word": "same",
+          "prob": null
+        },
+        {
+          "start": 232.16,
+          "end": 232.46,
+          "word": "time.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 232.66,
+      "end": 233.92,
+      "text": "The color took the name.",
+      "words": [
+        {
+          "start": 232.66,
+          "end": 232.9,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 232.9,
+          "end": 233.2,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 233.2,
+          "end": 233.4,
+          "word": "took",
+          "prob": null
+        },
+        {
+          "start": 233.4,
+          "end": 233.72,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 233.72,
+          "end": 233.92,
+          "word": "name.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 234.24,
+      "end": 237.2,
+      "text": "It's the rare case where the receipt is a battlefield.",
+      "words": [
+        {
+          "start": 234.24,
+          "end": 234.44,
+          "word": "It's",
+          "prob": null
+        },
+        {
+          "start": 234.44,
+          "end": 234.66,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 234.66,
+          "end": 235,
+          "word": "rare",
+          "prob": null
+        },
+        {
+          "start": 235,
+          "end": 235.26,
+          "word": "case",
+          "prob": null
+        },
+        {
+          "start": 235.26,
+          "end": 235.52,
+          "word": "where",
+          "prob": null
+        },
+        {
+          "start": 235.52,
+          "end": 235.72,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 235.72,
+          "end": 236.1,
+          "word": "receipt",
+          "prob": null
+        },
+        {
+          "start": 236.1,
+          "end": 236.38,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 236.38,
+          "end": 236.66,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 236.66,
+          "end": 237.2,
+          "word": "battlefield.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 237.48,
+      "end": 239.36,
+      "text": "And the battle had a second legacy.",
+      "words": [
+        {
+          "start": 237.48,
+          "end": 237.62,
+          "word": "And",
+          "prob": null
+        },
+        {
+          "start": 237.62,
+          "end": 237.86,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 237.86,
+          "end": 238.08,
+          "word": "battle",
+          "prob": null
+        },
+        {
+          "start": 238.08,
+          "end": 238.32,
+          "word": "had",
+          "prob": null
+        },
+        {
+          "start": 238.32,
+          "end": 238.56,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 238.56,
+          "end": 238.94,
+          "word": "second",
+          "prob": null
+        },
+        {
+          "start": 238.94,
+          "end": 239.36,
+          "word": "legacy.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 239.72,
+      "end": 244.8,
+      "text": "A Swiss businessman named Henry Dunant saw the aftermath and helped start the Red Cross.",
+      "words": [
+        {
+          "start": 239.72,
+          "end": 240,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 240,
+          "end": 240.44,
+          "word": "Swiss",
+          "prob": null
+        },
+        {
+          "start": 240.44,
+          "end": 240.96,
+          "word": "businessman",
+          "prob": null
+        },
+        {
+          "start": 240.96,
+          "end": 241.32,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 241.32,
+          "end": 241.54,
+          "word": "Henry",
+          "prob": null
+        },
+        {
+          "start": 241.54,
+          "end": 241.94,
+          "word": "Dunant",
+          "prob": null
+        },
+        {
+          "start": 241.94,
+          "end": 242.24,
+          "word": "saw",
+          "prob": null
+        },
+        {
+          "start": 242.24,
+          "end": 242.68,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 242.68,
+          "end": 243.18,
+          "word": "aftermath",
+          "prob": null
+        },
+        {
+          "start": 243.18,
+          "end": 243.5,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 243.5,
+          "end": 243.76,
+          "word": "helped",
+          "prob": null
+        },
+        {
+          "start": 243.76,
+          "end": 243.98,
+          "word": "start",
+          "prob": null
+        },
+        {
+          "start": 243.98,
+          "end": 244.24,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 244.24,
+          "end": 244.68,
+          "word": "Red",
+          "prob": null
+        },
+        {
+          "start": 244.68,
+          "end": 244.8,
+          "word": "Cross.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 245.14,
+      "end": 249.94,
+      "text": "So the color and the conscience came from the same place.",
+      "words": [
+        {
+          "start": 245.14,
+          "end": 245.36,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 245.36,
+          "end": 245.58,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 245.58,
+          "end": 245.92,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 245.92,
+          "end": 246.16,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 246.16,
+          "end": 246.44,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 246.44,
+          "end": 246.82,
+          "word": "conscience",
+          "prob": null
+        },
+        {
+          "start": 246.82,
+          "end": 247.02,
+          "word": "came",
+          "prob": null
+        },
+        {
+          "start": 247.02,
+          "end": 247.22,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 247.22,
+          "end": 247.48,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 247.48,
+          "end": 247.88,
+          "word": "same",
+          "prob": null
+        },
+        {
+          "start": 247.88,
+          "end": 249.94,
+          "word": "place.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 248.3,
+      "end": 249.56,
+      "text": "Mummy brown.",
+      "words": [
+        {
+          "start": 248.3,
+          "end": 248.96,
+          "word": "Mummy",
+          "prob": null
+        },
+        {
+          "start": 248.96,
+          "end": 249.56,
+          "word": "brown.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 249.56,
+      "end": 248.28,
+      "text": "This is the one So the color and the conscience came from the same place.",
+      "words": [
+        {
+          "start": 249.56,
+          "end": 249.76,
+          "word": "This",
+          "prob": null
+        },
+        {
+          "start": 249.76,
+          "end": 249.88,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 249.88,
+          "end": 249.98,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 249.98,
+          "end": 249.98,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 245.16,
+          "end": 245.36,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 245.36,
+          "end": 245.6,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 245.6,
+          "end": 245.94,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 245.94,
+          "end": 246.26,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 246.26,
+          "end": 246.46,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 246.46,
+          "end": 246.82,
+          "word": "conscience",
+          "prob": null
+        },
+        {
+          "start": 246.82,
+          "end": 247.02,
+          "word": "came",
+          "prob": null
+        },
+        {
+          "start": 247.02,
+          "end": 247.22,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 247.22,
+          "end": 247.5,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 247.5,
+          "end": 247.9,
+          "word": "same",
+          "prob": null
+        },
+        {
+          "start": 247.9,
+          "end": 248.28,
+          "word": "place.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 248.46,
+      "end": 249.44,
+      "text": "Mummy Brown.",
+      "words": [
+        {
+          "start": 248.46,
+          "end": 248.98,
+          "word": "Mummy",
+          "prob": null
+        },
+        {
+          "start": 248.98,
+          "end": 249.44,
+          "word": "Brown.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 249.58,
+      "end": 251.88,
+      "text": "This is the one that sounds fake and isn't.",
+      "words": [
+        {
+          "start": 249.58,
+          "end": 249.76,
+          "word": "This",
+          "prob": null
+        },
+        {
+          "start": 249.76,
+          "end": 249.9,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 249.9,
+          "end": 250.04,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 250.04,
+          "end": 250.24,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 250.24,
+          "end": 250.62,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 250.62,
+          "end": 250.92,
+          "word": "sounds",
+          "prob": null
+        },
+        {
+          "start": 250.92,
+          "end": 251.22,
+          "word": "fake",
+          "prob": null
+        },
+        {
+          "start": 251.22,
+          "end": 251.42,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 251.42,
+          "end": 251.88,
+          "word": "isn't.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 252.08,
+      "end": 260.48,
+      "text": "For a couple of centuries, artists used a brown pigment made from ground mummies, human and sometimes cat, mixed with pitch and mare.",
+      "words": [
+        {
+          "start": 252.08,
+          "end": 252.08,
+          "word": "For",
+          "prob": null
+        },
+        {
+          "start": 252.08,
+          "end": 252.3,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 252.3,
+          "end": 252.46,
+          "word": "couple",
+          "prob": null
+        },
+        {
+          "start": 252.46,
+          "end": 253.06,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 253.06,
+          "end": 253.72,
+          "word": "centuries,",
+          "prob": null
+        },
+        {
+          "start": 253.86,
+          "end": 254.26,
+          "word": "artists",
+          "prob": null
+        },
+        {
+          "start": 254.26,
+          "end": 254.46,
+          "word": "used",
+          "prob": null
+        },
+        {
+          "start": 254.46,
+          "end": 254.82,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 254.82,
+          "end": 255.18,
+          "word": "brown",
+          "prob": null
+        },
+        {
+          "start": 255.18,
+          "end": 255.46,
+          "word": "pigment",
+          "prob": null
+        },
+        {
+          "start": 255.46,
+          "end": 255.7,
+          "word": "made",
+          "prob": null
+        },
+        {
+          "start": 255.7,
+          "end": 256.2,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 256.2,
+          "end": 256.4,
+          "word": "ground",
+          "prob": null
+        },
+        {
+          "start": 256.4,
+          "end": 257.14,
+          "word": "mummies,",
+          "prob": null
+        },
+        {
+          "start": 257.26,
+          "end": 257.26,
+          "word": "human",
+          "prob": null
+        },
+        {
+          "start": 257.56,
+          "end": 258.1,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 258.1,
+          "end": 258.62,
+          "word": "sometimes",
+          "prob": null
+        },
+        {
+          "start": 258.62,
+          "end": 259.08,
+          "word": "cat,",
+          "prob": null
+        },
+        {
+          "start": 259.1,
+          "end": 259.4,
+          "word": "mixed",
+          "prob": null
+        },
+        {
+          "start": 259.4,
+          "end": 259.62,
+          "word": "with",
+          "prob": null
+        },
+        {
+          "start": 259.62,
+          "end": 259.9,
+          "word": "pitch",
+          "prob": null
+        },
+        {
+          "start": 259.9,
+          "end": 260.06,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 260.06,
+          "end": 260.48,
+          "word": "mare.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 260.58,
+      "end": 262.8,
+      "text": "It was popular with the pre -Rafailites.",
+      "words": [
+        {
+          "start": 260.58,
+          "end": 260.82,
+          "word": "It",
+          "prob": null
+        },
+        {
+          "start": 260.82,
+          "end": 261.2,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 261.2,
+          "end": 261.52,
+          "word": "popular",
+          "prob": null
+        },
+        {
+          "start": 261.52,
+          "end": 261.72,
+          "word": "with",
+          "prob": null
+        },
+        {
+          "start": 261.72,
+          "end": 261.82,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 261.82,
+          "end": 261.92,
+          "word": "pre",
+          "prob": null
+        },
+        {
+          "start": 261.92,
+          "end": 262.8,
+          "word": "-Rafailites.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 263.02,
+      "end": 264.28,
+      "text": "Delacua used it.",
+      "words": [
+        {
+          "start": 263.02,
+          "end": 263.76,
+          "word": "Delacua",
+          "prob": null
+        },
+        {
+          "start": 263.76,
+          "end": 264.06,
+          "word": "used",
+          "prob": null
+        },
+        {
+          "start": 264.06,
+          "end": 264.28,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 264.68,
+      "end": 266.28,
+      "text": "Edward Burn Jones used it.",
+      "words": [
+        {
+          "start": 264.68,
+          "end": 265.04,
+          "word": "Edward",
+          "prob": null
+        },
+        {
+          "start": 265.04,
+          "end": 265.36,
+          "word": "Burn",
+          "prob": null
+        },
+        {
+          "start": 265.36,
+          "end": 265.78,
+          "word": "Jones",
+          "prob": null
+        },
+        {
+          "start": 265.76,
+          "end": 266.28,
+          "word": "used",
+          "prob": null
+        },
+        {
+          "start": 266.28,
+          "end": 266.28,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 266.44,
+      "end": 272.42,
+      "text": "And when Byrne Jones found out what was in the tube, he reportedly gave it a proper burial in the garden.",
+      "words": [
+        {
+          "start": 266.44,
+          "end": 266.64,
+          "word": "And",
+          "prob": null
+        },
+        {
+          "start": 266.64,
+          "end": 266.98,
+          "word": "when",
+          "prob": null
+        },
+        {
+          "start": 266.98,
+          "end": 267.3,
+          "word": "Byrne",
+          "prob": null
+        },
+        {
+          "start": 267.3,
+          "end": 267.68,
+          "word": "Jones",
+          "prob": null
+        },
+        {
+          "start": 267.68,
+          "end": 267.92,
+          "word": "found",
+          "prob": null
+        },
+        {
+          "start": 267.92,
+          "end": 268.18,
+          "word": "out",
+          "prob": null
+        },
+        {
+          "start": 268.18,
+          "end": 268.3,
+          "word": "what",
+          "prob": null
+        },
+        {
+          "start": 268.3,
+          "end": 268.44,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 268.44,
+          "end": 268.66,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 268.66,
+          "end": 268.96,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 268.96,
+          "end": 269.34,
+          "word": "tube,",
+          "prob": null
+        },
+        {
+          "start": 269.48,
+          "end": 269.94,
+          "word": "he",
+          "prob": null
+        },
+        {
+          "start": 269.94,
+          "end": 270.32,
+          "word": "reportedly",
+          "prob": null
+        },
+        {
+          "start": 270.32,
+          "end": 270.5,
+          "word": "gave",
+          "prob": null
+        },
+        {
+          "start": 270.5,
+          "end": 270.78,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 270.78,
+          "end": 271.02,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 271.02,
+          "end": 271.36,
+          "word": "proper",
+          "prob": null
+        },
+        {
+          "start": 271.38,
+          "end": 271.38,
+          "word": "burial",
+          "prob": null
+        },
+        {
+          "start": 271.62,
+          "end": 271.8,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 271.8,
+          "end": 272.08,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 272.08,
+          "end": 272.42,
+          "word": "garden.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 272.56,
+      "end": 277.06,
+      "text": "By the 20th century, the supply had dried up and the ethics had caught up.",
+      "words": [
+        {
+          "start": 272.56,
+          "end": 272.78,
+          "word": "By",
+          "prob": null
+        },
+        {
+          "start": 272.78,
+          "end": 273.02,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 273.02,
+          "end": 273.62,
+          "word": "20th",
+          "prob": null
+        },
+        {
+          "start": 273.62,
+          "end": 274.14,
+          "word": "century,",
+          "prob": null
+        },
+        {
+          "start": 274.28,
+          "end": 274.6,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 274.6,
+          "end": 274.86,
+          "word": "supply",
+          "prob": null
+        },
+        {
+          "start": 274.86,
+          "end": 275.14,
+          "word": "had",
+          "prob": null
+        },
+        {
+          "start": 275.14,
+          "end": 275.4,
+          "word": "dried",
+          "prob": null
+        },
+        {
+          "start": 275.4,
+          "end": 275.58,
+          "word": "up",
+          "prob": null
+        },
+        {
+          "start": 275.58,
+          "end": 275.8,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 275.8,
+          "end": 275.98,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 275.98,
+          "end": 276.3,
+          "word": "ethics",
+          "prob": null
+        },
+        {
+          "start": 276.3,
+          "end": 276.44,
+          "word": "had",
+          "prob": null
+        },
+        {
+          "start": 276.44,
+          "end": 276.74,
+          "word": "caught",
+          "prob": null
+        },
+        {
+          "start": 276.74,
+          "end": 277.06,
+          "word": "up.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 277.24,
+      "end": 280.22,
+      "text": "The color didn't die because people stopped liking it.",
+      "words": [
+        {
+          "start": 277.24,
+          "end": 277.5,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 277.5,
+          "end": 277.88,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 277.88,
+          "end": 278.2,
+          "word": "didn't",
+          "prob": null
+        },
+        {
+          "start": 278.2,
+          "end": 278.52,
+          "word": "die",
+          "prob": null
+        },
+        {
+          "start": 278.52,
+          "end": 278.88,
+          "word": "because",
+          "prob": null
+        },
+        {
+          "start": 278.88,
+          "end": 279.26,
+          "word": "people",
+          "prob": null
+        },
+        {
+          "start": 279.26,
+          "end": 279.6,
+          "word": "stopped",
+          "prob": null
+        },
+        {
+          "start": 279.6,
+          "end": 280.02,
+          "word": "liking",
+          "prob": null
+        },
+        {
+          "start": 280.02,
+          "end": 280.22,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 280.42,
+      "end": 283.16,
+      "text": "It died because the receipt was unbearable.",
+      "words": [
+        {
+          "start": 280.42,
+          "end": 280.78,
+          "word": "It",
+          "prob": null
+        },
+        {
+          "start": 280.78,
+          "end": 281.18,
+          "word": "died",
+          "prob": null
+        },
+        {
+          "start": 281.18,
+          "end": 281.48,
+          "word": "because",
+          "prob": null
+        },
+        {
+          "start": 281.48,
+          "end": 281.68,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 281.68,
+          "end": 282.22,
+          "word": "receipt",
+          "prob": null
+        },
+        {
+          "start": 282.22,
+          "end": 282.68,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 282.68,
+          "end": 283.16,
+          "word": "unbearable.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 283.38,
+      "end": 286.26,
+      "text": "Amaranth from the Greek amaranthos, unfading.",
+      "words": [
+        {
+          "start": 283.38,
+          "end": 283.92,
+          "word": "Amaranth",
+          "prob": null
+        },
+        {
+          "start": 283.92,
+          "end": 284.06,
+          "word": "from",
+          "prob": null
+        },
+        {
+          "start": 284.06,
+          "end": 284.28,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 284.28,
+          "end": 284.46,
+          "word": "Greek",
+          "prob": null
+        },
+        {
+          "start": 284.46,
+          "end": 285.56,
+          "word": "amaranthos,",
+          "prob": null
+        },
+        {
+          "start": 285.64,
+          "end": 286.26,
+          "word": "unfading.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 286.68,
+      "end": 290.5,
+      "text": "A deep red purple, named after a flower that was said never to wilt.",
+      "words": [
+        {
+          "start": 286.68,
+          "end": 286.96,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 286.96,
+          "end": 287.24,
+          "word": "deep",
+          "prob": null
+        },
+        {
+          "start": 287.24,
+          "end": 287.6,
+          "word": "red",
+          "prob": null
+        },
+        {
+          "start": 287.6,
+          "end": 288,
+          "word": "purple,",
+          "prob": null
+        },
+        {
+          "start": 288.18,
+          "end": 288.6,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 288.6,
+          "end": 288.76,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 288.76,
+          "end": 288.98,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 288.98,
+          "end": 289.2,
+          "word": "flower",
+          "prob": null
+        },
+        {
+          "start": 289.2,
+          "end": 289.44,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 289.44,
+          "end": 289.66,
+          "word": "was",
+          "prob": null
+        },
+        {
+          "start": 289.66,
+          "end": 289.88,
+          "word": "said",
+          "prob": null
+        },
+        {
+          "start": 289.88,
+          "end": 290.14,
+          "word": "never",
+          "prob": null
+        },
+        {
+          "start": 290.14,
+          "end": 290.2,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 290.2,
+          "end": 290.5,
+          "word": "wilt.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 291,
+      "end": 292.8,
+      "text": "Milton put it in paradise lost.",
+      "words": [
+        {
+          "start": 291,
+          "end": 291.32,
+          "word": "Milton",
+          "prob": null
+        },
+        {
+          "start": 291.32,
+          "end": 291.48,
+          "word": "put",
+          "prob": null
+        },
+        {
+          "start": 291.48,
+          "end": 292.02,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 292.02,
+          "end": 292.02,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 292.02,
+          "end": 292.62,
+          "word": "paradise",
+          "prob": null
+        },
+        {
+          "start": 292.62,
+          "end": 292.8,
+          "word": "lost.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 293.46,
+      "end": 297.4,
+      "text": "Immortal Amaranth, a flower that once in paradise began to bloom.",
+      "words": [
+        {
+          "start": 293.46,
+          "end": 293.84,
+          "word": "Immortal",
+          "prob": null
+        },
+        {
+          "start": 293.84,
+          "end": 294.62,
+          "word": "Amaranth,",
+          "prob": null
+        },
+        {
+          "start": 294.7,
+          "end": 295,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 295,
+          "end": 295.32,
+          "word": "flower",
+          "prob": null
+        },
+        {
+          "start": 295.32,
+          "end": 295.58,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 295.58,
+          "end": 295.82,
+          "word": "once",
+          "prob": null
+        },
+        {
+          "start": 295.82,
+          "end": 296.26,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 296.26,
+          "end": 296.68,
+          "word": "paradise",
+          "prob": null
+        },
+        {
+          "start": 296.68,
+          "end": 296.94,
+          "word": "began",
+          "prob": null
+        },
+        {
+          "start": 296.94,
+          "end": 297.28,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 297.28,
+          "end": 297.4,
+          "word": "bloom.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 297.76,
+      "end": 299.24,
+      "text": "The word promises permanence.",
+      "words": [
+        {
+          "start": 297.76,
+          "end": 298.06,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 298.06,
+          "end": 298.54,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 298.54,
+          "end": 298.88,
+          "word": "promises",
+          "prob": null
+        },
+        {
+          "start": 298.88,
+          "end": 299.24,
+          "word": "permanence.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 299.6,
+      "end": 300.66,
+      "text": "The die does not.",
+      "words": [
+        {
+          "start": 299.6,
+          "end": 299.88,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 299.88,
+          "end": 300.16,
+          "word": "die",
+          "prob": null
+        },
+        {
+          "start": 300.16,
+          "end": 300.5,
+          "word": "does",
+          "prob": null
+        },
+        {
+          "start": 300.5,
+          "end": 300.66,
+          "word": "not.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 301.1,
+      "end": 303.04,
+      "text": "Amaranth is the perfect color name.",
+      "words": [
+        {
+          "start": 301.1,
+          "end": 301.6,
+          "word": "Amaranth",
+          "prob": null
+        },
+        {
+          "start": 301.6,
+          "end": 301.86,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 301.86,
+          "end": 302.2,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 302.2,
+          "end": 302.54,
+          "word": "perfect",
+          "prob": null
+        },
+        {
+          "start": 302.54,
+          "end": 303.02,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 303.02,
+          "end": 303.04,
+          "word": "name.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 303.5,
+      "end": 306.96,
+      "text": "It sells you eternity and then it fades in the wash.",
+      "words": [
+        {
+          "start": 303.5,
+          "end": 303.78,
+          "word": "It",
+          "prob": null
+        },
+        {
+          "start": 303.78,
+          "end": 304.02,
+          "word": "sells",
+          "prob": null
+        },
+        {
+          "start": 304.02,
+          "end": 304.48,
+          "word": "you",
+          "prob": null
+        },
+        {
+          "start": 304.48,
+          "end": 304.98,
+          "word": "eternity",
+          "prob": null
+        },
+        {
+          "start": 305,
+          "end": 305.1,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 305.1,
+          "end": 305.36,
+          "word": "then",
+          "prob": null
+        },
+        {
+          "start": 305.36,
+          "end": 305.62,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 305.62,
+          "end": 305.74,
+          "word": "fades",
+          "prob": null
+        },
+        {
+          "start": 305.86,
+          "end": 305.94,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 306.04,
+          "end": 306.4,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 306.4,
+          "end": 306.96,
+          "word": "wash.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 306.96,
+      "end": 308.46,
+      "text": "So what's the pattern?",
+      "words": [
+        {
+          "start": 306.96,
+          "end": 307.14,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 307.14,
+          "end": 307.44,
+          "word": "what's",
+          "prob": null
+        },
+        {
+          "start": 307.44,
+          "end": 307.8,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 307.8,
+          "end": 308.46,
+          "word": "pattern?",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 308.7,
+      "end": 310.12,
+      "text": "Four kinds of receipt.",
+      "words": [
+        {
+          "start": 308.7,
+          "end": 309,
+          "word": "Four",
+          "prob": null
+        },
+        {
+          "start": 309,
+          "end": 309.26,
+          "word": "kinds",
+          "prob": null
+        },
+        {
+          "start": 309.26,
+          "end": 309.6,
+          "word": "of",
+          "prob": null
+        },
+        {
+          "start": 309.6,
+          "end": 310.12,
+          "word": "receipt.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 310.34,
+      "end": 312.16,
+      "text": "Some colors are named for plants.",
+      "words": [
+        {
+          "start": 310.34,
+          "end": 310.62,
+          "word": "Some",
+          "prob": null
+        },
+        {
+          "start": 310.62,
+          "end": 310.86,
+          "word": "colors",
+          "prob": null
+        },
+        {
+          "start": 310.86,
+          "end": 311.06,
+          "word": "are",
+          "prob": null
+        },
+        {
+          "start": 311.06,
+          "end": 311.28,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 311.28,
+          "end": 311.7,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 311.7,
+          "end": 312.16,
+          "word": "plants.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 312.4,
+      "end": 315,
+      "text": "Mulberry, Hordleberry, Flax, Dead Leaf.",
+      "words": [
+        {
+          "start": 312.4,
+          "end": 312.78,
+          "word": "Mulberry,",
+          "prob": null
+        },
+        {
+          "start": 312.92,
+          "end": 313.38,
+          "word": "Hordleberry,",
+          "prob": null
+        },
+        {
+          "start": 313.64,
+          "end": 314,
+          "word": "Flax,",
+          "prob": null
+        },
+        {
+          "start": 314.24,
+          "end": 314.56,
+          "word": "Dead",
+          "prob": null
+        },
+        {
+          "start": 314.56,
+          "end": 315,
+          "word": "Leaf.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 315.18,
+      "end": 317.6,
+      "text": "Some for animals, A flea horse.",
+      "words": [
+        {
+          "start": 315.18,
+          "end": 315.42,
+          "word": "Some",
+          "prob": null
+        },
+        {
+          "start": 315.42,
+          "end": 315.74,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 315.74,
+          "end": 316.14,
+          "word": "animals,",
+          "prob": null
+        },
+        {
+          "start": 316.42,
+          "end": 316.46,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 316.46,
+          "end": 317.06,
+          "word": "flea",
+          "prob": null
+        },
+        {
+          "start": 317.06,
+          "end": 317.6,
+          "word": "horse.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 317.8,
+      "end": 319.36,
+      "text": "Some for people in events.",
+      "words": [
+        {
+          "start": 317.8,
+          "end": 318.02,
+          "word": "Some",
+          "prob": null
+        },
+        {
+          "start": 318.02,
+          "end": 318.24,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 318.32,
+          "end": 318.32,
+          "word": "people",
+          "prob": null
+        },
+        {
+          "start": 318.48,
+          "end": 318.88,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 318.88,
+          "end": 319.36,
+          "word": "events.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 319.56,
+      "end": 320.88,
+      "text": "A cardinal a battle.",
+      "words": [
+        {
+          "start": 319.56,
+          "end": 319.84,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 319.84,
+          "end": 320.2,
+          "word": "cardinal",
+          "prob": null
+        },
+        {
+          "start": 320.2,
+          "end": 320.44,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 320.44,
+          "end": 320.88,
+          "word": "battle.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 321.06,
+      "end": 322.44,
+      "text": "And one for a promise.",
+      "words": [
+        {
+          "start": 321.06,
+          "end": 321.28,
+          "word": "And",
+          "prob": null
+        },
+        {
+          "start": 321.28,
+          "end": 321.48,
+          "word": "one",
+          "prob": null
+        },
+        {
+          "start": 321.48,
+          "end": 321.68,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 321.68,
+          "end": 321.98,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 321.98,
+          "end": 322.44,
+          "word": "promise.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 322.6,
+      "end": 324.24,
+      "text": "A flower that never dies.",
+      "words": [
+        {
+          "start": 322.6,
+          "end": 322.88,
+          "word": "A",
+          "prob": null
+        },
+        {
+          "start": 322.88,
+          "end": 323.18,
+          "word": "flower",
+          "prob": null
+        },
+        {
+          "start": 323.18,
+          "end": 323.46,
+          "word": "that",
+          "prob": null
+        },
+        {
+          "start": 323.46,
+          "end": 323.84,
+          "word": "never",
+          "prob": null
+        },
+        {
+          "start": 323.84,
+          "end": 324.24,
+          "word": "dies.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 324.4,
+      "end": 328.64,
+      "text": "The word survive as long as the trade or the story can pay for it.",
+      "words": [
+        {
+          "start": 324.4,
+          "end": 324.6,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 324.72,
+          "end": 325.34,
+          "word": "word",
+          "prob": null
+        },
+        {
+          "start": 325.1,
+          "end": 325.44,
+          "word": "survive",
+          "prob": null
+        },
+        {
+          "start": 325.44,
+          "end": 325.64,
+          "word": "as",
+          "prob": null
+        },
+        {
+          "start": 325.64,
+          "end": 325.76,
+          "word": "long",
+          "prob": null
+        },
+        {
+          "start": 325.76,
+          "end": 326.04,
+          "word": "as",
+          "prob": null
+        },
+        {
+          "start": 326.04,
+          "end": 326.32,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 326.32,
+          "end": 326.7,
+          "word": "trade",
+          "prob": null
+        },
+        {
+          "start": 326.7,
+          "end": 326.92,
+          "word": "or",
+          "prob": null
+        },
+        {
+          "start": 326.92,
+          "end": 327.34,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 327.34,
+          "end": 327.74,
+          "word": "story",
+          "prob": null
+        },
+        {
+          "start": 327.74,
+          "end": 328.08,
+          "word": "can",
+          "prob": null
+        },
+        {
+          "start": 328.08,
+          "end": 328.26,
+          "word": "pay",
+          "prob": null
+        },
+        {
+          "start": 328.26,
+          "end": 328.48,
+          "word": "for",
+          "prob": null
+        },
+        {
+          "start": 328.48,
+          "end": 328.64,
+          "word": "it.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 329.04,
+      "end": 340.5,
+      "text": "Murray lost its shame, watched it lost its town, Gritilin lost its flax, Philomat lost its leaf, Isabella lost its queen, pews kept the flea because the flea is funny.",
+      "words": [
+        {
+          "start": 329.04,
+          "end": 329.34,
+          "word": "Murray",
+          "prob": null
+        },
+        {
+          "start": 329.34,
+          "end": 329.6,
+          "word": "lost",
+          "prob": null
+        },
+        {
+          "start": 329.6,
+          "end": 329.94,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 329.94,
+          "end": 330.38,
+          "word": "shame,",
+          "prob": null
+        },
+        {
+          "start": 330.64,
+          "end": 330.88,
+          "word": "watched",
+          "prob": null
+        },
+        {
+          "start": 330.88,
+          "end": 331.08,
+          "word": "it",
+          "prob": null
+        },
+        {
+          "start": 331.08,
+          "end": 331.32,
+          "word": "lost",
+          "prob": null
+        },
+        {
+          "start": 331.32,
+          "end": 331.76,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 331.76,
+          "end": 332.08,
+          "word": "town,",
+          "prob": null
+        },
+        {
+          "start": 332.32,
+          "end": 332.9,
+          "word": "Gritilin",
+          "prob": null
+        },
+        {
+          "start": 332.9,
+          "end": 333.18,
+          "word": "lost",
+          "prob": null
+        },
+        {
+          "start": 333.18,
+          "end": 333.38,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 333.38,
+          "end": 334.12,
+          "word": "flax,",
+          "prob": null
+        },
+        {
+          "start": 334.16,
+          "end": 334.8,
+          "word": "Philomat",
+          "prob": null
+        },
+        {
+          "start": 334.8,
+          "end": 335.06,
+          "word": "lost",
+          "prob": null
+        },
+        {
+          "start": 335.06,
+          "end": 335.36,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 335.36,
+          "end": 335.68,
+          "word": "leaf,",
+          "prob": null
+        },
+        {
+          "start": 335.96,
+          "end": 336.7,
+          "word": "Isabella",
+          "prob": null
+        },
+        {
+          "start": 336.7,
+          "end": 336.96,
+          "word": "lost",
+          "prob": null
+        },
+        {
+          "start": 336.96,
+          "end": 337.34,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 337.34,
+          "end": 337.66,
+          "word": "queen,",
+          "prob": null
+        },
+        {
+          "start": 337.78,
+          "end": 338.16,
+          "word": "pews",
+          "prob": null
+        },
+        {
+          "start": 338.16,
+          "end": 338.44,
+          "word": "kept",
+          "prob": null
+        },
+        {
+          "start": 338.44,
+          "end": 338.6,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 338.6,
+          "end": 338.98,
+          "word": "flea",
+          "prob": null
+        },
+        {
+          "start": 338.98,
+          "end": 339.3,
+          "word": "because",
+          "prob": null
+        },
+        {
+          "start": 339.3,
+          "end": 339.42,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 339.42,
+          "end": 339.74,
+          "word": "flea",
+          "prob": null
+        },
+        {
+          "start": 339.74,
+          "end": 340.08,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 340.08,
+          "end": 340.5,
+          "word": "funny.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 340.88,
+      "end": 344.8,
+      "text": "Mazarine kept the cardinal, even though the cardinal may be innocent.",
+      "words": [
+        {
+          "start": 340.88,
+          "end": 341.52,
+          "word": "Mazarine",
+          "prob": null
+        },
+        {
+          "start": 341.52,
+          "end": 342.14,
+          "word": "kept",
+          "prob": null
+        },
+        {
+          "start": 342.14,
+          "end": 342.14,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 342.14,
+          "end": 342.46,
+          "word": "cardinal,",
+          "prob": null
+        },
+        {
+          "start": 342.7,
+          "end": 342.94,
+          "word": "even",
+          "prob": null
+        },
+        {
+          "start": 342.94,
+          "end": 343.26,
+          "word": "though",
+          "prob": null
+        },
+        {
+          "start": 343.26,
+          "end": 343.4,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 343.4,
+          "end": 343.72,
+          "word": "cardinal",
+          "prob": null
+        },
+        {
+          "start": 343.72,
+          "end": 343.98,
+          "word": "may",
+          "prob": null
+        },
+        {
+          "start": 343.98,
+          "end": 344.32,
+          "word": "be",
+          "prob": null
+        },
+        {
+          "start": 344.32,
+          "end": 344.8,
+          "word": "innocent.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 345.26,
+      "end": 347.04,
+      "text": "Soul furry Eno kept the battle.",
+      "words": [
+        {
+          "start": 345.26,
+          "end": 345.62,
+          "word": "Soul",
+          "prob": null
+        },
+        {
+          "start": 345.62,
+          "end": 345.92,
+          "word": "furry",
+          "prob": null
+        },
+        {
+          "start": 345.92,
+          "end": 346.28,
+          "word": "Eno",
+          "prob": null
+        },
+        {
+          "start": 346.3,
+          "end": 346.98,
+          "word": "kept",
+          "prob": null
+        },
+        {
+          "start": 346.98,
+          "end": 346.98,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 346.98,
+          "end": 347.04,
+          "word": "battle.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 347.36,
+      "end": 349.44,
+      "text": "Mummy brown lost its supply.",
+      "words": [
+        {
+          "start": 347.36,
+          "end": 347.98,
+          "word": "Mummy",
+          "prob": null
+        },
+        {
+          "start": 347.98,
+          "end": 348.34,
+          "word": "brown",
+          "prob": null
+        },
+        {
+          "start": 348.34,
+          "end": 348.62,
+          "word": "lost",
+          "prob": null
+        },
+        {
+          "start": 348.62,
+          "end": 349.06,
+          "word": "its",
+          "prob": null
+        },
+        {
+          "start": 349.06,
+          "end": 349.44,
+          "word": "supply.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 349.78,
+      "end": 354.08,
+      "text": "Amaranth kept the promise, which is the easiest thing in the world to keep selling.",
+      "words": [
+        {
+          "start": 349.78,
+          "end": 350.36,
+          "word": "Amaranth",
+          "prob": null
+        },
+        {
+          "start": 350.36,
+          "end": 350.98,
+          "word": "kept",
+          "prob": null
+        },
+        {
+          "start": 350.98,
+          "end": 350.98,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 350.98,
+          "end": 351.34,
+          "word": "promise,",
+          "prob": null
+        },
+        {
+          "start": 351.52,
+          "end": 351.7,
+          "word": "which",
+          "prob": null
+        },
+        {
+          "start": 351.7,
+          "end": 351.98,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 351.98,
+          "end": 352.2,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 352.2,
+          "end": 352.58,
+          "word": "easiest",
+          "prob": null
+        },
+        {
+          "start": 352.58,
+          "end": 352.72,
+          "word": "thing",
+          "prob": null
+        },
+        {
+          "start": 352.72,
+          "end": 352.88,
+          "word": "in",
+          "prob": null
+        },
+        {
+          "start": 352.88,
+          "end": 353.1,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 353.1,
+          "end": 353.26,
+          "word": "world",
+          "prob": null
+        },
+        {
+          "start": 353.26,
+          "end": 353.58,
+          "word": "to",
+          "prob": null
+        },
+        {
+          "start": 353.58,
+          "end": 353.86,
+          "word": "keep",
+          "prob": null
+        },
+        {
+          "start": 353.86,
+          "end": 354.08,
+          "word": "selling.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 354.52,
+      "end": 360.64,
+      "text": "Today we still name colors after places, foods, moods and people, and we still buy the story.",
+      "words": [
+        {
+          "start": 354.52,
+          "end": 354.72,
+          "word": "Today",
+          "prob": null
+        },
+        {
+          "start": 354.72,
+          "end": 354.98,
+          "word": "we",
+          "prob": null
+        },
+        {
+          "start": 354.98,
+          "end": 355.26,
+          "word": "still",
+          "prob": null
+        },
+        {
+          "start": 355.26,
+          "end": 355.62,
+          "word": "name",
+          "prob": null
+        },
+        {
+          "start": 355.62,
+          "end": 356,
+          "word": "colors",
+          "prob": null
+        },
+        {
+          "start": 356,
+          "end": 356.46,
+          "word": "after",
+          "prob": null
+        },
+        {
+          "start": 356.46,
+          "end": 356.88,
+          "word": "places,",
+          "prob": null
+        },
+        {
+          "start": 357.34,
+          "end": 357.64,
+          "word": "foods,",
+          "prob": null
+        },
+        {
+          "start": 357.9,
+          "end": 358.14,
+          "word": "moods",
+          "prob": null
+        },
+        {
+          "start": 358.14,
+          "end": 358.64,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 358.64,
+          "end": 358.76,
+          "word": "people,",
+          "prob": null
+        },
+        {
+          "start": 359,
+          "end": 359.16,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 359.16,
+          "end": 359.4,
+          "word": "we",
+          "prob": null
+        },
+        {
+          "start": 359.4,
+          "end": 359.64,
+          "word": "still",
+          "prob": null
+        },
+        {
+          "start": 359.64,
+          "end": 359.86,
+          "word": "buy",
+          "prob": null
+        },
+        {
+          "start": 359.86,
+          "end": 360.24,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 360.24,
+          "end": 360.64,
+          "word": "story.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 361.06,
+      "end": 363.4,
+      "text": "The receipt is just printed on a paint chip now.",
+      "words": [
+        {
+          "start": 361.06,
+          "end": 361.24,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 361.24,
+          "end": 361.56,
+          "word": "receipt",
+          "prob": null
+        },
+        {
+          "start": 361.56,
+          "end": 361.84,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 361.84,
+          "end": 362.06,
+          "word": "just",
+          "prob": null
+        },
+        {
+          "start": 362.06,
+          "end": 362.3,
+          "word": "printed",
+          "prob": null
+        },
+        {
+          "start": 362.3,
+          "end": 362.64,
+          "word": "on",
+          "prob": null
+        },
+        {
+          "start": 362.64,
+          "end": 362.68,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 362.68,
+          "end": 362.88,
+          "word": "paint",
+          "prob": null
+        },
+        {
+          "start": 362.88,
+          "end": 363.36,
+          "word": "chip",
+          "prob": null
+        },
+        {
+          "start": 363.36,
+          "end": 363.4,
+          "word": "now.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 363.68,
+      "end": 367.94,
+      "text": "So the next time you pick a color, ask who named it, and what they were selling.",
+      "words": [
+        {
+          "start": 363.68,
+          "end": 363.82,
+          "word": "So",
+          "prob": null
+        },
+        {
+          "start": 363.82,
+          "end": 364.06,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 364.06,
+          "end": 364.34,
+          "word": "next",
+          "prob": null
+        },
+        {
+          "start": 364.34,
+          "end": 364.52,
+          "word": "time",
+          "prob": null
+        },
+        {
+          "start": 364.52,
+          "end": 364.66,
+          "word": "you",
+          "prob": null
+        },
+        {
+          "start": 364.66,
+          "end": 364.96,
+          "word": "pick",
+          "prob": null
+        },
+        {
+          "start": 364.96,
+          "end": 365.24,
+          "word": "a",
+          "prob": null
+        },
+        {
+          "start": 365.24,
+          "end": 365.68,
+          "word": "color,",
+          "prob": null
+        },
+        {
+          "start": 365.74,
+          "end": 365.96,
+          "word": "ask",
+          "prob": null
+        },
+        {
+          "start": 365.94,
+          "end": 366.18,
+          "word": "who",
+          "prob": null
+        },
+        {
+          "start": 366.18,
+          "end": 366.64,
+          "word": "named",
+          "prob": null
+        },
+        {
+          "start": 366.64,
+          "end": 366.66,
+          "word": "it,",
+          "prob": null
+        },
+        {
+          "start": 366.76,
+          "end": 366.96,
+          "word": "and",
+          "prob": null
+        },
+        {
+          "start": 366.96,
+          "end": 367.1,
+          "word": "what",
+          "prob": null
+        },
+        {
+          "start": 367.1,
+          "end": 367.28,
+          "word": "they",
+          "prob": null
+        },
+        {
+          "start": 367.28,
+          "end": 367.58,
+          "word": "were",
+          "prob": null
+        },
+        {
+          "start": 367.58,
+          "end": 367.94,
+          "word": "selling.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 368.18,
+      "end": 369.32,
+      "text": "The color is real.",
+      "words": [
+        {
+          "start": 368.18,
+          "end": 368.44,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 368.44,
+          "end": 368.7,
+          "word": "color",
+          "prob": null
+        },
+        {
+          "start": 368.7,
+          "end": 369.02,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 369.02,
+          "end": 369.32,
+          "word": "real.",
+          "prob": null
+        }
+      ]
+    },
+    {
+      "start": 369.56,
+      "end": 379.52,
+      "text": "The story is the product.",
+      "words": [
+        {
+          "start": 369.56,
+          "end": 369.9,
+          "word": "The",
+          "prob": null
+        },
+        {
+          "start": 369.9,
+          "end": 370.14,
+          "word": "story",
+          "prob": null
+        },
+        {
+          "start": 370.14,
+          "end": 370.36,
+          "word": "is",
+          "prob": null
+        },
+        {
+          "start": 370.36,
+          "end": 370.64,
+          "word": "the",
+          "prob": null
+        },
+        {
+          "start": 370.74,
+          "end": 379.52,
+          "word": "product.",
+          "prob": null
+        }
+      ]
+    }
+  ]
+}

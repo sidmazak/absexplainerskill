@@ -8,12 +8,18 @@
 
 | # | slug | title | status | format |
 |---|------|-------|--------|--------|
-| 006 | `006-obsolete-taxes` | Every Absurd Tax You've Never Heard Of Explained | **GREENLIT** — originality checked 1 Dec 2026 (only small listicles exist; no substantive 10-item collection with the design-brief thesis) | flat-icon-explainer · 1920×1080 · target 15–17 min |
-| 007 | `007-ridiculous-office-rules` | Every Ridiculous Office Rule You've Never Heard Of Explained | **IN PRODUCTION** — scaffolded 4 Dec 2026; research/VO/timings/core code drafted; assets/SOURCES verification/preview gate pending | flat-icon-explainer 1920×1080 target 6–8 min |
+| 006 | `006-obsolete-taxes` | Every Absurd Tax You've Never Heard Of Explained | **GREENLIT** — next up; originality checked 1 Dec 2026 | flat-icon-explainer · 1920×1080 · target 15–17 min |
 
-**Larger question (the spine):** *A tax is an invisible design brief. Governments taxed light, heat, cleanliness, hair and cards — and the things they taxed changed shape. What is today's tax code quietly redesigning?*
+## Delivered
 
-**Ten items, in VO order:** beard tax · window tax · hearth tax · brick tax · wallpaper tax · hat tax · hair-powder tax · playing-card tax · soap tax · salt tax.
+| # | slug | title | master |
+|---|------|-------|--------|
+| 008 | `008-dead-colour-words` | Every Dead Colour Word You've Never Heard Of Explained | `public/film/008-dead-colour-words/008-dead-colour-words.mp4` (11,319 frames / 377.300 s) |
+| 007 | `007-ridiculous-office-rules` | Every Ridiculous Office Rule You've Never Heard Of Explained | `public/film/007-ridiculous-office-rules/007-ridiculous-office-rules.mp4` (10,820 frames / 360.667 s) |
+
+**Larger question (008):** *Why do we keep naming colours after things that are gone?*
+
+**Ten items, in VO order:** murrey · watchet · gridelin · filemot · isabella · puce · mazarine · solferino · mummy brown · amaranth.
 
 Every item carries its own chapter title, emblem, licensed stills, claim-ledger rows and credits rows. The band title names the item; the stage stays image-led; captions are an SRT sidecar.
 
@@ -22,7 +28,7 @@ Every item carries its own chapter title, emblem, licensed stills, claim-ledger 
 | # | slug | logline | pillar | originality |
 |---|------|---------|--------|-------------|
 | 021 | `phantom-lands` | The places that were on the map for centuries and never existed. | suppressed records | unchecked |
-| 022 | `dead-colour-words` | The colours that died with the dye trade. | forgotten scripts | unchecked |
+| 022 | `dead-colour-words` | The colours that died with the dye trade. | forgotten scripts | **checked** — selected as 008 (6 Dec 2026) |
 | 023 | `obsolete-book-formats` | A book's shape is a folding instruction — and a paper-trade receipt. | suppressed records | unchecked |
 | 024 | `guild-hallmarks` | The tiny stamps that carried an object's paperwork for 700 years. | suppressed records | unchecked |
 | 025 | `sea-monster-maps` | Sea monsters were warnings, not animals. | odd histories | unchecked |
@@ -56,6 +62,5 @@ Every item carries its own chapter title, emblem, licensed stills, claim-ledger 
 
 ## Next actions
 
-1. Build `006-obsolete-taxes`: narration → VO → word timings → claim ledger → assets → world → sheet + preview.
-2. Present the sheet + preview; only after explicit confirmation run `--yes` and the FINAL-FILE probe.
-3. Keep `synopsis.txt`, `src/lib/films.ts` and this index in sync after publish; rebuild the hand-off zip (LAW 7).
+1. Greenlight `006-obsolete-taxes` (narration → VO → word timings → claim ledger → assets → world → sheet + preview → confirmation → render).
+2. Keep `synopsis.txt`, `src/lib/films.ts` and this index in sync after publish; rebuild the hand-off zip (LAW 7).

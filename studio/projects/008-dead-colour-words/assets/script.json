@@ -1,0 +1,472 @@
+[
+  {
+    "id": "S01",
+    "chapter": "hook",
+    "text": "What if the colour you're wearing right now was named after something that no longer exists?",
+    "tts": "What if the colour you're wearing right now was named after something that no longer exists?"
+  },
+  {
+    "id": "S02",
+    "chapter": "murrey",
+    "text": "Let's start with a colour that heraldry called a stain.",
+    "tts": "Let's start with a colour that heraldry called a stain.",
+    "still": 1
+  },
+  {
+    "id": "S03",
+    "chapter": "murrey",
+    "text": "Murrey: a dark mulberry red, named, obviously, after the mulberry.",
+    "tts": "Murrey: a dark mulberry red, named, obviously, after the mulberry.",
+    "still": 2
+  },
+  {
+    "id": "S04",
+    "chapter": "murrey",
+    "text": "In early modern armory, murrey was listed as one of the stains: colours that supposedly marked a family with dishonour.",
+    "tts": "In early modern armory, murrey was listed as one of the stains: colours that supposedly marked a family with dishonour.",
+    "still": 3
+  },
+  {
+    "id": "S05",
+    "chapter": "murrey",
+    "text": "There's just one problem. The paperwork barely exists.",
+    "tts": "There's just one problem. The paperwork barely exists.",
+    "still": 4
+  },
+  {
+    "id": "S06",
+    "chapter": "murrey",
+    "text": "Heraldry handbooks repeat the rule, but actual coats of arms almost never use murrey as a punishment.",
+    "tts": "Heraldry handbooks repeat the rule, but actual coats of arms almost never use murrey as a punishment.",
+    "still": 5
+  },
+  {
+    "id": "S07",
+    "chapter": "murrey",
+    "text": "So the word is a real trade record, a dye colour, wrapped around a story that was basically office politics for knights.",
+    "tts": "So the word is a real trade record, a dye colour, wrapped around a story that was basically office politics for knights.",
+    "still": 6
+  },
+  {
+    "id": "S08",
+    "chapter": "watchet",
+    "text": "Watchet.",
+    "tts": "Watchet.",
+    "still": 1
+  },
+  {
+    "id": "S09",
+    "chapter": "watchet",
+    "text": "A pale blue, the colour of a cold winter sky or a very optimistic shirt.",
+    "tts": "A pale blue, the colour of a cold winter sky or a very optimistic shirt.",
+    "still": 2
+  },
+  {
+    "id": "S10",
+    "chapter": "watchet",
+    "text": "The internet will tell you it's named after the Somerset harbour town of Watchet.",
+    "tts": "The internet will tell you it's named after the Somerset harbour town of Watchet.",
+    "still": 3
+  },
+  {
+    "id": "S11",
+    "chapter": "watchet",
+    "text": "Cute story. The dictionary says it comes from whortleberry: the berry, not the port.",
+    "tts": "Cute story. The dictionary says it comes from whortleberry: the berry, not the port.",
+    "still": 4
+  },
+  {
+    "id": "S12",
+    "chapter": "watchet",
+    "text": "The town got the credit because the word looks like it belongs there.",
+    "tts": "The town got the credit because the word looks like it belongs there.",
+    "still": 5
+  },
+  {
+    "id": "S13",
+    "chapter": "watchet",
+    "text": "That's not etymology. That's a rebrand.",
+    "tts": "That's not etymology. That's a rebrand.",
+    "still": 6
+  },
+  {
+    "id": "S14",
+    "chapter": "gridelin",
+    "text": "Gridelin. From the French gris de lin: the grey of flax.",
+    "tts": "Gridd-a-lin. From the French gris de lin: the grey of flax.",
+    "still": 1
+  },
+  {
+    "id": "S15",
+    "chapter": "gridelin",
+    "text": "A dusty violet-grey, the colour of linen that has seen some things.",
+    "tts": "A dusty violet-grey, the colour of linen that has seen some things.",
+    "still": 2
+  },
+  {
+    "id": "S16",
+    "chapter": "gridelin",
+    "text": "English borrowed it, used it for a while, and then let it go.",
+    "tts": "English borrowed it, used it for a while, and then let it go.",
+    "still": 3
+  },
+  {
+    "id": "S17",
+    "chapter": "gridelin",
+    "text": "No queen, no battle, no scandal. Just a plant, a fabric, and a word that stopped being useful when the fabric trade moved on.",
+    "tts": "No queen, no battle, no scandal. Just a plant, a fabric, and a word that stopped being useful when the fabric trade moved on.",
+    "still": 4
+  },
+  {
+    "id": "S18",
+    "chapter": "gridelin",
+    "text": "Gridelin is what happens to a colour name when nobody needs to sell it anymore.",
+    "tts": "Gridd-a-lin is what happens to a colour name when nobody needs to sell it anymore.",
+    "still": 5
+  },
+  {
+    "id": "S19",
+    "chapter": "filemot",
+    "text": "Filemot. Literally dead leaf. From the French feuille morte.",
+    "tts": "Fill-a-mot. Literally dead leaf. From the French feuille morte.",
+    "still": 1
+  },
+  {
+    "id": "S20",
+    "chapter": "filemot",
+    "text": "A dull brown-yellow, the colour of a leaf that has given up.",
+    "tts": "A dull brown-yellow, the colour of a leaf that has given up.",
+    "still": 2
+  },
+  {
+    "id": "S21",
+    "chapter": "filemot",
+    "text": "This one is weirdly honest: no monarch, no victory, no cardinal. Just a leaf, doing its final edit.",
+    "tts": "This one is weirdly honest: no monarch, no victory, no cardinal. Just a leaf, doing its final edit.",
+    "still": 3
+  },
+  {
+    "id": "S22",
+    "chapter": "filemot",
+    "text": "The word turns up in nineteenth-century novels to describe old paper and old walls: the exact colour of a library that has been left alone with its thoughts.",
+    "tts": "The word turns up in nineteenth-century novels to describe old paper and old walls: the exact colour of a library that has been left alone with its thoughts.",
+    "still": 4
+  },
+  {
+    "id": "S23",
+    "chapter": "filemot",
+    "text": "Filemot is the colour of forgetting, with a French accent.",
+    "tts": "Fill-a-mot is the colour of forgetting, with a French accent.",
+    "still": 5
+  },
+  {
+    "id": "S24",
+    "chapter": "isabella",
+    "text": "Isabella. A pale fawn, the colour of weak tea and expensive horses.",
+    "tts": "Isabella. A pale fawn, the colour of weak tea and expensive horses.",
+    "still": 1
+  },
+  {
+    "id": "S25",
+    "chapter": "isabella",
+    "text": "The story goes that Queen Isabella of Castile vowed not to change her shift until Granada fell, and after eight months, the colour of that shift became a fashion.",
+    "tts": "The story goes that Queen Isabella of Castile vowed not to change her shift until Granada fell, and after eight months, the colour of that shift became a fashion.",
+    "still": 2
+  },
+  {
+    "id": "S26",
+    "chapter": "isabella",
+    "text": "Great story. The Oxford English Dictionary points out the word was already in use before the later Siege of Ostend, and historians have knocked down the Granada version too.",
+    "tts": "Great story. The Oxford English Dictionary points out the word was already in use before the later Siege of Ostend, and historians have knocked down the Granada version too.",
+    "still": 3
+  },
+  {
+    "id": "S27",
+    "chapter": "isabella",
+    "text": "The real origin is unknown.",
+    "tts": "The real origin is unknown.",
+    "still": 4
+  },
+  {
+    "id": "S28",
+    "chapter": "isabella",
+    "text": "The first recorded use is in Elizabeth the First's wardrobe inventory: one round gown of Isabella-colour satin.",
+    "tts": "The first recorded use is in Elizabeth the First's wardrobe inventory: one round gown of Isabella-colour satin.",
+    "still": 5
+  },
+  {
+    "id": "S29",
+    "chapter": "isabella",
+    "text": "So the colour is real. The queen is decoration.",
+    "tts": "So the colour is real. The queen is decoration.",
+    "still": 6
+  },
+  {
+    "id": "S30",
+    "chapter": "puce",
+    "text": "Puce. French for flea. A brownish purple, the colour of a flea, which is exactly the kind of name you get when you let the fabric trade name things.",
+    "tts": "Puce. French for flea. A brownish purple, the colour of a flea, which is exactly the kind of name you get when you let the fabric trade name things.",
+    "still": 1
+  },
+  {
+    "id": "S31",
+    "chapter": "puce",
+    "text": "Puce became a court colour in late eighteenth-century France.",
+    "tts": "Puce became a court colour in late eighteenth-century France.",
+    "still": 2
+  },
+  {
+    "id": "S32",
+    "chapter": "puce",
+    "text": "It was said to be Marie Antoinette's favourite, although there are no portraits of her wearing it.",
+    "tts": "It was said to be Marie Antoinette's favourite, although there are no portraits of her wearing it.",
+    "still": 3
+  },
+  {
+    "id": "S33",
+    "chapter": "puce",
+    "text": "So even the flea colour got a fake celebrity endorsement.",
+    "tts": "So even the flea colour got a fake celebrity endorsement.",
+    "still": 4
+  },
+  {
+    "id": "S34",
+    "chapter": "puce",
+    "text": "Zola later described a dress as somewhere between puce and goose dung, which remains the most honest colour review in literature.",
+    "tts": "Zola later described a dress as somewhere between puce and goose dung, which remains the most honest colour review in literature.",
+    "still": 5
+  },
+  {
+    "id": "S35",
+    "chapter": "puce",
+    "text": "Puce is the colour of a bad idea that somehow became fashionable.",
+    "tts": "Puce is the colour of a bad idea that somehow became fashionable.",
+    "still": 6
+  },
+  {
+    "id": "S36",
+    "chapter": "mazarine",
+    "text": "Mazarine. A deep, serious blue.",
+    "tts": "Mazarine. A deep, serious blue.",
+    "still": 1
+  },
+  {
+    "id": "S37",
+    "chapter": "mazarine",
+    "text": "The story says it's named after Cardinal Mazarin, the French chief minister, or maybe the Duchesse de Mazarin.",
+    "tts": "The story says it's named after Cardinal Mazarin, the French chief minister, or maybe the Duchesse de Mazarin.",
+    "still": 2
+  },
+  {
+    "id": "S38",
+    "chapter": "mazarine",
+    "text": "The Oxford English Dictionary went looking for the receipt and couldn't find it. The word isn't even in French dictionaries.",
+    "tts": "The Oxford English Dictionary went looking for the receipt and couldn't find it. The word isn't even in French dictionaries.",
+    "still": 3
+  },
+  {
+    "id": "S39",
+    "chapter": "mazarine",
+    "text": "So the cardinal may have got the credit for a colour he never named.",
+    "tts": "So the cardinal may have got the credit for a colour he never named.",
+    "still": 4
+  },
+  {
+    "id": "S40",
+    "chapter": "mazarine",
+    "text": "Which is very on-brand for a man whose job was making other people's money look legitimate.",
+    "tts": "Which is very on-brand for a man whose job was making other people's money look legitimate.",
+    "still": 5
+  },
+  {
+    "id": "S41",
+    "chapter": "solferino",
+    "text": "Solferino. A violent purple-red, born from aniline dye and named after the Battle of Solferino in 1859.",
+    "tts": "Sole-fur-EE-no. A violent purple-red, born from aniline dye and named after the Battle of Solferino in 1859.",
+    "still": 1
+  },
+  {
+    "id": "S42",
+    "chapter": "solferino",
+    "text": "This one is real. The battle was fought in northern Italy.",
+    "tts": "This one is real. The battle was fought in northern Italy.",
+    "still": 2
+  },
+  {
+    "id": "S43",
+    "chapter": "solferino",
+    "text": "The dye appeared around the same time. The colour took the name.",
+    "tts": "The dye appeared around the same time. The colour took the name.",
+    "still": 3
+  },
+  {
+    "id": "S44",
+    "chapter": "solferino",
+    "text": "It's the rare case where the receipt is a battlefield.",
+    "tts": "It's the rare case where the receipt is a battlefield.",
+    "still": 4
+  },
+  {
+    "id": "S45",
+    "chapter": "solferino",
+    "text": "And the battle had a second legacy: a Swiss businessman named Henry Dunant saw the aftermath and helped start the Red Cross.",
+    "tts": "And the battle had a second legacy: a Swiss businessman named Henry Dunant saw the aftermath and helped start the Red Cross.",
+    "still": 5
+  },
+  {
+    "id": "S46",
+    "chapter": "solferino",
+    "text": "So the colour and the conscience came from the same place.",
+    "tts": "So the colour and the conscience came from the same place.",
+    "still": 6
+  },
+  {
+    "id": "S47",
+    "chapter": "mummy",
+    "text": "Mummy brown. This is the one that sounds fake and isn't.",
+    "tts": "Mummy brown. This is the one that sounds fake and isn't.",
+    "still": 1
+  },
+  {
+    "id": "S48",
+    "chapter": "mummy",
+    "text": "For a couple of centuries, artists used a brown pigment made from ground mummies, human and sometimes cat, mixed with pitch and myrrh.",
+    "tts": "For a couple of centuries, artists used a brown pigment made from ground mummies, human and sometimes cat, mixed with pitch and myrrh.",
+    "still": 2
+  },
+  {
+    "id": "S49",
+    "chapter": "mummy",
+    "text": "It was popular with the Pre-Raphaelites. Delacroix used it. Edward Burne-Jones used it.",
+    "tts": "It was popular with the Pre-Raphaelites. Delacroix used it. Edward Burne-Jones used it.",
+    "still": 3
+  },
+  {
+    "id": "S50",
+    "chapter": "mummy",
+    "text": "And when Burne-Jones found out what was in the tube, he reportedly gave it a proper burial in the garden.",
+    "tts": "And when Burne-Jones found out what was in the tube, he reportedly gave it a proper burial in the garden.",
+    "still": 4
+  },
+  {
+    "id": "S51",
+    "chapter": "mummy",
+    "text": "By the twentieth century, the supply had dried up and the ethics had caught up.",
+    "tts": "By the twentieth century, the supply had dried up and the ethics had caught up.",
+    "still": 5
+  },
+  {
+    "id": "S52",
+    "chapter": "mummy",
+    "text": "The colour didn't die because people stopped liking it. It died because the receipt was unbearable.",
+    "tts": "The colour didn't die because people stopped liking it. It died because the receipt was unbearable.",
+    "still": 6
+  },
+  {
+    "id": "S53",
+    "chapter": "amaranth",
+    "text": "Amaranth. From the Greek amarantos: unfading.",
+    "tts": "Amaranth. From the Greek amarantos: unfading.",
+    "still": 1
+  },
+  {
+    "id": "S54",
+    "chapter": "amaranth",
+    "text": "A deep red-purple, named after a flower that was said never to wilt.",
+    "tts": "A deep red-purple, named after a flower that was said never to wilt.",
+    "still": 2
+  },
+  {
+    "id": "S55",
+    "chapter": "amaranth",
+    "text": "Milton put it in Paradise Lost: immortal amaranth, a flower that once in Paradise began to bloom.",
+    "tts": "Milton put it in Paradise Lost: immortal amaranth, a flower that once in Paradise began to bloom.",
+    "still": 3
+  },
+  {
+    "id": "S56",
+    "chapter": "amaranth",
+    "text": "The word promises permanence. The dye does not.",
+    "tts": "The word promises permanence. The dye does not.",
+    "still": 4
+  },
+  {
+    "id": "S57",
+    "chapter": "amaranth",
+    "text": "Amaranth is the perfect colour name: it sells you eternity, and then it fades in the wash.",
+    "tts": "Amaranth is the perfect colour name: it sells you eternity, and then it fades in the wash.",
+    "still": 5
+  },
+  {
+    "id": "S58",
+    "chapter": "synthesis",
+    "text": "So what's the pattern?",
+    "tts": "So what's the pattern?"
+  },
+  {
+    "id": "S59",
+    "chapter": "synthesis",
+    "text": "Four kinds of receipt.",
+    "tts": "Four kinds of receipt."
+  },
+  {
+    "id": "S60",
+    "chapter": "synthesis",
+    "text": "Some colours are named for plants: mulberry, whortleberry, flax, dead leaf.",
+    "tts": "Some colours are named for plants: mulberry, whortleberry, flax, dead leaf."
+  },
+  {
+    "id": "S61",
+    "chapter": "synthesis",
+    "text": "Some for animals: a flea, a horse.",
+    "tts": "Some for animals: a flea, a horse."
+  },
+  {
+    "id": "S62",
+    "chapter": "synthesis",
+    "text": "Some for people and events: a cardinal, a battle.",
+    "tts": "Some for people and events: a cardinal, a battle."
+  },
+  {
+    "id": "S63",
+    "chapter": "synthesis",
+    "text": "And one for a promise: a flower that never dies.",
+    "tts": "And one for a promise: a flower that never dies."
+  },
+  {
+    "id": "S64",
+    "chapter": "synthesis",
+    "text": "The word survives as long as the trade, or the story, can pay for it.",
+    "tts": "The word survives as long as the trade, or the story, can pay for it."
+  },
+  {
+    "id": "S65",
+    "chapter": "synthesis",
+    "text": "Murrey lost its shame. Watchet lost its town. Gridelin lost its flax. Filemot lost its leaf. Isabella lost its queen.",
+    "tts": "Murrey lost its shame. Watchet lost its town. Gridd-a-lin lost its flax. Fill-a-mot lost its leaf. Isabella lost its queen."
+  },
+  {
+    "id": "S66",
+    "chapter": "synthesis",
+    "text": "Puce kept the flea, because the flea is funny. Mazarine kept the cardinal, even though the cardinal may be innocent. Solferino kept the battle. Mummy brown lost its supply. Amaranth kept the promise, which is the easiest thing in the world to keep selling.",
+    "tts": "Puce kept the flea, because the flea is funny. Mazarine kept the cardinal, even though the cardinal may be innocent. Sole-fur-EE-no kept the battle. Mummy brown lost its supply. Amaranth kept the promise, which is the easiest thing in the world to keep selling."
+  },
+  {
+    "id": "S67",
+    "chapter": "synthesis",
+    "text": "Today we still name colours after places, foods, moods and people, and we still buy the story. The receipt is just printed on a paint chip now.",
+    "tts": "Today we still name colours after places, foods, moods and people, and we still buy the story. The receipt is just printed on a paint chip now."
+  },
+  {
+    "id": "S68",
+    "chapter": "synthesis",
+    "text": "So the next time you pick a colour, ask who named it, and what they were selling.",
+    "tts": "So the next time you pick a colour, ask who named it, and what they were selling."
+  },
+  {
+    "id": "S69",
+    "chapter": "synthesis",
+    "text": "The colour is real. The story is the product.",
+    "tts": "The colour is real. The story is the product."
+  }
+]

@@ -1,7 +1,7 @@
 {
   "reset": "2026-12-01",
   "note": "Every project and published master present in the tree on 1 Dec 2026 was deleted on the user's instruction (003, 004 repackage, 005). This ledger restarts ideation under the channel bible's format-era pillars. Status: unchecked = not yet searched; checked = substantive-gap confirmed with the search terms and result recorded.",
-  "selected": "006-obsolete-taxes",
+  "selected": "008-dead-colour-words",
   "ideas": [
     {
       "slug": "006-obsolete-taxes",
@@ -30,9 +30,9 @@
       "title": "Every Dead Colour Word You've Never Heard Of Explained",
       "pillar": "forgotten scripts & languages",
       "thesis": "Colour words are trade records. When the dye, the paint or the fashion died, the word died with it — and the survivors tell you which trades mattered.",
-      "items": ["Murrey", "Watchet", "Gridelin", "Filemot", "Goose-turd green", "Dead Spaniard", "Isabella", "Mazarine", "Solferino", "Puke"],
-      "status": "unchecked",
-      "evidence": "Colour-name etymology videos are popular (1.4M, 8.3M) but cover modern basic terms; a dead-lexicon collection is not confirmed. Check.",
+      "items": ["Murrey", "Watchet", "Gridelin", "Filemot", "Isabella", "Puce", "Mazarine", "Solferino", "Mummy brown", "Amaranth"],
+      "status": "checked",
+      "evidence": "Selected as 008 on 6 Dec 2026. YouTube search found single-word etymology shorts and pigment documentaries, but no substantive ten-item dead-lexicon collection with a single structural thesis (name = trade receipt). The list was tightened from the backlog draft (goose-turd green, dead Spaniard and puke dropped for weak sourcing or duplication) to ten words with verifiable etymologies and distinct receipt families.",
       "assets": "PD portraits and dress, dye-sample books, heraldic rolls, textile fragments.",
       "risk": "Hex approximations vary by source; state that swatches are reconstructions, not measurements."
     },
