@@ -67,7 +67,7 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 1. Fill `#ffffff`; fill stage `#000000` from y=203. Hard seam.
 2. Draw the item title centred at x=960, cap-box y 72–168, marker font, black.
 3. Draw the emblem: white backing disc → flat fill → **14 px black ring** → original glyph; `D=154.5` at (1770,111.5), 14.25 px bottom padding to the 203 px band seam.
-4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. **LAW 19:** every still animates — a 0.35–0.6 s reveal-in (alpha + 8–18 px slide / 3 % scale), a continuous Ken Burns push/pull or pan ≤5 %, and a 0.3–0.5 s reveal-out before the cut. Never static, never cropped, never black edges. Hard cut on VO units; the motion lives inside each shot's own window.
+4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. **LAW 22:** the shot's planned preset supplies the entry reveal (settle / push / drift / iris / wipe / curtain / tear / tilt / rack), a continuous hold move, then a **hard cut** — the outgoing plate holds full to the cut, never fades to black. Never static, never cropped, never a cross-fade between two plates. Motion is planned from chapter structure (`buildStillTimeline` → `shotState`), never improvised per still.
 5. Occasional annotation only: **reactionary/commentary** (opinion reaction to narration), bold `* ` prefix, white on small black backing, bottom-left inside the image. No dry labels, no caption block, no decorative box/rim/sticker.
 6. Nothing else. No grain, vignette, paper, boil, watermark, credit text.
 
@@ -102,8 +102,8 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 
 - Hard cuts on VO sentence boundaries ±100 ms.
 - 7–9 stills per chapter; 8–14 s holds.
-- **Cut signature** alternates per still: push-in / pull-out / pan-left / pan-right / rise / settle-down (never static), still aspect class (landscape / portrait / square), and annotation on/off. Never two consecutive stills with the same signature. Record the per-chapter sequence in `PROJECT.md`.
-- **Motion per still (LAW 19)**: reveal-in + continuous Ken Burns/pan + reveal-out, every still. Gentle, but **full image must remain visible** — no cropping/clipping, no black-edge reveal. If contain-fit leaves no room for a pan, use a smaller zoom (2–3 %) so the motion never crops; never fall back to static.
+- **Motion is planned from structure (LAW 22).** `STILLS = buildStillTimeline(T.chapters)` assigns every still a preset: one rotating signature at the chapter opener (`curtain → wipe → tear → tilt → iris`), one `rack` on the chapter's portrait/artifact, `push`/`drift` alternating in between, `settle` to close. Adjacent stills never repeat a preset; signature density ≤30 %. Run `bun studio/tools/motion-audit.mjs --project .` and get `MOTION AUDIT OK`.
+- **Full-image, no black-dip grammar (LAW 22):** contain-fit, `scale ≤ 1.0`, drift clamped to letterbox slack; reveals are subject-first and complete within 0.9 s; intra-chapter cuts are hard (outgoing holds full to the cut, incoming opaque on first frame). No cross-fades, no fade-to-black between stills. If contain-fit leaves no slack, that axis simply does not move — never zoom past 1.0.
 - **SFX:** soft natural **page-turn only on intra-topic image/asset transitions where the displayed asset actually changes** (skip same still/asset key), very subtle ambient gain ~0.04–0.06, short/dry/no harsh click/tail; soft **bell/ping only on scene/topic transitions** (chapter-to-chapter); no blink/ping/soft tick on every cut; dedupe by timestamp+kind; no stacked/delayed transition sounds. Music bed never stops; bed gain tuned under VO, non-competing (typ. 0.12–0.20, default ~0.15).
 
 ## 7 · Palette (flat, locked)
@@ -152,7 +152,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 2. Emblem `D=154.5` at (1770,111.5), 14 px rim: top 34.25 px (confirmed emblem-only exception), bottom 188.75, right margin 72.75; glyph legible at 25%.
 3. Every still is contain-fit inside 1920×877 stage, full image visible, no cropping/clipping at any frame; annotation occasional, bold `* ` reactionary commentary, bottom-left inside image.
 4. 7–9 stills per chapter; holds 8–14 s; cut signatures alternate; roster recap present at chapter starts and 1.5–2.2 s.
-5. **Every still animates (LAW 19):** reveal-in, continuous Ken Burns/pan, reveal-out; no static still at any frame; Ken Burns never crops/clips; full image visible at every frame.
+5. **Motion (LAW 22):** `MOTION AUDIT OK`; every still planned and animated; reveals subject-first and complete by 0.9 s; hard cuts with no black frame; scale never >1.0; full image visible every frame; no adjacent preset repeats.
 6. SRT parsed, timed, ≤2 lines, no credit text; zero baked captions.
 7. Credits CSV row per still/font/music; ≥1 licensed external asset; no AI media.
 8. Zero credit strings (grep `CC0|CC BY|PD|Museum|Archiv|Stock|CREDITS|SOURCES`).
@@ -160,7 +160,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 
 ## 13 · Kill list (instant fail)
 
-**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem off-standard (not D=154.5 / rim 14 / centre 1770,111.5) · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges · **static still (no reveal-in/out or no hold motion, LAW 19)** · digits/Latin/symbols in TTS text (LAW 1c).
+**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem off-standard (not D=154.5 / rim 14 / centre 1770,111.5) · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · zoom past 1.0 or a reveal that crops the plate · **static still / fade-to-black between stills / cross-fade double exposure / adjacent preset repeat (LAW 22)** · digits/Latin/symbols in TTS text (LAW 1c).
 
 ## 14 · Thumbnail & emblem rules
 

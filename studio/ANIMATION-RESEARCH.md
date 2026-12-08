@@ -374,3 +374,41 @@ Do **not** let HyperFrames' default look define the film. Build a small, opinion
 ---
 
 *Research only. No production files were modified. The demo project and clips live under `studio/out/animation-research/` (scratch, not part of the published film).*
+
+---
+
+## 14 - Decision and implementation (Dec 2026)
+
+**Decision: hybrid, canvas-first.** A full migration to HyperFrames was rejected
+on measured cost: the canvas renderer produced 120 frames in 3.9 s (including
+x264) while HyperFrames rendered 60 frames in 47 s (~24x slower, ~3.5 h for a
+9-minute film) and would have risked font/layout/clock drift. The canvas stays
+the canonical director and renderer.
+
+**What shipped (LAW 22 / studio/engine/motion.mjs v2):**
+- Structure-driven planner: `planShot()` + `buildStillTimeline()` + `shotState()`.
+- Preset bank: `settle`, `push`, `drift`, `iris`, `wipe`, `curtain`, `tear`,
+  `tilt`, `rack` (one rotating signature per chapter, one rack per chapter,
+  push/drift alternating, settle close; signature density 20% on 009).
+- Full-information contract: contain-fit, scale <= 1.0, drift clamped to actual
+  letterbox slack, subject-first reveals, no static still.
+- Hard-cut handoff: outgoing plate holds full opacity to the cut, incoming plate
+  is opaque on frame 1 (reveal supplies motion). No black dip, no cross-fade
+  double exposure. This removed 44 black-gap dips per film from the old grammar.
+- Numeric gate: `bun studio/tools/motion-audit.mjs --project studio/projects/<slug>`
+  prints `MOTION AUDIT OK` (55 stills / 43 transitions / 0 fails for 009).
+
+**HyperFrames role (Tier B only):** `studio/engine/fx.mjs` loads pre-rendered FX
+frame sequences for rare hero flourishes (<= 2/film, <= 1.2 s each). It never
+owns typography, band, roster, emblems, clock, captions or end cards. The
+HyperFrames CLI/research bench remains under `studio/out/animation-research/`.
+
+**Film 009 rebuilt:** `studio/projects/009-obsolete-mental-disorders/world.mjs`
+now uses the v2 grammar; motion plan recorded at `out/motion-plan.txt`; QC
+stills rendered for curtain/push/rack/drift/settle/wipe/tear/tilt/iris and
+cut-handoff frames. The flat-icon format, band, roster, end card, CTA, clock
+and captions are unchanged.
+
+**Docs/laws updated:** `studio/MOTION-GRAMMAR.md`, AGENTS LAW 19/22, flat-explainer
+skill, cinematic-motion-graphics skill, opuscar-video-studio skill, README, and
+the project template. Future image-led films inherit the grammar by default.

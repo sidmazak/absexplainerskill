@@ -28,11 +28,12 @@ studio/
 ├── PROJECTS.md          ← index of films (delivered / in production / ideas)
 ├── new.sh               ← bash studio/new.sh <slug> "<Title>" → scaffold film #002+
 ├── assets/fonts/        ← house fonts incl. Devanagari set (registered by style.mjs; LAW 20)
-├── tools/               ← asr · tts (Supertonic 3) · safearea (LAW 4) · font-check (LAW 20) · preflight-push (LAW 21) · deliver.mjs · srt.mjs
+├── tools/               ← asr · tts (Supertonic 3) · safearea (LAW 4) · motion-audit (LAW 22) · font-check (LAW 20) · preflight-push (LAW 21) · deliver.mjs · srt.mjs
 ├── engine/              ← TOPIC-AGNOSTIC toolchain (imports nothing from projects/)
 │   ├── style.mjs        palette / fonts / math / FONT_BY_LANG + fontForLang (LAW 20)
-│   ├── motion.mjs       stillMotion — reveal-in / hold push / reveal-out (LAW 19)
+│   ├── motion.mjs       v2 motion grammar — planned presets + hard-cut handoff + legacy stillMotion (LAW 19/22)
 │   ├── camera.mjs       Catmull-Rom rail + handheld noise + TRANSITION VARIETY bank (LAW 10)
+│   ├── fx.mjs           optional Tier-B hero-FX frame-sequence loader (LAW 22)
 │   ├── ink.mjs          the boil (8fps) + hand strokes/circles/arrows
 │   ├── text.mjs         stamps / mask-ups / typewriter
 │   ├── props.mjs        two-axis-grid paper world, photo prints, note cards

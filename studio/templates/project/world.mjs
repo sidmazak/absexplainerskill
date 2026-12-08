@@ -3,9 +3,11 @@
 // a stamp, a typed line and a DNA helix. Replace with your own beats.
 //
 // LAWS this template must honour:
-// - LAW 19: every image still/plate animates through
-//   `engine/motion.mjs → stillMotion(t, start, end, { anim, shake })`
-//   (reveal-in → hold push/pan → reveal-out). No static stills.
+// - LAW 19/22: every image still/plate animates. Paper-world plates may use the
+//   frozen `engine/motion.mjs → stillMotion(t, start, end, { anim, shake })`;
+//   image-led/flat-icon films must use the structure-driven v2 grammar
+//   (`buildStillTimeline(T.chapters)` + `shotState()`), no black dips, no
+//   cross-fades, scale ≤ 1.0. See studio/MOTION-GRAMMAR.md. No static stills.
 // - LAW 20: on-frame text uses the language's map (`FONT_HI` for Hindi via
 //   `fontForLang('hi')`), never the English `FONT`, when the script is non-Latin.
 import { INK, RED, FONT, clamp } from '../../engine/style.mjs';

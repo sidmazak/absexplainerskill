@@ -213,11 +213,11 @@ The thumbnail is the film's promise; it must be **derived from the actual film**
 
 - **Reveal in (0.35–0.6 s).** Alpha 0→1 plus a small scale/slide (e.g. 1.03→1.0 and 8–18 px) or an iris/wipe. The reveal must be complete before the VO names the subject (LAW 17).
 - **Hold.** A slow Ken Burns push/pull or pan (≤ 5 % scale over the hold, ≤ 2 % translate) chosen from the image's content — push toward the hero detail, pan along a horizon, rise along a vertical. No random drift.
-- **Reveal out (0.3–0.5 s).** Alpha 1→0 plus the reverse slide/scale before the cut. Notes/captions fade with their image, never after it.
+- **Reveal out (0.3–0.5 s).** Alpha 1→0 plus the reverse slide/scale before the cut. Notes/captions fade with their image, never after it. **Image-led sequences are the exception:** they cut hard and hold the outgoing plate at full opacity to the cut (LAW 22) — never a fade to black between stills.
 - **Shake (optional accent).** A brief damped 1–3 px shake (≤ 0.35 s) may colour a dramatic reveal; never continuous, never on text, never on every image.
 - **Containment.** The animation never crops the image (contain-fit), never breaches the 60 px safe band, never ghosts structure (no motion blur), and never collides with text/strokes (LAWS 4/6/8).
 - **Declared in the clock.** Every visual entry in `timings.mjs` carries its motion (`anim`, `reveal`, `exit`, optional `shake`); the world draws it through one helper so every still is guaranteed animated. A still with no motion fails QC.
-- **One shared implementation.** `studio/engine/motion.mjs → stillMotion(t, start, end, { anim, shake })` returns `alpha / scale / slide / pan / shake`; every production (paper world, flat explainer, template) calls it instead of hand-rolling alpha math. The flat-icon `world.mjs` may wrap it (contain-fit offsets stay project-local) but must not diverge from the contract.
+- **One shared implementation.** `studio/engine/motion.mjs` owns all still motion. Paper-world projects use the frozen `stillMotion(t, start, end, { anim, shake })`; image-led projects use the structure-driven v2 API (`buildStillTimeline()` + `shotState()`, **LAW 22**) instead of hand-rolling alpha math.
 - Applies to all formats: flat-icon stills (`drawStill`), paper-world prints/plates (`drawPrint` reveals), and B-roll plates. Hard cuts remain hard cuts — the reveal happens *inside* each shot's own window, not as a cross-fade between chapters.
 
 ### LAW 20 — Language Font Law (every non-English script uses a real face)
@@ -238,6 +238,19 @@ The thumbnail is the film's promise; it must be **derived from the actual film**
 - Before every commit/push: `bun run preflight`. It **fails** on any staged path under `studio/projects/` or `public/film/`, any staged video/audio/archive/model binary, and any staged file > 20 MB.
 - Commit engine, tools, docs, templates, and only the small assets they need (fonts, icons ≤ a few hundred KB). If a doc references a project artifact, link the path and keep the file local.
 - A push containing project media, a master MP4, a zip, or a model weight is a process defect — unstage it, fix `.gitignore`, re-run `bun run preflight`.
+
+### LAW 22 — Motion Grammar Law (planned still animation, no black dips)
+
+**User directive (Dec 2026): motion must be structural, not decorative — every still is planned from the film's chapter structure, reveals the complete image, and hands off to the next shot without a black frame.** The old per-still fade grammar shipped 44 dips to black per film and no visual phrasing; both are banned. Full spec: `studio/MOTION-GRAMMAR.md`.
+
+- **Plan, don't improvise.** The world builds `STILLS = buildStillTimeline(T.chapters)`; `planShot()` assigns each still a preset from the bank (`settle`, `push`, `drift`, `iris`, `wipe`, `curtain`, `tear`, `tilt`, `rack`) from chapter kind/index/count/shot hint. Worlds do not choose motion per still by taste and never hand-roll alpha/scale/clip math.
+- **Sequence.** One signature reveal per item chapter, rotating `curtain → wipe → tear → tilt → iris`; one `rack` per chapter on its portrait/artifact; alternate `push`/`drift`; close with `settle`. Adjacent stills never repeat a preset; signature density 8–35 %.
+- **Full-information contract.** Contain-fit, `scale ≤ 1.0` at every frame (push grows *to* 1.0), drift clamped to the actual letterbox slack, complete image visible during entry, hold and exit. No crop, no zoom-through, no static still.
+- **No black dip, no double exposure.** Intra-chapter cuts are hard: the outgoing plate holds at full opacity to the cut and the incoming plate is opaque on its first frame, entering with a reveal (clip/focus/settle). Cross-fading two different plates is banned. Notes fade with their image and never outlive the cut.
+- **Reveals are subject-first.** Iris/wipe/curtain/tear open around the still's focal point (`hint`: left/right/top/close), never on a blank scan border.
+- **Gate.** `bun studio/tools/motion-audit.mjs --project studio/projects/<slug>` must print `MOTION AUDIT OK` before `--sheet`, `--preview` and the full render; QC stills at every cut (one frame before, first frame after) must show no black frame.
+- **Tier B boundary.** HyperFrames may only pre-render hero FX to frame sequences loaded by `engine/fx.mjs` (≤ 2 uses/film, ≤ 1.2 s each); it never owns skeleton, typography, band, clock or captions. The canvas stays the director/renderer (measured ~24× faster).
+- **Legacy.** `stillMotion()` is frozen for paper-world projects; image-led formats use `buildStillTimeline()` + `shotState()`.
 
 ## 3 · Conventions
 

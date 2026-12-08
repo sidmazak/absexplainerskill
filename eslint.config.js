@@ -5,7 +5,14 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['node_modules/**', 'models/**', 'public/film/**', 'studio/projects/**/out/**', 'studio/projects/**/frames/**'],
+    ignores: [
+      'node_modules/**',
+      'models/**',
+      'public/film/**',
+      'studio/out/**',
+      'studio/projects/**/out/**',
+      'studio/projects/**/frames/**',
+    ],
   },
   {
     files: ['**/*.mjs', '**/*.js'],

@@ -215,9 +215,12 @@ Nothing enters the timeline ungraded. Order of operations for stock plates:
 
 ### 4.2 Stock video (licensed, real) in the timeline
 Pipeline (see §8): `ffmpeg -i clip.mp4 -vf scale=...:flags=lanczos assets/clips/frames/<id>/f_%05d.png` → map `{beatStart, localFps, frameCount}` in `manifest.json` → `world.mjs` draws the sequence with `drawImage` inside the beat's time window, under the same grade/boil/vignette as everything else → QC stills at entry, mid, exit frames → delete frames on `build.mjs --clean` (they are regenerable intermediates, not source of truth).
-- Ken Burns on plates: ≤5% total scale change per beat; direction must rhyme with the rail (push-in rail + plate push-in, never opposite).
+- Motion on plates: structure-driven (LAW 22). Push grows toward scale 1.0 (never crops), drift lives in letterbox slack only, and intra-plate cuts are hard (no black dip / no cross-fade double exposure). Direction must rhyme with the rail (push-in rail + plate push-in, never opposite).
 - Plate fps ≠ 30 is fine — resample at draw, never duplicate-frame slideshow.
 - Stock **audio** is discarded unless separately licensed and mapped to SFX law; the bed is always classical (§7).
+
+### 4.7 Still-sequence motion grammar (LAW 22, image-led formats)
+For flat-icon / image-led films, motion is planned, not improvised: `buildStillTimeline(T.chapters)` → `shotState()`. Preset bank: `settle`, `push`, `drift`, `iris`, `wipe`, `curtain`, `tear`, `tilt`, `rack`. One rotating signature reveal per item chapter, one rack per chapter, `push`/`drift` alternating, `settle` closes. Full-information contract: contain-fit, scale ≤ 1.0, slack-clamped drift, subject-first reveals, no static still, no black dip, no cross-fade double exposure. Gate: `bun studio/tools/motion-audit.mjs --project studio/projects/<slug>` prints `MOTION AUDIT OK`. Full spec: `studio/MOTION-GRAMMAR.md`. HyperFrames is Tier B only (pre-rendered FX sequences via `engine/fx.mjs`, never the skeleton).
 
 ### 4.3 Light wrap & edge treatment
 - Edges of plates/prints: 1–2px warm rim at 50% α where house key light rakes across — sells the composite more than any grain.
