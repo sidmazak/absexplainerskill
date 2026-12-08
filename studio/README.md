@@ -68,7 +68,7 @@ cd studio/projects/002-my-slug
 
 # 3. drop the narration + anchors (LAW 2: duration = VO length)
 #    (your own recording, or generate with Supertonic 3 — batch mode keeps segment times):
-#    python ../../studio/tools/tts/supertonic_tts.py --segments assets/script.json --out-dir assets/vo-parts --lang hi --voice M2 --steps 12
+#    python ../../studio/tools/tts/supertonic_tts.py --segments assets/script.json --out-dir assets/vo-parts --lang hi --voice M2 --steps 11 --speed 1.10  # (global: hi=1.10 pacing; others 1.0)
 #    verify/align: node studio/tools/asr/transcribe.mjs assets/vo.m4a --model Xenova/whisper-small --language hi --out assets/vo-timings.whisper.json
 #    (or bun studio/tools/asr/transcribe.mjs assets/vo.m4a ...)
 cp /path/to/vo.m4a assets/vo.m4a
