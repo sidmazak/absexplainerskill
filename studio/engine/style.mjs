@@ -63,6 +63,12 @@ const FAMILY_BY_FILE = [
   ['caveat', 'Caveat'],
   ['noto', 'Noto Serif'],
   ['liujianmaocao', 'Liu Jian Mao Cao'],
+  // Devanagari faces (Hindi deliverables). Order matters: the most specific
+  // filename fragment must come first (muktaextrabold before mukta).
+  ['baloo2', 'Baloo 2'],
+  ['extrabold', 'Mukta ExtraBold'],
+  ['mukta', 'Mukta'],
+  ['tirodevanagari', 'Tiro Devanagari Hindi'],
 ];
 
 export const FONT = { display: 'sans-serif', hand: 'sans-serif', serif: 'serif', sans: 'sans-serif', black: 'sans-serif', brush: 'serif', marker: 'sans-serif' };
@@ -100,5 +106,50 @@ if (fams.has('Liu Jian Mao Cao')) FONT.brush = 'Liu Jian Mao Cao';
 if (fams.has('Anton'))         FONT.display = 'Anton';
 if (fams.has('Archivo Black')) FONT.black = 'Archivo Black';
 if (fams.has('Permanent Marker')) FONT.marker = 'Permanent Marker';
+
+// Hindi / Devanagari faces. FONT_HI is resolved the same way: real families only
+// when the file registered, otherwise the canvas fallback. A film whose on-frame
+// text is Devanagari imports FONT_HI instead of FONT (LAW 1c / multilingual).
+export const FONT_HI = { display: 'sans-serif', text: 'sans-serif', sans: 'sans-serif', serif: 'sans-serif' };
+// Mukta ExtraBold is the house Devanagari display face (true 800 weight, no
+// synthetic bolding); Baloo 2 is the fallback when only the variable face exists.
+if (fams.has('Mukta ExtraBold'))       { FONT_HI.display = 'Mukta ExtraBold'; FONT_HI.text = 'Mukta ExtraBold'; }
+else if (fams.has('Baloo 2'))          { FONT_HI.display = 'Baloo 2'; FONT_HI.text = 'Baloo 2'; }
+if (fams.has('Mukta'))                 FONT_HI.sans = 'Mukta';
+if (fams.has('Tiro Devanagari Hindi')) FONT_HI.serif = 'Tiro Devanagari Hindi';
+
+// ── LANGUAGE FONT LAW (Dec 2026) ──────────────────────────────────────────
+// Every film declares the language of its on-frame text. The font map for that
+// language MUST be a real registered family — never the canvas fallback — and
+// every text layer (band title, labels, notes, end card, SRT, thumbnails) must
+// resolve through the same map. A wrong map (e.g. thumbnail.mjs importing the
+// ENGLISH `FONT` while drawing Devanagari) renders tofu/error boxes; that
+// defect shipped once in 009's thumbnails and is banned.
+export const FONT_BY_LANG = { en: FONT, hi: FONT_HI };
+
+/** Resolve the font map for a language tag ("hi", "hi-IN", "en"). */
+export function fontForLang(lang = 'en') {
+  const base = String(lang).toLowerCase().split(/[-_]/)[0];
+  const map = FONT_BY_LANG[base];
+  if (!map) {
+    throw new Error(
+      `No on-frame font map for language "${lang}". ` +
+      `Register the script's font files in studio/assets/fonts, add a FONT_* map in ` +
+      `engine/style.mjs, then add it to FONT_BY_LANG (LANGUAGE FONT LAW).`,
+    );
+  }
+  return map;
+}
+
+/** Build a canvas font string, refusing undefined/empty families. */
+export function fontSpec(size, family, { weight = '', fallback = 'sans-serif' } = {}) {
+  const fam = typeof family === 'string' && family.trim() ? family.trim() : fallback;
+  return `${weight ? weight + ' ' : ''}${size}px "${fam}"`;
+}
+
+/** True when the map resolved to at least one real (non-fallback) family. */
+export function hasRealFaces(map) {
+  return Object.values(map).some((f) => f && f !== 'sans-serif' && f !== 'serif');
+}
 
 export const fontsRegistered = registered;

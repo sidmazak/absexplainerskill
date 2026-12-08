@@ -26,9 +26,10 @@ This repo is not a channel brand. It is a production-ready explainer format: whi
 
 - **Band/emblem standard (user-confirmed Dec 2026):** `EMBLEM_D=154.5`, `EMBLEM_RING_W=14`, `EMBLEM_CX=1770`, `EMBLEM_CY=111.5`, `TITLE_CY=108` — top 34.25 px (deliberate emblem-only exception to the 60 px text band), bottom 188.75, 14.25 px above the 203 px seam.
 - **Intro roster:** all-bright by default. Word-synced exclusive transient pulses — named item stays full alpha while spoken, all other emblems+labels dim; everything returns to full alpha after the word. No hold across unrelated narration; no semantic spillover.
-- **Stills:** contain-fit, full image visible, no crop/clip; Ken Burns capped to stage bounds.
+- **Stills:** contain-fit, full image visible, no crop/clip; Ken Burns capped to stage bounds; **every still animates in and out** (`engine/motion.mjs → stillMotion` — reveal-in, hold push/pan, reveal-out; LAW 19).
 - **Annotations:** occasional only, reactionary/commentary, bold `* ` prefix, white on small black backing, bottom-left inside image.
 - **Captions:** SRT/CC sidecar only; no baked narration captions.
+- **Language fonts:** every non-English film uses a real registered script face for all text layers and thumbnails (Hindi = Mukta ExtraBold / Mukta / Tiro Devanagari Hindi). `bun run font-check --lang <code>` is the gate; never draw Devanagari with the English `FONT` (LAW 20).
 - **Rights:** no AI-generated media except the narrow local flat-icon glyph carve-out documented in AGENTS/skills; real licensed assets required; credits in CSV + description; no on-frame credit/license text.
 
 ## Quick start (existing project)
@@ -55,5 +56,6 @@ ffprobe -v error -select_streams a:0 \
 ## Notes
 
 - Read `AGENTS.md` before making changes. It contains hard laws and incident-learned rules.
-- Large local models/caches, generated `out/` frames/chunks, and heavy binaries should stay out of git unless intentionally tracked.
+- Run `bun run font-check --lang <code>` before sheet/preview/thumbnails/render; run `bun run preflight` before every commit.
+- This is a template repo: `studio/projects/` and `public/film/` stay local and gitignored. Never commit project sources, masters, stills, zips, model weights or heavy binaries (LAW 21).
 - Use this template to make original explainers, not copies of existing channels/videos.

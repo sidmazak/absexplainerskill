@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 // Word-level ASR/STT timestamps for Opuscar VO.
-// JS stack: @huggingface/transformers (onnxruntime-node) running Whisper tiny.en
+// JS stack: @huggingface/transformers (onnxruntime-node) running Whisper.
+// English: Xenova/whisper-tiny.en (default, ~116 MB). Hindi/multilingual:
+// Xenova/whisper-small + --language hi (better Devanagari accuracy).
 // - no native cmake/whisper.cpp build required (works on Windows out of the box).
-// First run downloads the model (~116 MB) into ./models/whisper/ (gitignored).
+// Input is always resampled to 16 kHz mono first (44.1 kHz Supertonic WAVs
+// otherwise transcribe as gibberish).
+// Models download into ./models/whisper/ (gitignored).
 //
 // Examples:
 //   node studio/tools/asr/transcribe.mjs studio/projects/003-the-oldest-trick-in-history/assets/vo.m4a
 //   node studio/tools/asr/transcribe.mjs assets/vo.m4a --out assets/vo-timings.json --model Xenova/whisper-tiny.en
+//   node studio/tools/asr/transcribe.mjs assets/vo.m4a --model Xenova/whisper-small --language hi --out assets/vo-timings.whisper.json
 //
 // Output JSON: {backend,model,audio,duration,language,text,
 //               segments:[{start,end,text,words:[{start,end,word,prob}]}]}
@@ -74,23 +79,23 @@ function chunkSentences(chunks) { // chunks: [{text, timestamp:[s,e]}]
 }
 
 export async function transcribe(audioPath, opts = {}) {
-  const ext = (audioPath.split('.').pop() || '').toLowerCase();
-  let wavPath = resolve(audioPath);
-  let cleanup = null;
-  if (ext !== 'wav') {
-    cleanup = resolve(tmpdir(), `opuscar-asr-${Date.now()}.wav`);
-    await ffmpegConvert(resolve(audioPath), cleanup);
-    wavPath = cleanup;
-  }
+  // Always normalise to 16 kHz mono PCM first. Whisper assumes 16 kHz input;
+  // feeding a 44.1 kHz WAV raw (Supertonic output) makes speech ~2.8x too fast
+  // and transcribes as gibberish.
+  const wavPath = resolve(tmpdir(), `opuscar-asr-${Date.now()}.wav`);
+  const cleanup = wavPath;
+  await ffmpegConvert(resolve(audioPath), wavPath);
   try {
     const { audio, sampleRate } = decodeWav16kMono(wavPath);
     const { pipeline, env } = await import('@huggingface/transformers');
     env.cacheDir = resolve(opts.modelPath || join(REPO_ROOT, 'models', 'whisper'));
     const model = opts.model || 'Xenova/whisper-tiny.en';
     const t = await pipeline('automatic-speech-recognition', model, { dtype: 'q8' });
-    const out = await t(audio, { return_timestamps: 'word', chunk_length_s: 30 });
+    const gen = { return_timestamps: 'word', chunk_length_s: 30 };
+    if (opts.language) { gen.language = opts.language; gen.task = 'transcribe'; }
+    const out = await t(audio, gen);
     const segments = chunkSentences(out.chunks || []);
-    return { backend: '@huggingface/transformers', model, audio: resolve(audioPath), duration: +(audio.length / sampleRate).toFixed(3), language: 'en', text: String(out.text || '').trim(), segments };
+    return { backend: '@huggingface/transformers', model, audio: resolve(audioPath), duration: +(audio.length / sampleRate).toFixed(3), language: opts.language || 'en', text: String(out.text || '').trim(), segments };
   } finally {
     if (cleanup) rmSync(cleanup, { force: true });
   }
@@ -99,11 +104,11 @@ export async function transcribe(audioPath, opts = {}) {
 async function main() {
   const audio = process.argv.slice(2).find((a) => a && !a.startsWith('-'));
   if (!audio || has('-h') || has('--help')) {
-    console.log(`usage: node studio/tools/asr/transcribe.mjs <audio> [--model Xenova/whisper-tiny.en|Xenova/whisper-tiny] [--out file.json] [--modelPath <dir>] (default: <repo>/models/whisper)\n       bun studio/tools/asr/transcribe.mjs <audio> ...\nJS/onnxruntime stack (@huggingface/transformers). First run downloads the model (~116 MB) to ./models/whisper/ (gitignored).\nOutput: JSON with word-level timestamps: segments[].words[].{start,end,word,prob}`);
+    console.log(`usage: node studio/tools/asr/transcribe.mjs <audio> [--model Xenova/whisper-tiny.en|Xenova/whisper-tiny|Xenova/whisper-small] [--language hi] [--out file.json] [--modelPath <dir>] (default: <repo>/models/whisper)\n       bun studio/tools/asr/transcribe.mjs <audio> ...\nJS/onnxruntime stack (@huggingface/transformers). First run downloads the model (~116 MB) to ./models/whisper (gitignored).\nOutput: JSON with word-level timestamps: segments[].words[].{start,end,word,prob}`);
     process.exit(audio ? 0 : 2);
   }
   const out = arg('--out', resolve(audio).replace(/\.[^.]+$/, '') + '.whisper.json');
-  const result = await transcribe(audio, { model: arg('--model'), modelPath: arg('--modelPath') });
+  const result = await transcribe(audio, { model: arg('--model'), language: arg('--language'), modelPath: arg('--modelPath') });
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(result, null, 2));
   const nwords = result.segments.reduce((n, s) => n + (s.words?.length || 0), 0);

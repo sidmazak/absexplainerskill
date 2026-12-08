@@ -26,7 +26,7 @@ credits CSV, and the video description (LAW 16).
 CONTRIBUTORS
 - Direction, writing, production: <name/studio>
 - Research: <names/desk> — claim ledger in SOURCES.md
-- Narration: <method — e.g. Kokoro-82M synthesized voice (Apache-2.0), locally generated>
+- Narration: <method — e.g. Supertonic 3 synthesized voice (OpenRAIL-M model), locally generated>
 - Picture/sound/encoding tooling: Bun, @napi-rs/canvas, ffmpeg (NVENC), engine/*.mjs
 
 SOURCE RECORD (full claim-by-claim ledger: SOURCES.md)

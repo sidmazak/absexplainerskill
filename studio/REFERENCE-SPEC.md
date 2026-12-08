@@ -53,6 +53,7 @@
 ## 6. Typography and palette
 
 - Title/labels: one marker/handwritten display face (Permanent Marker is the house stand-in — OFL).
+- **Non-English scripts (LAW 20):** keep the same rhythm but use a real face for the script. Hindi/Devanagari = **Mukta ExtraBold** display/text, **Mukta** sans, **Tiro Devanagari Hindi** serif; every text layer and thumbnail resolves through `FONT_HI` (`art.mjs → FONT`), never the English `FONT`. Gate with `bun run font-check --lang hi`.
 - Everything else: plain sans, or nothing. Two families maximum on screen.
 - Flat saturated primaries on white; black line art; no gradients, no texture, no photo filters.
 - Colour is a *system*: one fill colour per item, repeated on its emblem and its roster card.

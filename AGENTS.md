@@ -14,7 +14,7 @@ studio/
 ├── ASSETS-AND-CLIPS.md  ← internet clip/photo sourcing (MediaWiki/Pexels/direct) + LAW 1
 ├── PROJECTS.md          ← index of every video idea (delivered / in production / ideas)
 ├── new.sh               ← bash studio/new.sh <slug> "<Title>" → scaffolds the next project
-├── tools/               ← asr (whisper ASR) · tts (kokoro) · ddg (search) · rotoscope · safearea (LAW 4 sweep) · deliver.mjs (16:9/SRT/stills) · srt.mjs (captions)
+├── tools/               ← asr (whisper ASR) · tts (Supertonic 3) · ddg (search) · rotoscope · safearea (LAW 4 sweep) · deliver.mjs (16:9/SRT/stills) · srt.mjs (captions)
 ├── engine/              ← TOPIC-AGNOSTIC toolchain (imports nothing from projects, ever)
 │   ├── style.mjs        house palette / fonts / math helpers
 │   ├── camera.mjs       one-continuous-move camera rig (Catmull-Rom rail) + TRANSITION VARIETY bank (LAW 10)
@@ -39,7 +39,7 @@ studio/
 │       └── assets/      vo.m4a · timings.json · assets-credits.csv · music/ · clips/
 └── templates/project/   runnable skeleton copied by new.sh
 .agents/skills/opuscar-video-studio/  repo skill for agents (workflow, laws, QC, clip sourcing)
-models/              ALL model weights (whisper ASR + kokoro VO) — single dir, gitignored
+models/              ALL model weights (whisper ASR + Supertonic 3 VO + SDXS icons) — single dir, gitignored
 .agents/skills/cinematic-motion-graphics/  the cinematographer/motion-director bible (LAW 8, per-beat shot cards)
  .agents/skills/get-image/    the full open-media catalog (images/video/audio/fonts/3D/datasets; NASA→Unsplash) + licensing
 .agents/skills/leafmap/         open-source geospatial mapping (MIT) — real map plates/flythroughs, attribution-aware
@@ -76,6 +76,17 @@ Background music is **always real classical music from open public-domain / open
 - Trim the bed to the VO length, fade in/out, and **sidechain-duck it under the voiceover** (≈6–8 dB dip while speech is present).
 - **Never two beds.** If a project has a classical asset, the synth drone fallback is retired for that film. The drone exists only as a documented fallback when no classical asset is available.
 - Reference implementation: `engine/sfx.mjs → mixVoWithBus(..., { path, trimTo, gain, fadeIn, fadeOut })`.
+
+### LAW 1c — TTS Text Normalisation (numbers & symbols, every language)
+
+Every narration script passed to a TTS engine is **fully verbalised before synthesis**. This is a hard gate, not a style preference:
+
+- **No digits in TTS text.** Years, counts, dates, phone numbers and measurements are written as words in the delivery language: `1980 → उन्नीस सौ अस्सी`, `306 → तीन सौ छह`, `2006 → दो हज़ार छह`. Hindi years use the spoken year form (`उन्नीस सौ अस्सी`), never `एक हज़ार नौ सौ अस्सी`.
+- **No Latin letters in a non-Latin script.** Acronyms are written in native letters: `DSM → डी एस एम`, `PTSD → पी टी एस डी`, `ICD-11 → आई सी डी ग्यारह`.
+- **No symbols beyond sentence punctuation.** Em/en dashes, colons, semicolons, quotes, parentheses, slashes, hyphens and percent signs are rewritten as commas, spaces or words (`50% → पचास प्रतिशत`). Only `, । . ? !` survive.
+- **The tool enforces it.** `studio/tools/tts/supertonic_tts.py` normalises and validates every segment; `--normalize-only --write` rewrites a segment file in place. Non-English scripts fail closed — never bypass the check with raw text.
+- **Verify after generation.** Grep the segmented script for `[0-9]` and `[A-Za-z]`; ASR spot-check every number-bearing line. A misread number is a defect, not a style choice.
+- Applies to **every language and every project**. English still spells years/counts that a TTS engine would read digit-by-digit.
 
 ### LAW 2 — Length = VO length
 The film's duration equals the voiceover's duration (plus a short tail if the project's clock defines one). Never stretch, loop, or freeze-frame to pad.
@@ -194,7 +205,39 @@ The thumbnail is the film's promise; it must be **derived from the actual film**
 - The flourish’s ad‑lib text must be a short phrase summarising the transit’s theme (e.g. “sound familiar?”, “the week gets worse”, “allegedly.”) and must be readable at scale 4 in a still‑crop QC pass.
 - After every change to interlude positions or graphics, the LAW 4 safe‑area sweep must pass (`SAFE AREA OK`) and the LAW 8 QC (still‑crop crops on each interlude text block) must show zero text collisions with other on‑screen elements.
 - The interlude’s hold duration and SFX are documented in the project’s `sfx-plan.mjs` and the project’s decision log (`T.rail.variety` entry for each interlude). Failure to meet the 1.5 s minimum hold or the SFX presence is a defect and must be fixed before the scene sheet (`--sheet`) gate is green.
-**User directive (Nov 2026):** interludes are not dead air; they are intentional visual‑audio markers that punctuate the continuous camera move, reinforce the chapter structure, and satisfy the dead‑air rule (LAW 8) by providing readable content for the required hold period.
+**User directive (Nov 2026):** interludes are not dead air; they are intentional visual‑audio markers that punctuate the continuous camera move, reinforce the chapter structure, and satisfy the dead‑air rule (LAW 8) by providing readable content for the required hold period.
+
+### LAW 19 — Image Motion Law (every still reveals in and out)
+
+**User directive (Dec 2026): every image must be doing something — reveal-in, continuous move, reveal-out — in every scene of every film.** A static still that simply appears and sits there is a defect. Motion is subtle and motivated, never "at your face".
+
+- **Reveal in (0.35–0.6 s).** Alpha 0→1 plus a small scale/slide (e.g. 1.03→1.0 and 8–18 px) or an iris/wipe. The reveal must be complete before the VO names the subject (LAW 17).
+- **Hold.** A slow Ken Burns push/pull or pan (≤ 5 % scale over the hold, ≤ 2 % translate) chosen from the image's content — push toward the hero detail, pan along a horizon, rise along a vertical. No random drift.
+- **Reveal out (0.3–0.5 s).** Alpha 1→0 plus the reverse slide/scale before the cut. Notes/captions fade with their image, never after it.
+- **Shake (optional accent).** A brief damped 1–3 px shake (≤ 0.35 s) may colour a dramatic reveal; never continuous, never on text, never on every image.
+- **Containment.** The animation never crops the image (contain-fit), never breaches the 60 px safe band, never ghosts structure (no motion blur), and never collides with text/strokes (LAWS 4/6/8).
+- **Declared in the clock.** Every visual entry in `timings.mjs` carries its motion (`anim`, `reveal`, `exit`, optional `shake`); the world draws it through one helper so every still is guaranteed animated. A still with no motion fails QC.
+- **One shared implementation.** `studio/engine/motion.mjs → stillMotion(t, start, end, { anim, shake })` returns `alpha / scale / slide / pan / shake`; every production (paper world, flat explainer, template) calls it instead of hand-rolling alpha math. The flat-icon `world.mjs` may wrap it (contain-fit offsets stay project-local) but must not diverge from the contract.
+- Applies to all formats: flat-icon stills (`drawStill`), paper-world prints/plates (`drawPrint` reveals), and B-roll plates. Hard cuts remain hard cuts — the reveal happens *inside* each shot's own window, not as a cross-fade between chapters.
+
+### LAW 20 — Language Font Law (every non-English script uses a real face)
+
+**User directive (Dec 2026): a film in a non-English language must use a proper font that supports that script, everywhere text appears — picture, thumbnails, cards, labels, SRT.** A missing/incorrect family renders tofu/error boxes; 009's thumbnails shipped Devanagari tofu because `thumbnail.mjs` imported the English `FONT` map. That defect is banned.
+
+- **Register real script faces.** Font files live in `studio/assets/fonts/` and are registered by `engine/style.mjs` at module load (`GlobalFonts.registerFromPath`). Every on-frame face gets a credits-CSV row (license, author, source URL).
+- **Declare the language.** `PROJECT.md` records `language:` (e.g. `hi`, `en`). On-frame text resolves through `fontForLang(lang)` / `FONT_<LANG>` — Hindi uses `FONT_HI` (`display/text` = Mukta ExtraBold, `sans` = Mukta, `serif` = Tiro Devanagari Hindi). **Never draw Devanagari with the English `FONT` map.**
+- **One map everywhere.** Band titles, roster labels, notes, end cards, CTA, thumbnails and any rendered text tool import the **same** project/script font map (`art.mjs` re-exports `FONT = FONT_HI`; thumbnail tools must import from `art.mjs`, not `engine/style.mjs`). When adding a language, add a `FONT_*` map in `engine/style.mjs`, add it to `FONT_BY_LANG`, and register its font files.
+- **Gate.** `bun run font-check` (default `--lang hi`) must print `[font-check] OK` — real families (not fallback), non-zero ink on a sample string, proof PNG in `studio/out/`. Run it before `--sheet`, `--preview`, thumbnails and the full render.
+- **Visual QC.** Every language's text layers are still-cropped at `--scale 4`; tofu/boxes/missing matras fail the beat. SRT is UTF-8 in the native script.
+
+### LAW 21 — Push Hygiene Law (template repo never ships films or big binaries)
+
+**User directive (Dec 2026): never push project folders or hard/large files; this repo is a template + engine.** Published films and project sources are local-only, always.
+
+- `.gitignore` keeps `studio/projects/` and `public/film/` untracked (plus `models/*`, `out/`, caches). `public/film/<slug>/<slug>.mp4` is still the canonical artifact on disk — it is simply never committed.
+- Before every commit/push: `bun run preflight`. It **fails** on any staged path under `studio/projects/` or `public/film/`, any staged video/audio/archive/model binary, and any staged file > 20 MB.
+- Commit engine, tools, docs, templates, and only the small assets they need (fonts, icons ≤ a few hundred KB). If a doc references a project artifact, link the path and keep the file local.
+- A push containing project media, a master MP4, a zip, or a model weight is a process defect — unstage it, fix `.gitignore`, re-run `bun run preflight`.
 
 ## 3 · Conventions
 
@@ -209,7 +252,7 @@ The thumbnail is the film's promise; it must be **derived from the actual film**
 - **Presets.** `studio/engine/presets.mjs` is the single home for cinematic looks: `FILM_PRESETS` (`paper-storybook` house default, `documentary-grade` warm/cool Netflix-doc, `archival-essay`, `night-essay`), `VIDEO_PRESETS` (`master` crf 16 / `web` crf 19 / `qc`; x264 lookahead always ≤ 20 — OOM law), `CAST_PRESETS`, `CAMERA_PRESETS`, `THIRDS`/`PHI_GRID` anchors. All projects should resolve looks through presets, not ad-hoc constants.
 - **Cinematic framing (LAW 8).** `BEATS.md` rows are **shot cards** (intent, shot size/angle, camera move + easing, grid anchor, hero, text clearances, cues, assets) — the creative contract, per beat. Compose on thirds/phi grids; one hero; one idea; ≥60px safe area; no text collisions (bible §5.4). The binding craft manual is `.agents/skills/cinematic-motion-graphics/SKILL.md` — load it whenever touching `world.mjs`, camera rail, text layout or BEATS.md. Every beat must name its grid anchor and hero in the shot card; heroes sit ON third/phi lines, never dead-center.
 - **Grain is per-run deterministic but order-sensitive.** Same command shape → identical bytes; different command shapes advance the grain RNG differently (documented, not a bug).
-- **Voiceover.** If the user provides narration audio, it is canonical (project 001 uses the user's own `vo.m4a` + `timings.json`). For future projects without supplied audio, generate VO locally with Kokoro (kokoro-82m, calm professional male voice by default — `am_michael`): `python studio/tools/tts/kokoro.py --text "…" --out vo.m4a` (offline ONNX weights in `models/kokoro/`; requires `pip install kokoro-onnx`; verified 2026-11-09; word timings via the ASR tool above). For ASR/STT verification/fallback with **word-level timestamps**, use `node studio/tools/asr/transcribe.mjs <audio> --out vo-timings.whisper.json` (JS: @huggingface/transformers + onnx, model Xenova/whisper-tiny.en auto-downloads to `models/whisper/` on first run).
+- **Voiceover (Supertonic 3 is the house engine, all languages).** If the user provides narration audio, it is canonical. Otherwise generate VO locally with **Supertonic 3** — 99M-param on-device ONNX TTS, 31 languages including **Hindi (`hi`)**, 44.1 kHz output, 10 preset voices (`M1–M5`, `F1–F5`). Default: `M2`, `--steps 12` (the model's top quality), `--speed 1.0` (1.05–1.08 for a brisker read). Single line: `python studio/tools/tts/supertonic_tts.py --text "…" --out assets/vo.m4a --lang en --voice M2 --steps 12`. Batch from a project segment file (`assets/script.json`, `[{id,text,tts?}]`): `python studio/tools/tts/supertonic_tts.py --segments assets/script.json --out-dir assets/vo-parts --lang hi --voice M2 --steps 12` → per-segment WAVs, joined `vo.wav`, and `segment-times.json` (segment-level clock; no ASR alignment needed for timing). Weights live in `models/supertonic-3/` (OpenRAIL-M; tool sets `SUPERTONIC_CACHE_DIR`), venv in `models/supertonic-venv/` (Python 3.11). Install once: `pip install supertonic` (`soundfile`, `onnxruntime`, `huggingface-hub`). Kokoro is retired as the default; keep `studio/tools/tts/kokoro.py` only as a documented legacy fallback. **Multilingual deliverables:** write the script in the delivery language (Devanagari for Hindi), keep SRT/band titles in that native script, and allow TTS-only phonetic respellings in the optional `tts` field when a name mispronounces — never ship the respelling as visible text. On-frame text uses the script's registered face (LAW 20): Hindi = **Mukta ExtraBold** display/text, **Mukta** sans, **Tiro Devanagari Hindi** serif, all in `studio/assets/fonts/` with credits-CSV rows. Thumbnail/render tools import the script map (`art.mjs` `FONT = FONT_HI`), never the English `FONT`; `bun run font-check --lang <code>` is the gate. For ASR/STT verification with **word-level timestamps**, use `node studio/tools/asr/transcribe.mjs <audio> --model Xenova/whisper-small --language hi --out vo-timings.whisper.json` (JS: @huggingface/transformers + onnx; models auto-download to `models/whisper/`; the tool always resamples to 16 kHz first — feeding 44.1 kHz raw makes Whisper transcribe gibberish).
 - **Narration voice (house style, all topics).** Every film's VO is written **witty, comedic, Gen-Z sarcastic** — dry asides, deadpan modern phrasing, punchline cadence — while every factual claim stays attributed and honest (ridicule the situation, never the victims; allegations stay "— allegedly"). Narration files stay pure spoken text (no headers/notes — TTS reads them aloud).
 - **Music bed (LAW 1b throttle).** The licensed classical bed runs **constant for the full film**, gain tuned so it sits clearly under VO without competing (typical `music.gain` ~0.12–0.20 depending on recording; default ~0.15), ducked under speech, no leading or mid-film silence; verify bed presence from 0:00 with ebur128/silencedetect.
 - **Credits.** Every external asset (photo, clip, music recording, font) gets a row in the project's `assets/assets-credits.csv` with license and source URL — no exceptions, including CC0.
@@ -240,6 +283,8 @@ bun build.mjs --preview           # LAW 14: 30 s scene sampler → out/preview-3
 bun build.mjs --yes               # concat chunks → mux → publish (needs user confirmation)
 bun build.mjs --no-video          # re-publish with existing video-only.mp4
 bun run lint                      # must be clean before any "done"
+bun run font-check                # LAW 20: language font resolves to real face + renders ink
+bun run preflight                 # LAW 21: block project media / big binaries before commit
 
 # YouTube package (flat-icon format)
 bun thumbnail.mjs A               # assets/thumbnails/thumb_A.png (bare white roster grid)
@@ -257,7 +302,9 @@ bun thumbnail.mjs C               # assets/thumbnails/thumb_C.png (bold double-r
 4b. **LAW 9 source-asset gate**: ≥1 real licensed external asset in-frame, credits-CSV rows present, attribution in the CSV + video description; **zero credit/license/source text on any frame (LAW 16)**.
 4c. **LAW 14 preview gate**: scene sheet + 30 s preview were presented and the user explicitly confirmed before the full render ran (a `--yes` build without that confirmation is a process defect). The sheet/preview/final contain **zero placeholder/filler/code-graphic fallback scenes**; every chapter has licensed contextual real stills.
 4d. **LAW 17 timing/density gate**: arrival-vs-VO table printed; arrival+1.0 s stills show readable content in every zone; key-pose stills complete (all panels landed); `/=  *` alpha-division grep clean; gutters/clearances (≥20 px cards, ≥40 px text) hold.
-4d. **LAW 15 thumbnail gate**: thumb regenerated from the final cut's real content/title, house paper style, honesty line present; no claim or image the film does not contain.
+4e. **LAW 20 language-font gate**: `bun run font-check` prints OK for the film's language; every text layer (band, notes, end/CTA, thumbnails, SRT) uses that script's font map; scale-4 crops show zero tofu/missing matras.
+4f. **LAW 21 push gate**: `bun run preflight` passes; no `studio/projects/` or `public/film/` path, media file or >20 MB binary is staged.
+4g. **LAW 15 thumbnail gate**: thumb regenerated from the final cut's real content/title, house paper style, honesty line present; no claim or image the film does not contain.
 5. LAW 8 sweep: every beat's shot card complete (intent/shot/move/grid/hero/text/cues/assets); no text collisions at pose or at text entry/exit frames; framing matches the grid declared in BEATS.md (bible §9). LAW 10: every transit non-horizontal; profile list logged in the decision log.
 5a. Claim ledger green: every factual VO claim traced in SOURCES.md (research-sourcing skill) — no failing rows at render time.
 6. Numeric audio QC: mix loudness ≈ VO anchor (−14.5 LUFS area), TP ≤ −0.9 dBTP, bed audibly ducked under speech, **and the bed is audible from second 0** — no leading silence ≥0.3 s at −38 dB (`mixVoWithBus(..., { trimLead: true })` skips bed pre-silence automatically; verify with ebur128/silencedetect).
@@ -297,6 +344,8 @@ bun thumbnail.mjs C               # assets/thumbnails/thumb_C.png (bold double-r
 - **Unreadable short holds (Dec 2026)** — annotated visuals flashed too quickly to read. Fix: annotated/commentary visuals target **>=3.0s** (2.4s floor in tight chapters); other still/graphic/roster visuals target **>=2.5s** (2.0s floor in tight chapters). Allocate holds within VO timeline.
 - **Broken YOUTUBE.md markup (Dec 2026)** — YOUTUBE.md had `//` comments, garbled encoding, stale chapters, and markdown heading issues. Fix: YOUTUBE.md must be clean Markdown (no `//` comments, no garbled encoding/control chars, no leading backslashes, valid heading syntax e.g. no `#Hashtag` without space used as heading, balanced fences). Chapters must match actual timings/end cards. Run a syntax/markup sanity check before packaging.
 - **CTA icons unsuitable (Dec 2026)** — random heart/home/star icons on subscribe card. Fix: CTA uses proper YouTube-oriented icons (**thumbs up Like, subscribe bell, share arrow**) with a **YouTube red accent** (#E53935) on subscribe pill/bell; no random/unsuitable icons.
+- **Devanagari tofu in thumbnails (Dec 2026)** — 009's thumbnail tool imported the English `FONT` map (`display: 'sans-serif'`) while drawing Hindi labels, so every thumbnail shipped error boxes even though the film's band titles were correct. Fix: thumbnail imports the project's script map (`art.mjs → FONT = FONT_HI`, Mukta ExtraBold), `font-check` gate added, and the rule is codified as **LAW 20**. Any tool that renders text must resolve the language's font map.
+- **Project media pushed to the template repo (Dec 2026)** — masters, stills and project sources are large/local-only. `.gitignore` now excludes `studio/projects/` and `public/film/`, and `bun run preflight` blocks staged project paths, media/archive/model binaries and >20 MB files (**LAW 21**).
 
 ---
 

@@ -67,7 +67,7 @@ All coordinates are **1920×1080 design px**. The 1280×720 measurements convert
 1. Fill `#ffffff`; fill stage `#000000` from y=203. Hard seam.
 2. Draw the item title centred at x=960, cap-box y 72–168, marker font, black.
 3. Draw the emblem: white backing disc → flat fill → **14 px black ring** → original glyph; `D=154.5` at (1770,111.5), 14.25 px bottom padding to the 203 px band seam.
-4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. Gentle Ken Burns only if it keeps the full image within stage bounds; never reveal black edges or hide content. Hard cut on VO units.
+4. Draw **one** still contain-fit inside the stage so the **full image is visible** (no crop, no clip). Center it. **LAW 19:** every still animates — a 0.35–0.6 s reveal-in (alpha + 8–18 px slide / 3 % scale), a continuous Ken Burns push/pull or pan ≤5 %, and a 0.3–0.5 s reveal-out before the cut. Never static, never cropped, never black edges. Hard cut on VO units; the motion lives inside each shot's own window.
 5. Occasional annotation only: **reactionary/commentary** (opinion reaction to narration), bold `* ` prefix, white on small black backing, bottom-left inside the image. No dry labels, no caption block, no decorative box/rim/sticker.
 6. Nothing else. No grain, vignette, paper, boil, watermark, credit text.
 
@@ -89,7 +89,7 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 - Chapter title ≤ 32 characters, ≤ 2 lines, names the item.
 - Emblem glyph: 2–5 strokes, unique, no logo, no religious symbol, no traced reference icon.
 - Holds: annotated/commentary visuals target **>=3.0s** (2.4s floor in tight chapters), other still/graphic/roster visuals target **>=2.5s** (2.0s floor in tight chapters). Typical 8–14s where VO allows; cuts land on VO units. No unreadable flash holds.
-- No dissolve, wipe, zoom-through or rail.
+- No dissolve, wipe, zoom-through or rail **between shots/chapters** — cuts stay hard. (Each still's own reveal-in/out inside its window is required by LAW 19 and is not a transition between shots.)
 
 ## 5 · Captions: sidecar only
 
@@ -102,8 +102,8 @@ For a **two-up** comparison inside one chapter (allowed at most once per chapter
 
 - Hard cuts on VO sentence boundaries ±100 ms.
 - 7–9 stills per chapter; 8–14 s holds.
-- **Cut signature** alternates per still: push-in / pull-out / static, still aspect class (landscape / portrait / square), and annotation on/off. Never two consecutive stills with the same signature. Record the per-chapter sequence in `PROJECT.md`.
-- **Ken Burns per still**: gentle, but **full image must remain visible** — no cropping/clipping, no black-edge reveal. If contain-fit leaves no room, hold static.
+- **Cut signature** alternates per still: push-in / pull-out / pan-left / pan-right / rise / settle-down (never static), still aspect class (landscape / portrait / square), and annotation on/off. Never two consecutive stills with the same signature. Record the per-chapter sequence in `PROJECT.md`.
+- **Motion per still (LAW 19)**: reveal-in + continuous Ken Burns/pan + reveal-out, every still. Gentle, but **full image must remain visible** — no cropping/clipping, no black-edge reveal. If contain-fit leaves no room for a pan, use a smaller zoom (2–3 %) so the motion never crops; never fall back to static.
 - **SFX:** soft natural **page-turn only on intra-topic image/asset transitions where the displayed asset actually changes** (skip same still/asset key), very subtle ambient gain ~0.04–0.06, short/dry/no harsh click/tail; soft **bell/ping only on scene/topic transitions** (chapter-to-chapter); no blink/ping/soft tick on every cut; dedupe by timestamp+kind; no stacked/delayed transition sounds. Music bed never stops; bed gain tuned under VO, non-competing (typ. 0.12–0.20, default ~0.15).
 
 ## 7 · Palette (flat, locked)
@@ -117,6 +117,7 @@ One accent per item (roster disc + emblem share it); adjacent items alternate hu
 1. **Titles / labels:** OFL **Permanent Marker**, black; 108 px chapter titles; 40–46 px roster labels.
 2. **Annotation / SRT:** plain sans (Archivo/Inter). Annotation is bold `* ` reactionary/commentary label on small black backing, bottom-left inside image; occasional only. SRT is sidecar only.
 3. No third family, no faux bold, no stroke-on-text, no per-letter animation.
+4. **Non-English scripts (LAW 20, binding):** a Hindi/Devanagari film does **not** use Permanent Marker. It resolves every text layer through `FONT_HI` — **Mukta ExtraBold** display/text, **Mukta** sans, **Tiro Devanagari Hindi** serif — registered from `studio/assets/fonts/` in `engine/style.mjs`. Band, roster labels, notes, end card, CTA and thumbnails all import the same map (`art.mjs` re-exports `FONT = FONT_HI`). Thumbnail scripts must **not** import the English `FONT` — that exact mistake shipped 009 with tofu thumbnails. Add new scripts as a `FONT_*` map + `FONT_BY_LANG` entry and gate with `bun run font-check --lang <code>` (prints OK + proof PNG). Scale-4 crops must show zero boxes/missing matras.
 
 ## 9 · End card
 
@@ -151,7 +152,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 2. Emblem `D=154.5` at (1770,111.5), 14 px rim: top 34.25 px (confirmed emblem-only exception), bottom 188.75, right margin 72.75; glyph legible at 25%.
 3. Every still is contain-fit inside 1920×877 stage, full image visible, no cropping/clipping at any frame; annotation occasional, bold `* ` reactionary commentary, bottom-left inside image.
 4. 7–9 stills per chapter; holds 8–14 s; cut signatures alternate; roster recap present at chapter starts and 1.5–2.2 s.
-5. Ken Burns never crops/clips; full image visible at every frame.
+5. **Every still animates (LAW 19):** reveal-in, continuous Ken Burns/pan, reveal-out; no static still at any frame; Ken Burns never crops/clips; full image visible at every frame.
 6. SRT parsed, timed, ≤2 lines, no credit text; zero baked captions.
 7. Credits CSV row per still/font/music; ≥1 licensed external asset; no AI media.
 8. Zero credit strings (grep `CC0|CC BY|PD|Museum|Archiv|Stock|CREDITS|SOURCES`).
@@ -159,7 +160,7 @@ Title + one question + one synthesis line. Black-on-white or white-on-black, fla
 
 ## 13 · Kill list (instant fail)
 
-**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem off-standard (not D=154.5 / rim 14 / centre 1770,111.5) · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges.
+**No placeholder/filler/code-graphic fallback in sheet/preview/final (LAW 11/14 gate fail; every chapter needs sufficient licensed contextual real stills before sheet/preview)** — Wrong band height or still fit · image cropped/clipped · missing roster recap · <6 or >10 stills in a chapter · baked narration text or caption box · annotation on every image · wrong annotation placement/style · missing `* ` prefix/bold style · credits on frame · emblem off-standard (not D=154.5 / rim 14 / centre 1770,111.5) · reused emblem · third font · grain/vignette/paper/boil · dissolve or rail · copied reference icon/wording/niche/watermarked image · uncredited asset · full render without LAW 14 confirmation · roster/band/thumbnail emblem mismatch · more or fewer than three thumbnails · Ken Burns crops/clips/reveals black edges · **static still (no reveal-in/out or no hold motion, LAW 19)** · digits/Latin/symbols in TTS text (LAW 1c).
 
 ## 14 · Thumbnail & emblem rules
 
@@ -215,6 +216,7 @@ bun thumbnail.mjs A   # → assets/thumbnails/thumb_A.png
 bun thumbnail.mjs B   # → assets/thumbnails/thumb_B.png
 bun thumbnail.mjs C   # → assets/thumbnails/thumb_C.png
 ```
+**Font gate before thumbnails:** `bun run font-check --lang <code>` must pass, and the thumbnail tool must import the project's script font map (`art.mjs → FONT = FONT_HI` for Hindi), never `engine/style.mjs` `FONT`. Open all three PNGs and confirm real script labels — tofu/error boxes are an instant fail (LAW 20).
 
 ### 15.6 Metadata Standards (YOUTUBE.md)
 - **Title**: ≤100 chars, front-loaded keywords, format `Every [Adjective] [Category] You've Never Heard Of Explained | Item1, Item2 & More`

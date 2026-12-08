@@ -1,6 +1,13 @@
 // world.mjs — this film's art. Draw zones on the paper board with the engine
 // cast (engine/characters.mjs) and props (engine/props.mjs). Demo: one zone —
 // a stamp, a typed line and a DNA helix. Replace with your own beats.
+//
+// LAWS this template must honour:
+// - LAW 19: every image still/plate animates through
+//   `engine/motion.mjs → stillMotion(t, start, end, { anim, shake })`
+//   (reveal-in → hold push/pan → reveal-out). No static stills.
+// - LAW 20: on-frame text uses the language's map (`FONT_HI` for Hindi via
+//   `fontForLang('hi')`), never the English `FONT`, when the script is non-Latin.
 import { INK, RED, FONT, clamp } from '../../engine/style.mjs';
 import { handStroke } from '../../engine/ink.mjs';
 import { stampText, typewriter } from '../../engine/text.mjs';

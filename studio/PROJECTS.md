@@ -14,8 +14,15 @@
 
 | # | slug | title | master |
 |---|------|-------|--------|
+| 009 | `009-obsolete-mental-disorders` | हर दौर का अपना पागलपन · Every Era's Own Madness | `public/film/009-obsolete-mental-disorders/009-obsolete-mental-disorders.mp4` (16,303 frames published / 543.433 s video · 543.450 s audio) |
 | 008 | `008-dead-colour-words` | Every Dead Colour Word You've Never Heard Of Explained | `public/film/008-dead-colour-words/008-dead-colour-words.mp4` (11,319 frames / 377.300 s) |
 | 007 | `007-ridiculous-office-rules` | Every Ridiculous Office Rule You've Never Heard Of Explained | `public/film/007-ridiculous-office-rules/007-ridiculous-office-rules.mp4` (10,820 frames / 360.667 s) |
+
+**Larger question (009):** *Why do we name our fears as diseases — and who pays for the label?*
+
+**Ten items, in VO order:** hysteria · nostalgia · neurasthenia · monomania · moral insanity · drapetomania · masturbatory insanity · dementia praecox · shell shock · homosexuality-as-diagnosis.
+
+**Language note (009):** Hindi throughout (Supertonic 3, voice M2; Mukta ExtraBold / Mukta / Tiro Devanagari Hindi). Thumbnails and on-frame text use `FONT_HI`; the Devanagari tofu defect in the first thumbnail pass is fixed and gated by `bun run font-check --lang hi` (LAW 20).
 
 **Larger question (008):** *Why do we keep naming colours after things that are gone?*
 

@@ -27,10 +27,11 @@ studio/
 ├── ASSETS-AND-CLIPS.md  ← internet/media sourcing (Commons/Pexels/direct) — LAW 1
 ├── PROJECTS.md          ← index of films (delivered / in production / ideas)
 ├── new.sh               ← bash studio/new.sh <slug> "<Title>" → scaffold film #002+
-├── assets/fonts/        ← house fonts (best-effort downloads; graceful fallbacks)
-├── tools/               ← asr (whisper) · tts (kokoro) · ddg (DDG search) · rotoscope · safearea (LAW 4 sweep) · deliver.mjs (16:9 alternate + key stills + SRT copy) · srt.mjs (captions from ASR)
+├── assets/fonts/        ← house fonts incl. Devanagari set (registered by style.mjs; LAW 20)
+├── tools/               ← asr · tts (Supertonic 3) · safearea (LAW 4) · font-check (LAW 20) · preflight-push (LAW 21) · deliver.mjs · srt.mjs
 ├── engine/              ← TOPIC-AGNOSTIC toolchain (imports nothing from projects/)
-│   ├── style.mjs        palette / fonts / math / deterministic RNG
+│   ├── style.mjs        palette / fonts / math / FONT_BY_LANG + fontForLang (LAW 20)
+│   ├── motion.mjs       stillMotion — reveal-in / hold push / reveal-out (LAW 19)
 │   ├── camera.mjs       Catmull-Rom rail + handheld noise + TRANSITION VARIETY bank (LAW 10)
 │   ├── ink.mjs          the boil (8fps) + hand strokes/circles/arrows
 │   ├── text.mjs         stamps / mask-ups / typewriter
@@ -52,7 +53,7 @@ studio/
 
 ## Production targets
 
-**Production films are 5–6-minute** or **10–12-minute** illustrated essays: VO-driven (Kokoro/verified-wav), one zone per ~20–40 s of narration, long paper boards (~10–14k px per minute), many transits — every one of them diagonal or arc'd (**LAW 10**: `makeVariedRail` in `engine/camera.mjs`, never a dead straight ride; record `T.rail.variety`), **interlude holds** — every chapter-break flourish gets a **≥1.3 s hold key** at its center so it reads before the camera moves on (LAW 17 §5.13), **zoom choreography** — holds push in slightly (zoom 0.92→0.96), transits pull back (zoom 0.97→0.85), end card pulls back to 0.8 for a full-board reveal; QC still sweep at every pose, LAW 4 sweep mandatory, and **SRT captions + key stills** delivered alongside the 21:9 master (a 16:9 alternate only when explicitly requested — `studio/tools/deliver.mjs`). Zone counts, durations, and rail length all scale from the VO — nothing is stretched to a target runtime (LAW 2).
+**Production films are 5–6-minute** or **10–12-minute** illustrated essays: VO-driven (Supertonic 3 / verified-wav), one zone per ~20–40 s of narration, long paper boards (~10–14k px per minute), many transits — every one of them diagonal or arc'd (**LAW 10**: `makeVariedRail` in `engine/camera.mjs`, never a dead straight ride; record `T.rail.variety`), **interlude holds** — every chapter-break flourish gets a **≥1.3 s hold key** at its center so it reads before the camera moves on (LAW 17 §5.13), **zoom choreography** — holds push in slightly (zoom 0.92→0.96), transits pull back (zoom 0.97→0.85), end card pulls back to 0.8 for a full-board reveal; QC still sweep at every pose, LAW 4 sweep mandatory, and **SRT captions + key stills** delivered alongside the 21:9 master (a 16:9 alternate only when explicitly requested — `studio/tools/deliver.mjs`). Zone counts, durations, and rail length all scale from the VO — nothing is stretched to a target runtime (LAW 2).
 
 ## Quickstart: film #002 end-to-end
 
@@ -65,8 +66,9 @@ cd studio/projects/002-my-slug
 #    claims → SOURCES.md ledger first (research-sourcing skill); no green ledger, no VO
 
 # 3. drop the narration + anchors (LAW 2: duration = VO length)
-#    (your own recording, or generate with Kokoro: python ../../studio/tools/tts/kokoro.py --text-file script.txt --out assets/vo.m4a)
-#    verify/align: node studio/tools/asr/transcribe.mjs assets/vo.m4a --out assets/vo-timings.whisper.json
+#    (your own recording, or generate with Supertonic 3 — batch mode keeps segment times):
+#    python ../../studio/tools/tts/supertonic_tts.py --segments assets/script.json --out-dir assets/vo-parts --lang hi --voice M2 --steps 12
+#    verify/align: node studio/tools/asr/transcribe.mjs assets/vo.m4a --model Xenova/whisper-small --language hi --out assets/vo-timings.whisper.json
 #    (or bun studio/tools/asr/transcribe.mjs assets/vo.m4a ...)
 cp /path/to/vo.m4a assets/vo.m4a
 cp /path/to/timings.json assets/timings.json
@@ -104,10 +106,13 @@ Background music is **always real classical music from open public-domain / open
 - [ ] **LAW 4 safe-area sweep**: `bun studio/tools/safearea.mjs --world world.mjs --timings timings.mjs` prints `SAFE AREA OK` (exit 0).
 - [ ] **LAW 9 source-asset gate**: ≥1 real licensed external asset in-frame; credits-CSV rows present.
 - [ ] **LAW 10 transit variety**: every zone-to-zone transit carries a diagonal/arc vector (`makeVariedRail`; `T.rail.variety` logged in PROJECT.md); no straight horizontal rides end-to-end.
-- [ ] `bun build.mjs` prints `FINAL-FILE LAW ok` (frames + both stream durations, LAW 3).
+- [ ] **LAW 19 image motion**: every still/plate resolves through `engine/motion.mjs → stillMotion` (reveal-in, hold push/pan, reveal-out); no static stills, no crop.
+- [ ] **LAW 20 language fonts**: `bun run font-check --lang <code>` prints OK; thumbnails/cards/SRT use the same script font map; scale-4 crops show no tofu.
+- [ ] **LAW 21 push hygiene**: `bun run preflight` passes; no project/film path, media or >20 MB file staged.
+- [ ] `bun build.mjs --yes` prints `FINAL-FILE LAW ok` (frames + both stream durations, LAW 3).
 - [ ] Audio QC: mix ≈ −14.5 LUFS area, TP ≤ −0.9 dBTP, bed audibly ducked **and audible from 0:00 (no leading silence ≥0.3 s at −38 dB)**.
-- [ ] Deliverables: SRT sidecar (`studio/tools/srt.mjs`), 16:9 paper-extension master + key stills (`studio/tools/deliver.mjs --project <slug>`), films.ts manifest rows + sizes.
-- [ ] Credits CSV complete; zip rebuilt per LAW 7; git commit.
+- [ ] Deliverables: SRT sidecar (`studio/tools/srt.mjs`), key stills + 2×5 roster thumbnails, YouTube package.
+- [ ] Credits CSV complete; zip rebuilt per LAW 7; `bun run preflight`; git commit (engine/docs only — projects/films stay local).
 
 ## House style rules (the short list)
 
@@ -120,16 +125,24 @@ Background music is **always real classical music from open public-domain / open
 7. **Zone dim-backs** — when the camera leaves a zone, the zone dims; old heroes never bleed into the next beat.
 8. **Alphas multiply** — every draw helper multiplies inherited `globalAlpha`, so dim-backs compose.
 9. **One idea per beat, framed deliberately** — every beat declares a shot card (shot size, move, thirds/phi grid anchor, hero, text clearances); no text collisions (LAW 8 — see `.agents/skills/cinematic-motion-graphics/SKILL.md`).
-11. **Background vibe plate** — one constant, grade-matched, low-alpha plate multiply-blended into the paper (`drawBackgroundPlate`, α≈0.10–0.20 — ink-wash or archival wash works best). Never per-beat, never a second hero; always a credits-CSV row (LAW 1/9). Films close with a micro-credit end-card.
-10. **Cinematic grade by preset** — `engine/presets.mjs` ships `documentary-grade` (warm key/cool shadow, heavier grain), `archival-essay`, `night-essay` and the house `paper-storybook`; encode with `VIDEO_PRESETS` (`master` crf 16, lookahead ≤ 20 — OOM law). Characters are grounded by contact shadows (draw before the cast).
+10. **Every image moves** — stills reveal in (alpha + slide + 3–5 % settle), hold with a slow push/pan, and reveal out (reverse slide + pull-back); use `engine/motion.mjs → stillMotion` (LAW 19). Never a static still.
+11. **Cinematic grade by preset** — `engine/presets.mjs` ships `documentary-grade` (warm key/cool shadow, heavier grain), `archival-essay`, `night-essay` and the house `paper-storybook`; encode with `VIDEO_PRESETS` (`master` crf 16, lookahead ≤ 20 — OOM law). Characters are grounded by contact shadows (draw before the cast).
+12. **Background vibe plate** — one constant, grade-matched, low-alpha plate multiply-blended into the paper (`drawBackgroundPlate`, α≈0.10–0.20 — ink-wash or archival wash works best). Never per-beat, never a second hero; always a credits-CSV row (LAW 1/9). End cards stay clean — no credit band (LAW 16).
 
 ## Fonts
 
-`assets/fonts/` holds best-effort downloads of the house fonts (Archivo Black — display stamps, Caveat — handwriting, Noto Serif — serif text; all Google Fonts, OFL). `engine/style.mjs` registers whatever valid TTF/OTF files it finds there and **falls back gracefully** to `sans-serif`/`serif` per family when a file is missing or corrupt, so the engine always runs. Download status is recorded below:
+`assets/fonts/` holds the house fonts: Archivo Black (display stamps), Caveat (handwriting), Noto Serif (serif text), Liu Jian Mao Cao (brush stamps) and the **Devanagari set** — **Mukta ExtraBold** (display/text), **Mukta** (sans), **Tiro Devanagari Hindi** (serif). All are Google Fonts / OFL; every face used on frame gets a credits-CSV row. `engine/style.mjs` registers whatever valid TTF/OTF files it finds and **falls back gracefully** when a file is missing, so the engine always runs.
 
-- **Archivo Black** — downloaded OK (`ArchivoBlack-Regular.ttf`)
-- **Caveat** — downloaded OK (`Caveat-Regular.ttf`)
-- **Noto Serif** — downloaded OK (`NotoSerif-Regular.ttf`)
-- **Liu Jian Mao Cao** — downloaded OK (`LiuJianMaoCao-Regular.ttf`) — brush stamps (002 hook INK.)
+**Language Font Law (LAW 20).** On-frame text must use a real face that supports the script — never the English map for Devanagari. Resolve through `fontForLang(lang)` / `FONT_HI`; thumbnails and every rendered-text tool import the project's script map (`art.mjs → FONT = FONT_HI`), never `engine/style.mjs` `FONT`. Run `bun run font-check --lang hi` (must print OK + proof PNG) before sheet/preview/thumbnails/render. Add a new language by dropping its OFL font in `assets/fonts/`, adding a `FONT_*` map + `FONT_BY_LANG` entry, and a credits row.
 
-(Update this list if a download ever fails; the fallbacks cover the gap.)
+Download status:
+
+- **Archivo Black** — `ArchivoBlack-Regular.ttf`
+- **Caveat** — `Caveat-Regular.ttf`
+- **Noto Serif** — `NotoSerif-Regular.ttf`
+- **Liu Jian Mao Cao** — `LiuJianMaoCao-Regular.ttf` (brush stamps)
+- **Mukta ExtraBold / Mukta** — `Mukta-ExtraBold.ttf`, `Mukta-Regular.ttf` (Hindi display/text)
+- **Baloo 2** — `Baloo2-Variable.ttf` (fallback display; variable face renders regular only — not the house default)
+- **Tiro Devanagari Hindi** — `TiroDevanagariHindi-Regular.ttf` (Hindi serif)
+
+(Update this list if a download ever fails; the fallbacks cover the gap, but a language film must never ship on a fallback — that is a LAW 20 fail.)

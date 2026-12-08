@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-# kokoro.py — local Kokoro-82M VO synthesis for Opuscar Studio.
+# kokoro.py — LEGACY local Kokoro-82M VO synthesis for Opuscar Studio.
+# Supertonic 3 (studio/tools/tts/supertonic_tts.py) is the house VO engine from
+# Dec 2026 onwards; this file is kept only as a documented fallback.
 # Runs the hexgrad/kokoro ONNX export in models/kokoro/ (gitignored weights,
 # single unified models/ directory). No network, no API keys, no AI voices
 # from the cloud — the model is a real open-weights TTS (Apache-2.0).

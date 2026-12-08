@@ -16,6 +16,8 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preflight": "bun studio/tools/preflight-push.mjs",
+    "font-check": "bun studio/tools/font-check.mjs --lang hi"
   }
 }
