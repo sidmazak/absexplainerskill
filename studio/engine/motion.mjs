@@ -17,6 +17,31 @@
 
 export const MOTION_VERSION = 2;
 
+// ── refresh beats (LAW 22 / retention) ────────────────────────────────────
+// A long hold is never one unbroken move: every BEAT.period seconds the plate
+// takes one small "breath" (a gentle pull-back + nudge toward the subject), so
+// the frame visibly re-phrases and no 4 s window is visually identical.
+// Deterministic, bounded, and always inside the contain-fit ceiling (scale ≤ 1).
+export const BEAT = {
+  maxGap: 3.8,   // longest allowed spacing between refresh events in one hold
+  dur: 1.15,     // length of one breath (s)
+  back: 0.010,   // scale pull-back at the crest (1 %)
+  nudge: 5,      // px nudge toward the shot's focal side
+  minHold: 4.5,  // holds at or below this are short enough to read as one beat
+};
+
+/** Evenly spaced beat times (absolute seconds) for one still window. */
+export function beatTimes(start, end) {
+  const span = Math.max(0, end - start);
+  if (span <= BEAT.minHold) return [];
+  const n = Math.max(1, Math.ceil(span / BEAT.maxGap) - 1);
+  const out = [];
+  for (let k = 1; k <= n; k++) {
+    out.push(Math.round((start + (span * k) / (n + 1)) * 1000) / 1000);
+  }
+  return out;
+}
+
 // ── math ───────────────────────────────────────────────────────────────────
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const smooth = (x) => {
@@ -188,6 +213,10 @@ export function buildStillTimeline(chapters) {
     r.holdOut = !!tightNext;
     r.alphaIn = 0.001; // opaque on the first frame — the reveal supplies the motion
     r.outDur = null;
+    // Refresh beats: every long hold re-phrases on a fixed rhythm (LAW 22).
+    // The window runs to drawEnd, because the outgoing plate is held to the cut.
+    r.beats = beatTimes(r.v.start, r.drawEnd);
+    r.plan.beats = r.beats;
     void tightPrev;
   }
   return recs;
@@ -244,12 +273,31 @@ export function shotState(plan, t, win) {
     dx += s * ax * (easeInOut(u) * 2 - 1);
     dy += (plan.seed < 0.25 ? -1 : 1) * ay * Math.sin(u * Math.PI) * 0.35;
   }
-  // entrance slide, always into the available slack.
+  // entry slide, always into the available slack.
   const slideDir = plan.seed < 0.5 ? -1 : 1;
   const slide = (1 - aIn) * (p.slide || 0);
   dx += slideDir * slide;
   dx -= slideDir * 8 * exitE;
   dy += 6 * exitE;
+
+  // refresh breath: a small, deterministic re-phrase inside a long hold.
+  // Pull-back only (never above the contain-fit ceiling) + a nudge toward the
+  // shot's focal side, so the frame breathes instead of sitting still.
+  let beat = 0;
+  const beats = plan.beats || [];
+  for (let i = 0; i < beats.length; i++) {
+    const x = (t - beats[i]) / BEAT.dur;
+    if (x > 0 && x < 1) {
+      const k = Math.sin(Math.PI * x);
+      beat = Math.max(beat, k * k);
+    }
+  }
+  if (beat > 0.001) {
+    scale -= BEAT.back * beat;
+    dx += slideDir * BEAT.nudge * beat;
+    dy += 2 * beat;
+  }
+
   const cl = (v, s) => (s > 4 ? Math.max(-s + 2, Math.min(s - 2, v)) : 0);
   dx = cl(dx, slackX);
   dy = cl(dy, slackY);
@@ -280,7 +328,7 @@ export function shotState(plan, t, win) {
     if (sw > 0 && sw < 1) sheen = aw(sw);
   }
 
-  return { alpha, scale, dx, dy, rotate, skewX, clip, sharp, sheen,
+  return { alpha, scale, dx, dy, rotate, skewX, clip, sharp, sheen, beat,
     inU, outU, u, preset: plan.preset, feel: plan.feel, seed: plan.seed };
 }
 

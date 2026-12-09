@@ -64,6 +64,29 @@
 - **Music bed:** constant, under VO, ducked (LAW 1b).
 - **Typography:** one hierarchy, no collisions, no on-frame credits (LAWS 4/6/8/16/20).
 
+### 5.1 Visual refresh (retention)
+
+- **Never a visually identical 4 s window.** `engine/motion.mjs` stamps refresh beats every ≤3.8 s inside a hold; `pacing-audit` fails a gap >4.2 s.
+- **Refresh hierarchy:** new image (hard cut) > new information (annotation) > motion breath (1 % pull-back + 5 px nudge). Use the cheapest one that keeps the frame alive.
+- **Cut on VO sentence/clause boundaries.** A long sentence may hold one image, but it must breathe every ~3.5 s.
+- **Count information beats.** A stat, a name, a turn. If a 10 s stretch has none, the script is the problem, not the edit.
+
+### 5.2 Emotional colour mapping
+
+- Every chapter declares a `mood` (`engine/presets.mjs → MOODS`); the plate is graded through it and the annotation bar carries its accent.
+- The grade is deliberately small (≤18 % tint + slight sat/contrast): it colours the argument, never fights the evidence. Band and stage stay flat house white/black.
+- Colour follows the meaning, not decoration: `dread` threat · `longing` memory · `decay` exhaustion · `mania` fixation · `authority` control · `anger` injustice · `farce` absurdity · `grief` trauma · `resolve` clarity.
+- Adjacent chapters shift temperature, not hue-spam. Two neighbouring chapters may share a mood when the argument continues.
+
+### 5.3 Split aesthetics (format profiles)
+
+| Look | What it is | Status |
+|---|---|---|
+| Flat-icon vector (house) | white band, black stage, licensed stills, flat emblems, marker type, hard cuts | shipped |
+| Dark-mode neuro-doc | grain, glow, desaturated B-roll, procedural anatomical schematics | not built — would be a separate `format:` profile |
+
+Do not mix them: a flat-icon film never adds grain/glow/vignette; a neuro-doc film never uses the white band. Canvas reproduces the flat 2D vector look at parity; 3D/particle/advanced compositing is out of scope (and AI media remains banned — LAW 1).
+
 ## 6. Pacing & edit rhythm
 
 - Hard cuts on VO sentence/idea boundaries.
@@ -78,6 +101,8 @@
 - [ ] Stats are concrete and compared to something felt.
 - [ ] Jargon is translated, then named.
 - [ ] No static/dead/black frames; motion audit OK.
+- [ ] `PACING AUDIT OK`: refresh gap ≤4.2 s, every chapter has a mood, no dead-air window.
+- [ ] Mood grade is subtle and consistent; annotation accents match the chapter mood.
 - [ ] No on-frame credits; no text collisions; safe area OK.
 - [ ] Captions/SRT clean and timed.
 - [ ] End card gives a reason to subscribe/follow (CTA), not a dead slogan.

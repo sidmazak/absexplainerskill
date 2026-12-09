@@ -217,6 +217,8 @@ The thumbnail is the film's promise; it must be **derived from the actual film**
 - **Shake (optional accent).** A brief damped 1–3 px shake (≤ 0.35 s) may colour a dramatic reveal; never continuous, never on text, never on every image.
 - **Containment.** The animation never crops the image (contain-fit), never breaches the 60 px safe band, never ghosts structure (no motion blur), and never collides with text/strokes (LAWS 4/6/8).
 - **Declared in the clock.** Every visual entry in `timings.mjs` carries its motion (`anim`, `reveal`, `exit`, optional `shake`); the world draws it through one helper so every still is guaranteed animated. A still with no motion fails QC.
+- **Refresh beats (retention).** No hold is one unbroken move: `buildStillTimeline()` stamps `plan.beats` so the gap between refresh events (still starts + beats) never exceeds **3.8 s**, and each beat is a 1.15 s breath (1 % pull-back + 5 px nudge, clamped to letterbox slack, never above scale 1.0). `studio/tools/pacing-audit.mjs` fails any gap > 4.2 s. A film with a visually identical 4 s window is a defect.
+- **Emotional colour map.** Every chapter declares `mood` from `engine/presets.mjs → MOODS`; the world grades the plate through `moodFor()` (cached, ≤ 18 % tint) and uses the mood `accent` on annotation bars. Band and stage stay flat house white/black (LAW 16). A chapter without a declared mood fails `pacing-audit` in image-led formats.
 - **One shared implementation.** `studio/engine/motion.mjs` owns all still motion. Paper-world projects use the frozen `stillMotion(t, start, end, { anim, shake })`; image-led projects use the structure-driven v2 API (`buildStillTimeline()` + `shotState()`, **LAW 22**) instead of hand-rolling alpha math.
 - Applies to all formats: flat-icon stills (`drawStill`), paper-world prints/plates (`drawPrint` reveals), and B-roll plates. Hard cuts remain hard cuts — the reveal happens *inside* each shot's own window, not as a cross-fade between chapters.
 
@@ -289,6 +291,8 @@ The thumbnail is the film's promise; it must be **derived from the actual film**
 bun render.mjs still <t>          # one QC still at time t (project dir)
 bun render.mjs stills t1,t2,...   # contact sheet
 bun studio/tools/safearea.mjs --world world.mjs --timings timings.mjs   # LAW 4 sweep (exit 1 on breach)
+bun studio/tools/motion-audit.mjs --project .   # LAW 22: still motion gate (MOTION AUDIT OK)
+bun studio/tools/pacing-audit.mjs --project .   # retention: refresh gap + mood map (PACING AUDIT OK)
 bun render.mjs chunk <start> <end>  # frames [start,end) → out/part_<start>.mp4
 bun audio.mjs                     # rebuild mix.wav (VO + SFX + music bed)
 bun build.mjs --sheet             # LAW 14: scene sheet → public/film/<slug>/stills/overview-<ver>.png
@@ -318,6 +322,7 @@ bun thumbnail.mjs C               # assets/thumbnails/thumb_C.png (bold double-r
 4e. **LAW 20 language-font gate**: `bun run font-check` prints OK for the film's language; every text layer (band, notes, end/CTA, thumbnails, SRT) uses that script's font map; scale-4 crops show zero tofu/missing matras.
 4f. **LAW 21 push gate**: `bun run preflight` passes; no `studio/projects/` or `public/film/` path, media file or >20 MB binary is staged.
 4g. **LAW 15 thumbnail gate**: thumb regenerated from the final cut's real content/title, house paper style, honesty line present; no claim or image the film does not contain.
+4h. **Retention gate (LAW 22)**: `bun studio/tools/pacing-audit.mjs --project .` prints `PACING AUDIT OK` — no refresh gap > 4.2 s, every chapter has a valid `mood`, holds readable; `MOTION AUDIT OK` also current for the cut.
 5. LAW 8 sweep: every beat's shot card complete (intent/shot/move/grid/hero/text/cues/assets); no text collisions at pose or at text entry/exit frames; framing matches the grid declared in BEATS.md (bible §9). LAW 10: every transit non-horizontal; profile list logged in the decision log.
 5a. Claim ledger green: every factual VO claim traced in SOURCES.md (research-sourcing skill) — no failing rows at render time.
 6. Numeric audio QC: mix loudness ≈ VO anchor (−14.5 LUFS area), TP ≤ −0.9 dBTP, bed audibly ducked under speech, **and the bed is audible from second 0** — no leading silence ≥0.3 s at −38 dB (`mixVoWithBus(..., { trimLead: true })` skips bed pre-silence automatically; verify with ebur128/silencedetect).

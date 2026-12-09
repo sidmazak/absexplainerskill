@@ -1,4 +1,4 @@
-// presets.mjs — cinematic presets: film grades, encoder quality ladders, and
+﻿// presets.mjs — cinematic presets: film grades, encoder quality ladders, and
 // named cast/camera looks. Topic-agnostic; projects opt in via
 //   renderFrame(..., { grade: FILM_PRESETS['documentary-grade'].grade })
 //   renderChunkFrames(..., { quality: VIDEO_PRESETS.master })
@@ -108,3 +108,67 @@ export const PHI_GRID = [
 export const powerPoint = (W, H, p) => ({ x: (p.x - 0.5) * W, y: (p.y - 0.5) * H });
 
 export const PALETTE = { INK, PAPER, RED, GOLD, TEAL, WARM };
+
+// ── Emotional colour mapping (image-led formats) ─────────────────────────
+// Every chapter declares a mood; the world grades its plates through it and
+// uses the accent on annotations. The grade is deliberately small (≤ 12 %
+// tint) — it must colour the argument, never fight the evidence. Applies to
+// the plate only; the white band and black stage stay house-flat (LAW 16).
+export const MOODS = {
+  neutral: {
+    label: 'Neutral evidence',
+    accent: '#9AA0A6',
+    grade: { saturate: 1.0, contrast: 1.02, brightness: 1.0, tint: null, tintAlpha: 0 },
+  },
+  dread: {
+    label: 'Dread / threat',
+    accent: '#C0392B',
+    grade: { saturate: 0.82, contrast: 1.07, brightness: 0.98, tint: '#3A0F0B', tintAlpha: 0.16, mode: 'multiply' },
+  },
+  longing: {
+    label: 'Longing / nostalgia',
+    accent: '#C98A2E',
+    grade: { saturate: 0.96, contrast: 1.02, brightness: 1.02, tint: '#FFD9A0', tintAlpha: 0.13, mode: 'soft-light' },
+  },
+  decay: {
+    label: 'Decay / exhaustion',
+    accent: '#7E8A6B',
+    grade: { saturate: 0.72, contrast: 1.05, brightness: 0.98, tint: '#2E3A33', tintAlpha: 0.17, mode: 'multiply' },
+  },
+  mania: {
+    label: 'Mania / fixation',
+    accent: '#8E44AD',
+    grade: { saturate: 1.02, contrast: 1.08, brightness: 1.0, tint: '#3A1650', tintAlpha: 0.14, mode: 'soft-light' },
+  },
+  authority: {
+    label: 'Authority / control',
+    accent: '#55707F',
+    grade: { saturate: 0.78, contrast: 1.06, brightness: 0.99, tint: '#10222C', tintAlpha: 0.16, mode: 'multiply' },
+  },
+  anger: {
+    label: 'Anger / injustice',
+    accent: '#A63A2B',
+    grade: { saturate: 0.88, contrast: 1.09, brightness: 0.97, tint: '#3A0A05', tintAlpha: 0.18, mode: 'multiply' },
+  },
+  farce: {
+    label: 'Farce / absurdity',
+    accent: '#C2547E',
+    grade: { saturate: 0.98, contrast: 1.03, brightness: 1.01, tint: '#FFB3C8', tintAlpha: 0.12, mode: 'soft-light' },
+  },
+  grief: {
+    label: 'Grief / trauma',
+    accent: '#4C6E9B',
+    grade: { saturate: 0.76, contrast: 1.04, brightness: 0.98, tint: '#0E1B33', tintAlpha: 0.17, mode: 'multiply' },
+  },
+  resolve: {
+    label: 'Resolve / clarity',
+    accent: '#2F8B74',
+    grade: { saturate: 0.94, contrast: 1.03, brightness: 1.01, tint: '#0D2A24', tintAlpha: 0.15, mode: 'multiply' },
+  },
+};
+
+/** Resolve a mood name (unknown → neutral). Returns the mood object. */
+export function moodFor(name) {
+  return MOODS[name] || MOODS.neutral;
+}
+

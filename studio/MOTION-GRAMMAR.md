@@ -124,6 +124,42 @@ A chapter is a sentence, not a pile of images:
 
 ---
 
+## 5a · Refresh beats (retention, mandatory)
+
+A long hold is never one unbroken move. `buildStillTimeline()` stamps
+`plan.beats` on every still longer than `BEAT.minHold` (4.5 s), evenly spaced so
+the gap between refresh events never exceeds **`BEAT.maxGap` (3.8 s)**:
+
+```
+n = ceil(span / 3.8) − 1      // at least one
+beat_k = start + span · k / (n + 1)
+```
+
+Each beat is a **breath**: a 1.15 s smooth envelope that pulls the plate back
+1 % (`BEAT.back`) and nudges it 5 px toward the shot's focal side
+(`BEAT.nudge`), clamped to the letterbox slack. Pull-back only, so
+`scale ≤ 1.0` always holds. This is what keeps the picture alive between
+hard cuts without adding cuts, crops, or new text.
+
+`studio/tools/pacing-audit.mjs` is the numeric gate: it counts still starts +
+declared beats and fails any window whose refresh gap exceeds
+`--max-gap` (default 4.2 s, giving sentence-gap headroom).
+
+## 5b · Emotional colour map (image-led formats)
+
+Every chapter declares a `mood` from `engine/presets.mjs → MOODS`
+(`dread`, `longing`, `decay`, `mania`, `authority`, `anger`, `farce`, `grief`,
+`resolve`, `neutral`). The world grades each plate through `moodFor(chapter.mood)`:
+
+- a one-time `saturate / contrast / brightness` filter plus a ≤ 18 % multiply
+  or soft-light tint, cached per `(still, mood)` so the render stays fast;
+- the mood's `accent` colour owns the annotation's left edge bar.
+
+The band stays white and the stage stays black — the colour lives in the
+evidence and the annotation, never in the frame furniture (LAW 16).
+
+---
+
 ## 6 · Application criteria (when to use what)
 
 - **Signature reveals** are chapter furniture. Use them at chapter openers and
@@ -163,6 +199,16 @@ It imports the clock and the planner and fails (exit 1) on:
 
 Prints `MOTION AUDIT OK` with the preset census. Run it before `--sheet`,
 `--preview`, and the full render (Definition of Done 4h).
+
+The retention gate runs beside it:
+
+```bash
+bun studio/tools/pacing-audit.mjs --project studio/projects/<slug>
+```
+
+It checks clock coverage (no dead-air window), every chapter's mood against
+`MOODS`, readable holds (`--min-hold` 1.6 s), and the refresh gap
+(`--max-gap` 4.2 s). Prints `PACING AUDIT OK` with per-chapter pace and mood.
 
 QC stills: at every cut, render the frame **before** the cut and the first two
 frames **after** it; confirm the outgoing is full, the incoming is present, and

@@ -7,6 +7,9 @@
 // so every transit bends diagonally — never a dead straight right.
 // LAW 17: derive camera arrivals (camAt) BEFORE timing text — first readable
 // content <=1.0s after arrival, every named element landed before its VO word.
+// IMAGE-LED FORMATS (flat-icon explainer, LAW 22/23): declare `format`, `lang`,
+// `audience`, `chapters[].mood` (engine/presets.mjs → MOODS) and optional
+// `reactions` entries; run motion-audit + pacing-audit before --sheet.
 import { makeVariedRail } from '../../engine/camera.mjs';
 
 export const T = {
