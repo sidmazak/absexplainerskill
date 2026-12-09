@@ -141,18 +141,22 @@ export function ffmpegChunkArgs(W, H, outPath, quality = DEFAULT_VIDEO_PRESET, o
 // renderChunkFrames — renders frames [start, end) of T into outPath by
 // streaming RGBA buffers into ffmpeg. drawWorld/T come from the caller.
 // Returns a promise that resolves when ffmpeg exits 0.
-export function renderChunkFrames({ T, drawWorld, grade, start, end, outPath, scale = 1, W, H, quality = DEFAULT_VIDEO_PRESET, threads = 0 }) {
+export function renderChunkFrames({ T, drawWorld, grade, start, end, outPath, scale = 1, W, H, quality = DEFAULT_VIDEO_PRESET, threads = 0, prepare }) {
   W = W || T.W; H = H || T.H;
   const SW = Math.round(W / scale), SH = Math.round(H / scale);
   const canvas = createCanvas(SW, SH);
   const ctx = canvas.getContext('2d');
   mkdirSync(dirname(outPath), { recursive: true });
-  const ff = spawn('ffmpeg', ffmpegChunkArgs(SW, SH, outPath, quality, { threads }), { stdio: ['pipe', 'inherit', 'inherit'] });
   return new Promise((res, rej) => {
-    ff.on('error', rej);
-    ff.on('close', (code) => (code === 0 ? res() : rej(new Error(`ffmpeg chunk exited ${code}`))));
+    let ff = null;
     (async () => {
       try {
+        // Optional project hook: preload frame sequences for this chunk
+        // (reaction clips / plates) before the sync draw loop starts (LAW 23).
+        if (prepare) await prepare(start, end);
+        ff = spawn('ffmpeg', ffmpegChunkArgs(SW, SH, outPath, quality, { threads }), { stdio: ['pipe', 'inherit', 'inherit'] });
+        ff.on('error', rej);
+        ff.on('close', (code) => (code === 0 ? res() : rej(new Error(`ffmpeg chunk exited ${code}`))));
         for (let f = start; f < end; f++) {
           const t = f / T.FPS;
           renderFrame(ctx, SW, SH, t, drawWorld, { rail: T.rail, grade, design: { W, H } });
@@ -161,7 +165,7 @@ export function renderChunkFrames({ T, drawWorld, grade, start, end, outPath, sc
         }
         ff.stdin.end();
       } catch (e) {
-        ff.kill('SIGKILL');
+        if (ff) ff.kill('SIGKILL');
         rej(e);
       }
     })();
@@ -198,6 +202,7 @@ export async function cli(argv = process.argv.slice(2)) {
   const Wmod = await import(pathResolve(worldPath));
   const drawWorld = Wmod.drawWorld || Wmod.default?.drawWorld;
   if (typeof drawWorld !== 'function') throw new Error('world module must export drawWorld(ctx, t)');
+  const prepare = Wmod.prepare || Wmod.default?.prepare;
   const fadeWin = { fadeIn: T.fadeIn || [0, 0.4], fadeOut: T.fadeOut || [31.9, 32.53] };
   const grade = args.preset ? filmGrade(args.preset, fadeWin) : { fade: fadeWin };
   const quality = args.quality || DEFAULT_VIDEO_PRESET;
@@ -211,6 +216,7 @@ export async function cli(argv = process.argv.slice(2)) {
     const canvas = createCanvas(SW, SH);
     const ctx = canvas.getContext('2d');
     for (const t of times) {
+      if (prepare) await prepare(Math.round(t * T.FPS) - 1, Math.round(t * T.FPS) + 2);
       renderFrame(ctx, SW, SH, t, drawWorld, { rail: T.rail, grade, design: { W: T.W, H: T.H } });
       const name = args.out && times.length === 1 ? args.out : join(outDir, `still_${t.toFixed(3).replace('.', '_')}.png`);
       writeFileSync(name, await canvas.encode('png')); // encode is async in @napi-rs/canvas
@@ -221,7 +227,7 @@ export async function cli(argv = process.argv.slice(2)) {
   if (cmd === 'chunk') {
     const [s, e] = rest.map(Number);
     const out = args.out || `part_${String(s).padStart(4, '0')}.mp4`;
-    await renderChunkFrames({ T, drawWorld, grade, start: s, end: e, outPath: out, scale, quality });
+    await renderChunkFrames({ T, drawWorld, grade, start: s, end: e, outPath: out, scale, quality, prepare });
     console.log(`chunk done → ${out}`);
   }
 }

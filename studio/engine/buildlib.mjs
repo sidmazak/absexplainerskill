@@ -77,7 +77,7 @@ export function renderPlan({ gpu } = {}) {
 // (GPU lane when h264_nvenc exists — see detectGpuEncode).
 // quality: VIDEO_PRESETS name; default auto → masterGpu on the GPU lane,
 // master on the CPU lane.
-export async function renderChunks(renderFrame, T, { chunk = 244, slug, workers, threads, quality } = {}) {
+export async function renderChunks(renderFrame, T, { chunk = 244, slug, workers, threads, quality, prepare } = {}) {
   if (!slug) throw new Error('renderChunks needs { slug }');
   const gpu = await detectGpuEncode();
   const plan = renderPlan({ gpu });
@@ -102,6 +102,9 @@ export async function renderChunks(renderFrame, T, { chunk = 244, slug, workers,
     const name = `part_${String(start).padStart(4, '0')}.mp4`;
     const partPath = join(dir, name);
     rmSync(partPath, { force: true }); // never append into a stale part
+    // Optional project hook: preload frame sequences (reaction clips, plates)
+    // for this chunk before the synchronous draw loop starts (LAW 23).
+    if (prepare) await prepare(start, end);
     const canvas = createCanvas(T.W, T.H);
     const ctx = canvas.getContext('2d');
     const t0 = Date.now();

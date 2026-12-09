@@ -180,7 +180,15 @@ A 512-class distilled model cannot draw a finished flat icon; asking for "flat v
 5. Icon art is studio artwork (LAW 1 exception, AGENTS §8.1); log every file in `assets/assets-credits.csv`.
 
 ### 14.3 Reaction beats
-Original flat cards only; meme formats may be discovered but never embedded without a verified licence.
+
+Reactions are **real licensed clips**, never drawn cards (LAW 23). Source from
+Vlipsy by default; `memes.co.in` is discovery-only. Keep them occasional and
+on a narration beat: an ellipse overlay is **always muted** (any clip, once
+its audio is stripped, while the VO runs); **full-frame** is only for a clip
+whose dialogue is the point, inside a real VO gap with narration paused.
+**Hard cap 4.0 s, target 3.0 s.** Full workflow:
+`.agents/skills/reaction-sourcing/SKILL.md`; schema: `studio/REACTIONS.md`;
+gate: `bun studio/tools/reaction-audit.mjs --project .`.
 
 ## 15 · YouTube deliverables (mandatory per project)
 

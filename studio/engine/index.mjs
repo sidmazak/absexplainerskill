@@ -13,4 +13,5 @@ export * from './sfx.mjs';
 export * from './buildlib.mjs';
 export * from './presets.mjs';
 export * from './trace.mjs';
+export * from './reactions.mjs';
 export * as clips from './clips.mjs';
