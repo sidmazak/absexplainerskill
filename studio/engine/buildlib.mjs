@@ -104,25 +104,31 @@ export async function renderChunks(renderFrame, T, { chunk = 244, slug, workers,
     rmSync(partPath, { force: true }); // never append into a stale part
     // Optional project hook: preload frame sequences (reaction clips, plates)
     // for this chunk before the synchronous draw loop starts (LAW 23).
-    if (prepare) await prepare(start, end);
+    // The returned release() drops this window only when the chunk is done, so
+    // parallel workers never evict each other's clips mid-draw.
+    const release = prepare ? await prepare(start, end) : null;
     const canvas = createCanvas(T.W, T.H);
     const ctx = canvas.getContext('2d');
     const t0 = Date.now();
     const ff = spawn('ffmpeg', ffmpegChunkArgs(T.W, T.H, partPath, qc, { threads }), { stdio: ['pipe', 'inherit', 'inherit'] });
-    await new Promise((res, rej) => {
-      ff.on('error', rej);
-      ff.on('close', (code) => (code === 0 ? res() : rej(new Error(`chunk ${name} exited ${code}`))));
-      (async () => {
-        try {
-          for (let f = start; f < end; f++) {
-            renderFrame(ctx, T.W, T.H, f / T.FPS);
-            const buf = canvas.data(); // raw RGBA, streamed — never accumulated
-            if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-          }
-          ff.stdin.end();
-        } catch (e) { ff.kill('SIGKILL'); rej(e); }
-      })();
-    });
+    try {
+      await new Promise((res, rej) => {
+        ff.on('error', rej);
+        ff.on('close', (code) => (code === 0 ? res() : rej(new Error(`chunk ${name} exited ${code}`))));
+        (async () => {
+          try {
+            for (let f = start; f < end; f++) {
+              renderFrame(ctx, T.W, T.H, f / T.FPS);
+              const buf = canvas.data(); // raw RGBA, streamed — never accumulated
+              if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+            }
+            ff.stdin.end();
+          } catch (e) { ff.kill('SIGKILL'); rej(e); }
+        })();
+      });
+    } finally {
+      if (typeof release === 'function') release();
+    }
     const secs = (Date.now() - t0) / 1000;
     console.log(`[${new Date().toISOString()}] chunk ${name} ok (frames ${start}–${end - 1}, ${((end - start) / secs).toFixed(2)} fps)`);
   }

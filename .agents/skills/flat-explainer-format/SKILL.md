@@ -182,13 +182,17 @@ A 512-class distilled model cannot draw a finished flat icon; asking for "flat v
 ### 14.3 Reaction beats
 
 Reactions are **real licensed clips**, never drawn cards (LAW 23). Source from
-Vlipsy by default; `memes.co.in` is discovery-only. Keep them occasional and
-on a narration beat: an ellipse overlay is **always muted** (any clip, once
-its audio is stripped, while the VO runs); **full-frame** is only for a clip
-whose dialogue is the point, inside a real VO gap with narration paused.
-**Hard cap 4.0 s, target 3.0 s.** Full workflow:
-`.agents/skills/reaction-sourcing/SKILL.md`; schema: `studio/REACTIONS.md`;
-gate: `bun studio/tools/reaction-audit.mjs --project .`.
+Vlipsy by default; `memes.co.in` is discovery-only. Per-image cadence: opener
+~4 s, then one overlay per still/image beat where it fits, **>=6 s between
+starts**, alternating side/lane. The overlay is a **rounded card ~560x340,
+r~22, with no border/frame/ring** (soft shadow + subtle inner vignette only)
+and is **always muted** (any clip, once its audio is stripped, while the VO
+runs); **full-frame** is only for a clip whose dialogue is the point, inside a
+real VO gap with narration paused. **Hard cap 4.0 s, target 3.0 s.** Vlipsy's
+previews carry its inherent bottom-left mark - accept and disclose it (credits
+CSV + description), never crop or paint over it; third-party watermarks/logos
+remain rejects. Full workflow: `.agents/skills/reaction-sourcing/SKILL.md`; schema:
+`studio/REACTIONS.md`; gate: `bun studio/tools/reaction-audit.mjs --project .`.
 
 ## 15 · YouTube deliverables (mandatory per project)
 

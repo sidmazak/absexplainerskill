@@ -5,10 +5,10 @@
 //   - applyVoGaps()       shifts the clock for those gaps (single source of truth)
 //   - resolveReactions()  anchors every reaction to a narration beat
 //   - validateReactions() hard gates (duration, cadence, mode/audio, overlaps)
-//   - overlayRect()       safe ellipse geometry beside the still
-//   - reactionState()     per-frame alpha/scale/drift for the ellipse
-//   - drawReaction()      the canvas painter (ellipse overlay or full-frame)
-//   - ReactionClipStore   lazy frame-sequence loader used by world.mjs prepare()
+//   - overlayRect()       safe overlay card geometry beside the still
+//   - reactionState()     per-frame alpha/scale/drift for the overlay card
+//   - drawReaction()      the canvas painter (overlay card or full-frame)
+//   - ReactionClipStore   lazy, ref-counted frame-sequence loader (prepare/release)
 //
 // Rules live in AGENTS.md LAW 23, studio/REACTIONS.md and
 // .agents/skills/reaction-sourcing/SKILL.md. This file is the implementation.
@@ -33,12 +33,12 @@ export const REACTION = {
   minDur: 1.2,
   lead: 0.15,           // pause after the punchline before a full-frame clip
   tail: 0.25,           // pause after the clip before narration resumes
-  minGap: 35,           // seconds between reaction starts
-  maxPer10Min: 8,
+  minGap: 6,            // seconds between reaction starts (per-image-transition mode; keep readable)
+  maxPer10Min: 60, // per-image/transition mode; density controlled by minGap + design
   maxFullPer10Min: 2,
-  firstAt: 20,          // no reaction in the opening
+  firstAt: 3,           // opener hook allowed early (viewer should know reactions exist)
   lastBeforeEnd: 20,    // no reaction in the closing
-  avgSecPerReaction: 55, // density ceiling (film seconds per reaction)
+  avgSecPerReaction: 9,  // density target (warn only) for per-image-transition mode
 };
 
 const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -198,16 +198,16 @@ export function validateReactions({ reactions, clips = {}, segments = [], gaps =
     }
   }
   if (sorted.length) {
-    if (sorted[0].start < REACTION.firstAt) errors.push(`${sorted[0].id}: starts before ${REACTION.firstAt}s`);
+    if (sorted[0].start < REACTION.firstAt) errors.push(`${sorted[0].id}: starts before ${REACTION.firstAt}s (opener hook should land within first 3-5s)`);
     if (dur && sorted[sorted.length - 1].end > dur - REACTION.lastBeforeEnd) {
       errors.push(`${sorted[sorted.length - 1].id}: ends inside the last ${REACTION.lastBeforeEnd}s`);
     }
-    const minutes = Math.max(1, dur / 60);
-    if (sorted.length > Math.ceil(minutes * REACTION.maxPer10Min)) {
+    const blocks10 = Math.max(1, Math.ceil(dur / 600));
+    if (sorted.length > blocks10 * REACTION.maxPer10Min) {
       errors.push(`${sorted.length} reactions in ${dur.toFixed(0)}s exceeds ${REACTION.maxPer10Min} per 10 min`);
     }
     const fulls = sorted.filter((r) => r.mode === 'full');
-    if (fulls.length > Math.ceil(minutes * REACTION.maxFullPer10Min)) {
+    if (fulls.length > blocks10 * REACTION.maxFullPer10Min) {
       errors.push(`${fulls.length} full-frame reactions exceeds ${REACTION.maxFullPer10Min} per 10 min`);
     }
     if (dur && sorted.length && dur / sorted.length < REACTION.avgSecPerReaction) {
@@ -215,16 +215,20 @@ export function validateReactions({ reactions, clips = {}, segments = [], gaps =
     }
   }
 
-  // Every reaction must land on a real narration beat (segment boundary or
-  // chapter start), not an arbitrary frame. T.chapters is optional.
+  // Every reaction must land on a real beat: narration boundary, chapter
+  // start, or a visual/still start (per-image/transition mode). T.chapters optional.
   const beats = [];
   for (const s of segments) { beats.push(s.start, s.end); }
-  for (const c of T.chapters || []) beats.push(c.start);
+  for (const c of T.chapters || []) {
+    beats.push(c.start);
+    for (const v of (c.visuals || [])) beats.push(v.start);
+  }
   for (const r of reactions) {
     const nearest = beats.reduce((best, b) => (Math.abs(b - r.start) < Math.abs(best - r.start) ? b : best), beats[0] ?? r.start);
     const delta = Math.abs(nearest - r.start);
-    if (r.mode === 'overlay' && delta > 0.75) {
-      errors.push(`${r.id}: start ${r.start.toFixed(2)}s is ${delta.toFixed(2)}s off the nearest narration beat`);
+    const openerHook = r.mode === 'overlay' && r.id.includes('opener') && r.start >= 3 && r.start <= 10;
+    if (r.mode === 'overlay' && delta > 0.75 && !openerHook) {
+      errors.push(`${r.id}: start ${r.start.toFixed(2)}s is ${delta.toFixed(2)}s off the nearest beat`);
     }
   }
   return { ok: errors.length === 0, errors, warnings };
@@ -232,13 +236,13 @@ export function validateReactions({ reactions, clips = {}, segments = [], gaps =
 
 // ── geometry ───────────────────────────────────────────────────────────────
 
-const OVERLAY_W = 430;
-const OVERLAY_H = 300;
-const STAGE_MARGIN = 64;
-const STAGE_TOP = 80;
+const OVERLAY_W = 560;
+const OVERLAY_H = 340;
+const STAGE_MARGIN = 72; // >=60px frame safe band (LAW 4)
+const STAGE_TOP = 56;
 
 /**
- * Ellipse geometry inside the stage. side: left|right, lane: high|mid.
+ * Overlay card geometry inside the stage. side: left|right, lane: high|mid.
  * The bottom-left corner is reserved for the annotation, so low-left is
  * intentionally not an option.
  */
@@ -255,20 +259,21 @@ export function overlayRect(stage, entry = {}) {
   return { x, y, w, h, cx: x + w / 2, cy };
 }
 
-/** Per-frame overlay state: alpha, scale, drift, rotation, ghost echo. */
+/** Per-frame overlay state: alpha, scale, drift, rotation (no ghost). */
 export function reactionState(entry, t) {
   const span = Math.max(0.001, entry.end - entry.start);
-  const inDur = Math.min(0.28, span * 0.35);
-  const outDur = Math.min(0.34, span * 0.35);
+  const inDur = Math.min(0.32, span * 0.22);
+  const outDur = Math.min(0.32, span * 0.22);
   const u = clamp01((t - entry.start) / inDur);
   const v = clamp01((t - (entry.end - outDur)) / outDur);
   const hold = clamp01((t - entry.start) / span);
+  // Proper fade in/out, solid readable hold. No flicker, no hard edge pop.
   const alpha = smooth(u) * (1 - smooth(v));
-  const scale = 0.84 + 0.16 * easeOutBack(u) + 0.012 * hold + 0.05 * smooth(v);
-  const dx = (1 - u) * -10 + Math.sin(hold * Math.PI * 2) * 2;
-  const dy = (1 - u) * 16 - smooth(v) * 14;
-  const rot = (1 - u) * -0.035 + Math.sin(hold * Math.PI * 1.5) * 0.004;
-  return { alpha, scale, dx, dy, rot, inU: u, outU: v, ghost: smooth(v), hold };
+  const scale = 0.965 + 0.035 * easeOutBack(u) - 0.02 * smooth(v);
+  const dx = (1 - smooth(u)) * -22;
+  const dy = (1 - smooth(u)) * 14 - smooth(v) * 10;
+  const rot = (1 - smooth(u)) * -0.008;
+  return { alpha, scale, dx, dy, rot, inU: u, outU: v, ghost: 0, hold };
 }
 
 /** Full-frame alpha: 0.10s fade from black, hold to the cut, no fade out. */
@@ -295,26 +300,40 @@ function containRect(img, box) {
   return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
 }
 
-function ellipsePath(ctx, w, h) {
+function roundedRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
   ctx.beginPath();
-  ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
 }
 
-function paintEllipse(ctx, img, w, h, focusX, focusY, alpha) {
+function paintCard(ctx, img, w, h, focusX, focusY, alpha) {
   if (!img || alpha <= 0.002) return;
   const src = coverCrop(img, w, h, focusX, focusY);
   ctx.save();
   ctx.globalAlpha *= alpha;
-  ellipsePath(ctx, w, h);
+  roundedRectPath(ctx, -w / 2, -h / 2, w, h, 22);
   ctx.clip();
   ctx.drawImage(img, src.sx, src.sy, src.sw, src.sh, -w / 2, -h / 2, w, h);
+  // subtle inner edge so the video meets the card cleanly (no hard frame line)
+  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  g.addColorStop(0, 'rgba(0,0,0,0.22)');
+  g.addColorStop(0.14, 'rgba(0,0,0,0.00)');
+  g.addColorStop(0.86, 'rgba(0,0,0,0.00)');
+  g.addColorStop(1, 'rgba(0,0,0,0.28)');
+  ctx.fillStyle = g;
+  ctx.fillRect(-w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
 /**
  * Draw one reaction. The caller passes the stage rect and the current frame
  * image (already trimmed to the reaction window by reaction-prep).
- * opts: { ring: '#FFFFFF', ringW: 9, shadow: true }
+ * opts: { shadow: true }  (no border/frame)
  */
 export function drawReaction(ctx, entry, t, img, stage, opts = {}) {
   if (!entry || !img) return;
@@ -337,8 +356,6 @@ export function drawReaction(ctx, entry, t, img, stage, opts = {}) {
   const st = reactionState(entry, t);
   if (st.alpha <= 0.002) return;
   const rect = overlayRect(stage, entry);
-  const ring = opts.ring || '#FFFFFF';
-  const ringW = opts.ringW ?? 9;
   const focusX = entry.focusX ?? 0.5;
   const focusY = entry.focusY ?? 0.42;
 
@@ -347,42 +364,20 @@ export function drawReaction(ctx, entry, t, img, stage, opts = {}) {
   ctx.rotate(st.rot);
   ctx.scale(st.scale, st.scale);
 
-  // Shadow belongs to the ellipse, not to the image.
+  // Soft shadow (fades with alpha) so the card lands gently. No border/frame.
   if (opts.shadow !== false) {
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.55)';
-    ctx.shadowBlur = 26;
+    ctx.globalAlpha *= st.alpha * 0.85;
+    ctx.shadowColor = 'rgba(0,0,0,0.38)';
+    ctx.shadowBlur = 34;
     ctx.shadowOffsetY = 12;
     ctx.fillStyle = '#000000';
-    ellipsePath(ctx, rect.w, rect.h);
+    roundedRectPath(ctx, -rect.w / 2, -rect.h / 2, rect.w, rect.h, 22);
     ctx.fill();
     ctx.restore();
   }
 
-  // Ghost echoes on exit: two faint offset copies of the same ellipse.
-  if (st.ghost > 0.01) {
-    for (const dir of [-1, 1]) {
-      ctx.save();
-      ctx.translate(dir * 12 * st.ghost, -6 * st.ghost);
-      paintEllipse(ctx, img, rect.w, rect.h, focusX, focusY, st.alpha * 0.16 * st.ghost);
-      ctx.restore();
-    }
-  }
-
-  paintEllipse(ctx, img, rect.w, rect.h, focusX, focusY, st.alpha);
-
-  // Rim: black outer keyline + white ring, drawn outside the image clip.
-  ctx.save();
-  ctx.globalAlpha *= st.alpha;
-  ellipsePath(ctx, rect.w, rect.h);
-  ctx.lineWidth = ringW + 5;
-  ctx.strokeStyle = 'rgba(0,0,0,0.85)';
-  ctx.stroke();
-  ellipsePath(ctx, rect.w, rect.h);
-  ctx.lineWidth = ringW;
-  ctx.strokeStyle = ring;
-  ctx.stroke();
-  ctx.restore();
+  paintCard(ctx, img, rect.w, rect.h, focusX, focusY, st.alpha);
 
   ctx.restore();
 }
@@ -514,6 +509,12 @@ export function spliceVoGaps(inPath, outPath, gaps) {
  * Lazy loader for reaction frame sequences. The renderer calls prepare() once
  * per chunk; only clips whose windows overlap that chunk are decoded, so a
  * long film never holds every clip in memory.
+ *
+ * Windows are REF-COUNTED. Parallel chunk workers share one store, so a naive
+ * "unload everything not in MY window" evicts clips a slower worker is still
+ * drawing — a full 009 render shipped with sparse missing reaction cards this
+ * way (world stills at the same t were correct). prepare() now returns a
+ * release(); a clip unloads only when NO registered window still needs it.
  */
 export class ReactionClipStore {
   constructor(clips, root) {
@@ -521,6 +522,9 @@ export class ReactionClipStore {
     this.root = root;
     this.loaded = new Map(); // id -> { frames, fps, width, height }
     this.errors = new Map();
+    this.loading = new Map(); // id -> Promise (de-dupes concurrent windows)
+    this.windows = new Map(); // windowId -> Set<clipId>
+    this.windowSeq = 0;
   }
 
   dirFor(id) {
@@ -528,22 +532,39 @@ export class ReactionClipStore {
   }
 
   async prepare(t0, t1, timeline = []) {
-    const active = new Set(
+    const key = ++this.windowSeq;
+    this.windows.set(key, new Set(
       timeline.filter((r) => r.start < t1 + 0.5 && r.end > t0 - 0.5).map((r) => r.clip),
-    );
-    // Unload clips that cannot appear in this window.
-    for (const id of this.loaded.keys()) {
-      if (!active.has(id)) this.loaded.delete(id);
+    ));
+    await this.sync();
+    return () => {
+      if (!this.windows.delete(key)) return;
+      this.sync();
+    };
+  }
+
+  async sync() {
+    const union = new Set();
+    for (const set of this.windows.values()) for (const id of set) union.add(id);
+    // Unload only clips no live window needs.
+    for (const id of [...this.loaded.keys()]) {
+      if (!union.has(id)) this.loaded.delete(id);
     }
-    for (const id of active) {
+    const pending = [];
+    for (const id of union) {
       if (this.loaded.has(id) || this.errors.has(id)) continue;
-      try {
-        this.loaded.set(id, await this.loadClip(id));
-      } catch (e) {
-        this.errors.set(id, e);
-        console.warn(`[reactions] clip ${id} unavailable: ${e.message}`);
+      if (!this.loading.has(id)) {
+        this.loading.set(id, this.loadClip(id)
+          .then((v) => { this.loaded.set(id, v); })
+          .catch((e) => {
+            this.errors.set(id, e);
+            console.warn(`[reactions] clip ${id} unavailable: ${e.message}`);
+          })
+          .finally(() => { this.loading.delete(id); }));
       }
+      pending.push(this.loading.get(id));
     }
+    await Promise.all(pending);
   }
 
   async loadClip(id) {

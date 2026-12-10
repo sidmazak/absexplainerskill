@@ -153,17 +153,21 @@ export function renderChunkFrames({ T, drawWorld, grade, start, end, outPath, sc
       try {
         // Optional project hook: preload frame sequences for this chunk
         // (reaction clips / plates) before the sync draw loop starts (LAW 23).
-        if (prepare) await prepare(start, end);
+        const release = prepare ? await prepare(start, end) : null;
         ff = spawn('ffmpeg', ffmpegChunkArgs(SW, SH, outPath, quality, { threads }), { stdio: ['pipe', 'inherit', 'inherit'] });
         ff.on('error', rej);
         ff.on('close', (code) => (code === 0 ? res() : rej(new Error(`ffmpeg chunk exited ${code}`))));
-        for (let f = start; f < end; f++) {
-          const t = f / T.FPS;
-          renderFrame(ctx, SW, SH, t, drawWorld, { rail: T.rail, grade, design: { W, H } });
-          const buf = canvas.data(); // raw RGBA — toBuffer('raw') unavailable
-          if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r)); // backpressure, never accumulate
+        try {
+          for (let f = start; f < end; f++) {
+            const t = f / T.FPS;
+            renderFrame(ctx, SW, SH, t, drawWorld, { rail: T.rail, grade, design: { W, H } });
+            const buf = canvas.data(); // raw RGBA — toBuffer('raw') unavailable
+            if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r)); // backpressure, never accumulate
+          }
+          ff.stdin.end();
+        } finally {
+          if (typeof release === 'function') release();
         }
-        ff.stdin.end();
       } catch (e) {
         if (ff) ff.kill('SIGKILL');
         rej(e);
@@ -216,8 +220,9 @@ export async function cli(argv = process.argv.slice(2)) {
     const canvas = createCanvas(SW, SH);
     const ctx = canvas.getContext('2d');
     for (const t of times) {
-      if (prepare) await prepare(Math.round(t * T.FPS) - 1, Math.round(t * T.FPS) + 2);
+      const release = prepare ? await prepare(Math.round(t * T.FPS) - 1, Math.round(t * T.FPS) + 2) : null;
       renderFrame(ctx, SW, SH, t, drawWorld, { rail: T.rail, grade, design: { W: T.W, H: T.H } });
+      if (typeof release === 'function') release();
       const name = args.out && times.length === 1 ? args.out : join(outDir, `still_${t.toFixed(3).replace('.', '_')}.png`);
       writeFileSync(name, await canvas.encode('png')); // encode is async in @napi-rs/canvas
       console.log(`wrote ${name}`);

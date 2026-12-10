@@ -57,6 +57,11 @@ function probe(file) {
   };
 }
 
+// Vlipsy previews are padded to a 16:9 canvas; a 4:3 or 2.39:1 source arrives
+// with pure-black bars baked in. Inside a rounded card those bars read as a
+// frame, which LAW 23 bans. Bars cannot be cropped away (the source mark lives
+// in them), so the plan must use native 16:9 clips only. reaction-audit's bar
+// scan + project QC stills are the gate for that rule.
 for (const id of new Set(items.map((r) => r.clip))) {
   if (only && id !== only) continue;
   const entry = items.find((r) => r.clip === id);

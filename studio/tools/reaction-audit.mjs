@@ -117,8 +117,8 @@ if (!existsSync(creditsPath)) {
   }
 }
 
-// Visual containment: a reaction only lives on a still, never a roster,
-// recap, end card or CTA (those are the film's own furniture).
+// Visual containment: reactions live on stills or the opener roster.
+// Never on recap, end card or CTA (film furniture / closure).
 function visualAt(t) {
   for (const c of T.chapters || []) {
     if (t < c.start - 1e-6 || t >= c.end - 1e-6) continue;
@@ -133,8 +133,10 @@ for (const r of reactions) {
   const b = visualAt(r.end - 1e-3);
   for (const [when, hit] of [['start', a], ['end', b]]) {
     if (!hit) errors.push(`${r.id}: ${when} ${when === 'start' ? r.start : r.end}s is outside the film`);
-    else if (hit.visual?.kind !== 'still') {
-      errors.push(`${r.id}: ${when} sits on a "${hit.visual?.kind}" visual, not a still`);
+    else {
+      const k = hit.visual?.kind;
+      const ok = k === 'still' || (k === 'roster' && hit.chapter?.kind === 'intro' && r.start < 10);
+      if (!ok) errors.push(`${r.id}: ${when} sits on a "${k}" visual (allowed: still, or intro roster for opener hook)`);
     }
   }
 }

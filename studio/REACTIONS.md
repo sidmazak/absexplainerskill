@@ -1,4 +1,4 @@
-# REACTIONS - the reaction grammar (LAW 23)
+﻿# REACTIONS - the reaction grammar (LAW 23)
 
 Binding technical spec for real reaction clips in Opuscar films. The sourcing
 workflow lives in `.agents/skills/reaction-sourcing/SKILL.md`; this file is the
@@ -22,10 +22,10 @@ takeover without its own audio.
 | Full-frame | only when the clip's **dialogue is the point**, inside a real VO gap |
 | Narration under a full-frame clip | paused |
 | Overlay audio | never prepared, never mixed (`reaction-prep` deletes `audio.wav`) |
-| Starts | >=35 s apart, <=8 per 10 min |
+| Starts | **>=6 s apart** in per-image mode, one per still/image beat where it fits; density target ~9 s per reaction; <=60 per 10 min |
 | Full-frame clips | <=2 per 10 min |
-| Opening / closing | no reaction in the first 20 s or last 20 s |
-| Anchor | VO segment boundary (default), still refresh beat, or hard cut |
+| Opening / closing | opener hook may land at **3-5 s** so the viewer knows reactions exist (deliberate early-hook exemption); no reaction in the last 20 s |
+| Anchor | VO segment boundary, chapter start, or **visual/still start** (per-image/transition mode) |
 | Same clip | never twice |
 | Same overlay side | never twice in a row |
 | On-frame text | none |
@@ -140,14 +140,16 @@ Stage: `x=0, y=203, w=1920, h=877`. Band is never covered.
 
 ### Overlay (always muted)
 
-- Ellipse **430 x 300** design px.
+- Rounded card **~560 x 340** design px (corner radius ~22).
 - `side`: `right` (default) or `left`; `lane`: `high` (default) or `mid`.
-- 64 px from the stage side edge, 80 px from the stage top in the high lane.
+- **72 px** from the stage side edge, **56 px** below the stage top in the high lane (inside the outer 60 px safe band).
 - Bottom-left is reserved for the `*` annotation: low-left never exists.
-- White ring 9 px + 5 px black keyline + soft shadow.
-- In: 0.28 s scale 0.84 -> 1.0, alpha, rotation settle.
-- Hold: <=2 % drift.
-- Out: 0.34 s alpha + scale 1.04 + two ghost echoes.
+- **No border, frame, ring or keyline.** Soft drop shadow + a subtle inner vignette only, so the video meets the card cleanly.
+- **Native 16:9 source.** A 4:3 or 2.39:1 preview arrives pillarboxed/letterboxed with baked black bars. Inside the card those bars read as a frame, and they cannot be cropped away because the source mark sits in the padding. Reject padded sources; use a native 16:9 clip (edge padding <= 8 px, measured on extracted frames).
+- **Source mark.** Vlipsy's bottom-left `VLIPSY` preview mark is inherent to every reachable rendition (the `480p` and `480p-watermark` files are byte-identical). It is part of the source: accept it, disclose it in the credits row/`PROJECT.md`, and **never crop or paint over it**. Third-party watermarks, channel handles and burned-in captions remain rejects.
+- In: **~0.32 s** smooth fade + scale (0.965 -> 1.0) + small slide, rotation settle.
+- Hold: solid and readable (no ghost echo, no flicker).
+- Out: **~0.32 s** smooth fade/slide. The still underneath keeps holding; the next image/transition follows immediately.
 - Audio muted; VO continues.
 
 ### Full-frame (audio)
@@ -171,19 +173,21 @@ import { CLIPS } from './reactions.mjs';
 
 const STORE = new ReactionClipStore(CLIPS, HERE);
 export async function prepare(frame0, frame1) {
-  await STORE.prepare(frame0 / T.FPS, frame1 / T.FPS, T.reactions || []);
+  // returns release(): call it when this render window is done
+  return STORE.prepare(frame0 / T.FPS, frame1 / T.FPS, T.reactions || []);
 }
 
-// inside drawFrame, after the still/notes:
+// inside drawFrame, AFTER the visual switch (so roster/opener stills draw too):
 const rx = (T.reactions || []).find((r) => t >= r.start && t < r.end);
-if (rx && visual.kind === 'still') {
-  drawReaction(ctx, rx, t, STORE.frameAt(rx.clip, t, rx), stageRect);
-}
+if (rx) drawReaction(ctx, rx, t, STORE.frameAt(rx.clip, t, rx), stageRect);
 ```
 
 Renderers must call `prepare(start, end)` before a chunk or a still. The
-loader decodes only clips overlapping that window and evicts the rest, so a
-50-clip film never holds all frames in memory.
+window is **ref-counted**: `prepare()` returns a `release()` that the renderer
+calls when the chunk finishes, and a clip unloads only when no live window
+still needs it. Without the release round-trip, parallel chunk workers evict
+each other's clips mid-draw and the master loses cards that stills render
+correctly (AGENTS.md incident log; `engine/reactions.mjs`).
 
 `buildlib.renderChunks(..., { prepare })`, `render.mjs chunk` and
 `render.mjs still` pass the hook through. A still render at `t` should call
@@ -222,15 +226,16 @@ render. The audit checks:
 - duration 1.2-4.0 s (warn above 3.0 s);
 - mode/audio pairing;
 - full-frame gap exists and the clip has audio;
-- >=35 s between starts, density ceilings, opening/closing windows;
+- **>=6 s between starts**, density ceilings, opener/closing windows;
 - overlays alternate sides;
-- every anchor resolves to a narration beat;
+- every anchor resolves to a narration segment boundary, chapter start or visual/still start (within 0.75 s; opener hook exempt at 3-10 s);
 - clip frames and `meta.json` exist;
 - every `source.mp4` has a row in `assets/assets-credits.csv`;
 - the reaction window sits inside a `still` visual, never a roster/end/CTA.
 
-The audit is intentionally numeric. Visual QC (watermark, context, face
-legibility, ghost-out, cut back) is still a human/agent still sweep.
+The audit is intentionally numeric. Visual QC (third-party watermark, context,
+face legibility, clean exit, cut back) is still a human/agent still sweep -
+Vlipsy's own source-inherent preview mark is expected, not a defect.
 
 ---
 
@@ -239,7 +244,7 @@ legibility, ghost-out, cut back) is still a human/agent still sweep.
 Every clip gets one row in `assets/assets-credits.csv`:
 
 ```csv
-assets/reactions/<id>/source.mp4,reaction,"<title> - <performer/work>","<performer/studio>","<license lane and note>",<source page URL>,"<duration, mode, trim, watermark QC>"
+assets/reactions/<id>/source.mp4,reaction,"<title> - <performer/work>","<performer/studio>","<license lane and note>",<source page URL>,"<duration, mode, trim; source-inherent VLIPSY mark disclosed>"
 ```
 
 No license/credit text on any frame (LAW 16). Attribution is the CSV row plus
@@ -251,7 +256,7 @@ the video description credit block.
 
 - [ ] `reactions.mjs` plan and clip registry complete.
 - [ ] `REACTIONS.md` plan table written (human-readable).
-- [ ] `source.mp4` downloaded; watermark QC frame checked.
+- [ ] `source.mp4` downloaded; frames checked (no third-party watermark/caption; source-inherent Vlipsy preview mark disclosed).
 - [ ] `reaction-prep.mjs` extracted frames + audio.
 - [ ] `_gen_timings.mjs` regenerated with `applyVoGaps`.
 - [ ] `audio.mjs` inserts the same gaps and mixes clip audio.
@@ -260,3 +265,4 @@ the video description credit block.
 - [ ] Stills at every reaction midpoint and exit; no black frame.
 - [ ] LAW 4 safe-area sweep passes.
 - [ ] Credits rows + description block updated.
+
