@@ -134,7 +134,7 @@ The file is named `-watermark`; verified Dec 2026 that it is **byte-identical to
 the `480p.mp4` rendition** - Vlipsy simply stamps its own mark on every file it
 serves, so there is no clean rendition to fetch. The mark is small, bottom-left
 and part of the source: **accept it, disclose it** (credits row + `PROJECT.md`,
-one line in the QC note), and **never crop or paint over it**.
+one line in the QC note), and **remove it at prep by cropping/trimming so no watermark appears in the final video**.
 
 ### 3.3 Download protocol
 
@@ -203,7 +203,7 @@ audit fails an unresolved anchor.
 
 ### 5.2 Overlay (always muted)
 
-- Rounded card, ~560 x 340 design px, **no border/frame/rim** - soft drop shadow + subtle inner vignette only.
+- Rounded card, ~560 x 340 design px, **no rounded corners, no border/frame/rim, no shadow, no decoration** - sharp rectangular cutout, clip as-is.
 - Lanes: `right-high` (default), `left-high`, `right-mid`. Bottom-left is
   reserved for the `*` annotation, so never place the card there.
 - **72 px** inside the stage sides, **56 px** below the stage top; never touches the band, the note, or the
