@@ -33,7 +33,7 @@ export const REACTION = {
   minDur: 1.2,
   lead: 0.15,           // pause after the punchline before a full-frame clip
   tail: 0.25,           // pause after the clip before narration resumes
-  minGap: 6,            // seconds between reaction starts (per-image-transition mode; keep readable)
+  minGap: 3.5,          // seconds between reaction starts (end-at-transition mode; keep readable)
   maxPer10Min: 60, // per-image/transition mode; density controlled by minGap + design
   maxFullPer10Min: 2,
   firstAt: 3,           // opener hook allowed early (viewer should know reactions exist)
@@ -130,6 +130,12 @@ export function resolveReactions(plan, segments, gaps = []) {
     let start;
     let end;
     let gap = null;
+    // Explicit timing wins (end-at-transition plans / manual retime).
+    if (Number.isFinite(r.start) && Number.isFinite(r.end)) {
+      start = round3(r.start);
+      end = round3(r.end);
+      return { ...r, start, end, gap };
+    }
     if (r.mode === 'full') {
       gap = gaps.find((g) => g.id === r.id) || null;
       if (gap) {
@@ -216,19 +222,22 @@ export function validateReactions({ reactions, clips = {}, segments = [], gaps =
   }
 
   // Every reaction must land on a real beat: narration boundary, chapter
-  // start, or a visual/still start (per-image/transition mode). T.chapters optional.
+  // start, or a visual/still start (per-image/transition mode). End-on-transition
+  // is also valid (reaction plays into a cut, then the next image/scene lands).
   const beats = [];
   for (const s of segments) { beats.push(s.start, s.end); }
   for (const c of T.chapters || []) {
     beats.push(c.start);
-    for (const v of (c.visuals || [])) beats.push(v.start);
+    for (const v of (c.visuals || [])) { beats.push(v.start); beats.push(v.end); }
   }
   for (const r of reactions) {
-    const nearest = beats.reduce((best, b) => (Math.abs(b - r.start) < Math.abs(best - r.start) ? b : best), beats[0] ?? r.start);
-    const delta = Math.abs(nearest - r.start);
+    const nearestStart = beats.reduce((best, b) => (Math.abs(b - r.start) < Math.abs(best - r.start) ? b : best), beats[0] ?? r.start);
+    const nearestEnd = beats.reduce((best, b) => (Math.abs(b - r.end) < Math.abs(best - r.end) ? b : best), beats[0] ?? r.end);
+    const deltaStart = Math.abs(nearestStart - r.start);
+    const deltaEnd = Math.abs(nearestEnd - r.end);
     const openerHook = r.mode === 'overlay' && r.id.includes('opener') && r.start >= 3 && r.start <= 10;
-    if (r.mode === 'overlay' && delta > 0.75 && !openerHook) {
-      errors.push(`${r.id}: start ${r.start.toFixed(2)}s is ${delta.toFixed(2)}s off the nearest beat`);
+    if (r.mode === 'overlay' && deltaStart > 0.75 && deltaEnd > 0.75 && !openerHook) {
+      errors.push(`${r.id}: start ${r.start.toFixed(2)}s is ${deltaStart.toFixed(2)}s off nearest beat and end ${r.end.toFixed(2)}s is ${deltaEnd.toFixed(2)}s off nearest beat`);
     }
   }
   return { ok: errors.length === 0, errors, warnings };
@@ -300,33 +309,15 @@ function containRect(img, box) {
   return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
 }
 
-function roundedRectPath(ctx, x, y, w, h, r) {
-  const rr = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rr, y);
-  ctx.arcTo(x + w, y, x + w, y + h, rr);
-  ctx.arcTo(x + w, y + h, x, y + h, rr);
-  ctx.arcTo(x, y + h, x, y, rr);
-  ctx.arcTo(x, y, x + w, y, rr);
-  ctx.closePath();
-}
 
 function paintCard(ctx, img, w, h, focusX, focusY, alpha) {
   if (!img || alpha <= 0.002) return;
   const src = coverCrop(img, w, h, focusX, focusY);
   ctx.save();
   ctx.globalAlpha *= alpha;
-  roundedRectPath(ctx, -w / 2, -h / 2, w, h, 22);
-  ctx.clip();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, src.sx, src.sy, src.sw, src.sh, -w / 2, -h / 2, w, h);
-  // subtle inner edge so the video meets the card cleanly (no hard frame line)
-  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-  g.addColorStop(0, 'rgba(0,0,0,0.22)');
-  g.addColorStop(0.14, 'rgba(0,0,0,0.00)');
-  g.addColorStop(0.86, 'rgba(0,0,0,0.00)');
-  g.addColorStop(1, 'rgba(0,0,0,0.28)');
-  ctx.fillStyle = g;
-  ctx.fillRect(-w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
@@ -363,22 +354,7 @@ export function drawReaction(ctx, entry, t, img, stage, opts = {}) {
   ctx.translate(rect.cx + st.dx, rect.cy + st.dy);
   ctx.rotate(st.rot);
   ctx.scale(st.scale, st.scale);
-
-  // Soft shadow (fades with alpha) so the card lands gently. No border/frame.
-  if (opts.shadow !== false) {
-    ctx.save();
-    ctx.globalAlpha *= st.alpha * 0.85;
-    ctx.shadowColor = 'rgba(0,0,0,0.38)';
-    ctx.shadowBlur = 34;
-    ctx.shadowOffsetY = 12;
-    ctx.fillStyle = '#000000';
-    roundedRectPath(ctx, -rect.w / 2, -rect.h / 2, rect.w, rect.h, 22);
-    ctx.fill();
-    ctx.restore();
-  }
-
   paintCard(ctx, img, rect.w, rect.h, focusX, focusY, st.alpha);
-
   ctx.restore();
 }
 

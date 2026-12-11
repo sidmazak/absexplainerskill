@@ -90,11 +90,19 @@ for (const id of new Set(items.map((r) => r.clip))) {
     continue;
   }
 
+  const cropBottom = Number(clip.cropBottom ?? 0.12);
+  const cropTop = Number(clip.cropTop ?? 0);
+  const cropLeft = Number(clip.cropLeft ?? 0);
+  const cropRight = Number(clip.cropRight ?? 0);
   const metaPath = join(dir, 'meta.json');
   if (!force && existsSync(metaPath)) {
     try {
       const old = JSON.parse(readFileSync(metaPath, 'utf8'));
-      if (Math.abs(old.in - inPt) < 1e-6 && Math.abs(old.dur - dur) < 1e-6 && old.sourceDur === meta.dur) {
+      const sameCrop = Math.abs(Number(old.cropBottom ?? 0) - cropBottom) < 1e-6
+        && Math.abs(Number(old.cropTop ?? 0) - cropTop) < 1e-6
+        && Math.abs(Number(old.cropLeft ?? 0) - cropLeft) < 1e-6
+        && Math.abs(Number(old.cropRight ?? 0) - cropRight) < 1e-6;
+      if (sameCrop && Math.abs(old.in - inPt) < 1e-6 && Math.abs(old.dur - dur) < 1e-6 && old.sourceDur === meta.dur) {
         console.log(`[reaction-prep] ${id}: up to date (${old.frames} frames, ${old.width}x${old.height})`);
         continue;
       }
@@ -107,8 +115,17 @@ for (const id of new Set(items.map((r) => r.clip))) {
 
   const mode = entry.mode;
   const maxW = mode === 'full' ? 960 : 640;
-  const vf = `fps=30,scale='min(${maxW},iw)':-2:flags=lanczos`;
-  console.log(`[reaction-prep] ${id}: ${meta.width}x${meta.height} -> frames (max ${maxW}w, ${dur}s @ 30fps)`);
+  // Crop out baked-in source marks (Vlipsy watermark sits bottom-left). Default
+  // removes bottom 12% which clears the mark while keeping framing usable.
+  const cropW = Math.max(0.1, 1 - cropLeft - cropRight);
+  const cropH = Math.max(0.1, 1 - cropTop - cropBottom);
+  const cropX = cropLeft;
+  const cropY = cropTop;
+  const cropFilter = (cropBottom || cropTop || cropLeft || cropRight)
+    ? `crop=iw*${cropW}:ih*${cropH}:iw*${cropX}:ih*${cropY},`
+    : '';
+  const vf = `${cropFilter}fps=30,scale='min(${maxW},iw)':-2:flags=lanczos`;
+  console.log(`[reaction-prep] ${id}: ${meta.width}x${meta.height} -> frames (max ${maxW}w, ${dur}s @ 30fps, crop b=${cropBottom})`);
   run('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y',
     '-i', source, '-ss', String(inPt), '-t', String(dur),
@@ -120,6 +137,7 @@ for (const id of new Set(items.map((r) => r.clip))) {
   run('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y',
     '-i', source, '-ss', String(inPt + dur / 2), '-frames:v', '1',
+    '-vf', `${cropFilter}scale='min(${maxW},iw)':-2:flags=lanczos`,
     join(dir, 'qc.png'),
   ]);
 
@@ -166,6 +184,10 @@ for (const id of new Set(items.map((r) => r.clip))) {
     sourceHasAudio: meta.hasAudio,
     hasAudio,
     muted: !hasAudio,
+    cropTop,
+    cropRight,
+    cropBottom,
+    cropLeft,
     firstFrameBytes: first.length,
     preparedAt: new Date().toISOString(),
   };

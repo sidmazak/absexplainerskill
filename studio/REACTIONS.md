@@ -144,12 +144,12 @@ Stage: `x=0, y=203, w=1920, h=877`. Band is never covered.
 - `side`: `right` (default) or `left`; `lane`: `high` (default) or `mid`.
 - **72 px** from the stage side edge, **56 px** below the stage top in the high lane (inside the outer 60 px safe band).
 - Bottom-left is reserved for the `*` annotation: low-left never exists.
-- **No border, frame, ring or keyline.** Soft drop shadow + a subtle inner vignette only, so the video meets the card cleanly.
-- **Native 16:9 source.** A 4:3 or 2.39:1 preview arrives pillarboxed/letterboxed with baked black bars. Inside the card those bars read as a frame, and they cannot be cropped away because the source mark sits in the padding. Reject padded sources; use a native 16:9 clip (edge padding <= 8 px, measured on extracted frames).
-- **Source mark.** Vlipsy's bottom-left `VLIPSY` preview mark is inherent to every reachable rendition (the `480p` and `480p-watermark` files are byte-identical). It is part of the source: accept it, disclose it in the credits row/`PROJECT.md`, and **never crop or paint over it**. Third-party watermarks, channel handles and burned-in captions remain rejects.
-- In: **~0.32 s** smooth fade + scale (0.965 -> 1.0) + small slide, rotation settle.
+- **No border, frame, ring, keyline, rounded corners, shadow, or decoration.** The clip renders as-is (sharp rectangular cutout), cropped/trimmed to content.
+- **Native 16:9 source.** A 4:3 or 2.39:1 preview arrives pillarboxed/letterboxed with baked black bars. Reject padded sources; use a native 16:9 clip (edge padding <= 8 px, measured on extracted frames).
+- **No watermarks in the final video.** Crop/trim the source during prep so baked-in marks (e.g. Vlipsy bottom-left mark) are removed. Verify QC frame has no watermark before render.
+- In: **~0.32 s** smooth fade/scale in.
 - Hold: solid and readable (no ghost echo, no flicker).
-- Out: **~0.32 s** smooth fade/slide. The still underneath keeps holding; the next image/transition follows immediately.
+- **Timing:** reaction plays near the **end of the current image/scene** and its end lands at the **image/scene transition** (reaction out -> next visual/cut). Reactions do not start on a fresh new scene.
 - Audio muted; VO continues.
 
 ### Full-frame (audio)
