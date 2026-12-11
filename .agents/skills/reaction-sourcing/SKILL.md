@@ -326,7 +326,7 @@ assets/reactions/<id>/source.mp4,reaction,"<clip title> - <performer/work>","<pe
 
 1. Watch +/-3 s around the reaction at full speed: does the cut land on the
    punchline, or does it step on the next word?
-2. Is the whole reaction <=4.0 s on the timeline (not just the source)?
+2. Is the whole reaction <=3.0 s on the timeline (not just the source)?
 3. Overlay: is the card fully inside the stage, clear of the band, the
    `*` note and the safe-area band? Does the exit leave cleanly?
 4. Full-frame: does the VO actually stop, does the clip audio start on the

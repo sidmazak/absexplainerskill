@@ -28,8 +28,8 @@ import { loadImage } from '@napi-rs/canvas';
 
 export const REACTION = {
   version: 1,
-  maxDur: 4.0,          // hard fail above this
-  targetDur: 3.0,       // default plan value
+  maxDur: 3.0,          // hard fail above this (keep clips short/licence-safe)
+  targetDur: 2.6,       // default plan value
   minDur: 1.2,
   lead: 0.15,           // pause after the punchline before a full-frame clip
   tail: 0.25,           // pause after the clip before narration resumes
@@ -169,9 +169,9 @@ export function validateReactions({ reactions, clips = {}, segments = [], gaps =
     const tag = r.id || '(no id)';
     const d = Number(r.dur);
     if (!Number.isFinite(d)) { errors.push(`${tag}: dur is not a number`); continue; }
-    if (d > REACTION.maxDur) errors.push(`${tag}: ${d.toFixed(2)}s exceeds the 4.0s hard maximum`);
+    if (d > REACTION.maxDur) errors.push(`${tag}: ${d.toFixed(2)}s exceeds the 3.0s hard maximum`);
     if (d < REACTION.minDur) errors.push(`${tag}: ${d.toFixed(2)}s is shorter than ${REACTION.minDur}s`);
-    if (d > REACTION.targetDur + 0.001) warnings.push(`${tag}: ${d.toFixed(2)}s is above the 3.0s target (hard max 4.0s)`);
+    if (d > REACTION.targetDur + 0.001) warnings.push(`${tag}: ${d.toFixed(2)}s is above the ${REACTION.targetDur}s target (hard max 3.0s)`);
     if (!['overlay', 'full'].includes(r.mode)) errors.push(`${tag}: mode must be overlay|full`);
     if (!['left', 'right'].includes(r.side || 'right')) errors.push(`${tag}: side must be left|right`);
     if (!['high', 'mid'].includes(r.lane || 'high')) errors.push(`${tag}: lane must be high|mid`);
